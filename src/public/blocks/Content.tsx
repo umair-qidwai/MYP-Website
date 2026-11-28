@@ -39,18 +39,24 @@ export function Section({
   );
 }
 
-/** Centred section heading used across blocks. */
+/** Small capitalised label above a section heading ("DAILY TAKEOUT", "OUR STORY"). */
+export function Eyebrow({ children, onDark, className = "" }: { children?: ReactNode; onDark?: boolean; className?: string }) {
+  if (!children) return null;
+  return <p className={`mb-3 text-[0.75rem] font-semibold uppercase tracking-[0.1em] ${onDark ? "text-white/65" : "text-brand"} ${className}`}>{children}</p>;
+}
+
+/** Centred section heading used across blocks: optional label, a short heading and at most one line beneath. */
 function SectionTitle({ id, eyebrow, title, intro, onDark }: { id?: string; eyebrow?: string; title?: string; intro?: string; onDark?: boolean }) {
   if (!title && !eyebrow) return null;
   return (
-    <Reveal className="mx-auto mb-10 max-w-2xl text-center md:mb-12">
-      {eyebrow && <p className={`eyebrow mb-3 ${onDark ? "text-white/60" : "text-muted"}`}>{eyebrow}</p>}
+    <Reveal className="mx-auto mb-8 max-w-2xl text-center md:mb-10">
+      <Eyebrow onDark={onDark}>{eyebrow}</Eyebrow>
       {title && (
-        <h2 id={id} className="headline text-[clamp(1.75rem,3.4vw,2.625rem)]">
+        <h2 id={id} className={`headline text-[clamp(1.625rem,2.8vw,2.25rem)] ${onDark ? "text-white" : "text-ink"}`}>
           {title}
         </h2>
       )}
-      {intro && <p className={`lede mt-5 ${onDark ? "!text-white/70" : ""}`}>{intro}</p>}
+      {intro && <p className={`mx-auto mt-4 max-w-xl text-[1.0625rem] leading-relaxed ${onDark ? "text-white/70" : "text-muted"}`}>{intro}</p>}
     </Reveal>
   );
 }
@@ -294,8 +300,9 @@ export function SplitBlock({ block }: { block: BlockOf<"split">; index: number }
       <div className={`wrap grid items-center gap-8 md:gap-14 ${small ? "md:grid-cols-[12rem_1fr] lg:grid-cols-[14rem_1fr]" : "md:grid-cols-2"}`}>
         {imageEl && <Reveal className={imageLeft ? "" : "md:order-2"}>{imageEl}</Reveal>}
         <Reveal delay={0.08} className={imageLeft ? "" : "md:order-1"}>
-          {block.heading && <h2 className={`headline mb-4 text-[clamp(1.5rem,2.8vw,2.25rem)] ${onDark ? "text-white" : "text-ink"}`}>{block.heading}</h2>}
-          <RichText doc={block.doc} />
+          <Eyebrow onDark={onDark}>{block.eyebrow}</Eyebrow>
+          {block.heading && <h2 className={`headline mb-4 text-[clamp(1.5rem,2.6vw,2.125rem)] ${onDark ? "text-white" : "text-ink"}`}>{block.heading}</h2>}
+          <RichText doc={block.doc} className={onDark ? "prose-myp !text-white/80 [&_strong]:!text-white" : "prose-myp"} />
           <ButtonRow buttons={block.buttons} className="mt-8" tone={onDark ? "dark" : undefined} />
         </Reveal>
       </div>
@@ -309,7 +316,7 @@ export function CardsBlock({ block }: { block: BlockOf<"cards"> }) {
   return (
     <Section tone={block.tone}>
       <div className="wrap">
-        <SectionTitle title={block.heading} intro={block.intro} onDark={dark(block.tone)} />
+        <SectionTitle eyebrow={block.eyebrow} title={block.heading} intro={block.intro} onDark={dark(block.tone)} />
         <ul className={`grid gap-4 ${cols}`}>
           {block.items.map((it, i) => {
             const inner = (
@@ -338,7 +345,7 @@ export function CardsBlock({ block }: { block: BlockOf<"cards"> }) {
             return (
               <Reveal as="li" key={i} delay={(i % 3) * 0.06}>
                 {it.link ? (
-                  <SmartLink href={it.link} className="block h-full">
+                  <SmartLink href={it.link} className="block h-full" aria-label={it.title ? `${it.title}: ${it.linkLabel || "Learn more"}` : undefined}>
                     {inner}
                   </SmartLink>
                 ) : (
@@ -470,6 +477,44 @@ export function StatsBlock({ block }: { block: BlockOf<"stats"> }) {
     else groups.push({ name, items: [it] });
   }
   const onDark = dark(block.tone);
+  // Figures without groups: one calm row of headline numbers instead of coloured tiles
+  if (groups.length === 1 && !groups[0].name) {
+    return (
+      <Section tone={block.tone} labelledBy={block.heading ? `stats-${block.id}` : undefined}>
+        <div className="wrap">
+          <SectionTitle id={`stats-${block.id}`} eyebrow={block.eyebrow} title={block.heading} onDark={onDark} />
+          <dl
+            className={`grid grid-cols-2 gap-y-8 ${["", "lg:grid-cols-1", "lg:grid-cols-2", "lg:grid-cols-3", "lg:grid-cols-4"][Math.min(block.items.length, 4)]}`}
+          >
+            {block.items.map((s, i) => (
+              <Reveal
+                key={i}
+                delay={(i % 4) * 0.06}
+                className={`flex flex-col px-5 text-center ${i > 0 ? `lg:border-s ${onDark ? "lg:border-white/15" : "lg:border-hairline"}` : ""}`}
+              >
+                <dd
+                  className={`order-1 text-[clamp(2.25rem,4.5vw,3.25rem)] font-semibold leading-none tracking-[-0.04em] ${onDark ? "text-white" : "text-ink"}`}
+                >
+                  <CountUp value={s.value} />
+                </dd>
+                <dt className={`order-2 mt-3 text-[0.75rem] font-semibold uppercase tracking-[0.1em] ${onDark ? "text-white/65" : "text-muted"}`}>{s.label}</dt>
+              </Reveal>
+            ))}
+          </dl>
+          {block.source && (
+            <p className={`mt-10 text-center text-[0.8125rem] ${onDark ? "text-white/55" : "text-muted"}`}>
+              {block.source}{" "}
+              {block.sourceLink && (
+                <SmartLink href={block.sourceLink} className={`font-medium underline underline-offset-4 ${onDark ? "text-white" : "text-brand"}`}>
+                  See impact & reports
+                </SmartLink>
+              )}
+            </p>
+          )}
+        </div>
+      </Section>
+    );
+  }
   return (
     <Section tone={block.tone} labelledBy={block.heading ? `stats-${block.id}` : undefined}>
       <div className="wrap">
@@ -521,7 +566,7 @@ export function AccordionBlock({ block }: { block: BlockOf<"accordion"> }) {
   return (
     <Section>
       <div className="wrap-text">
-        {block.heading && <h2 className="headline mb-8 text-[clamp(1.75rem,3.5vw,2.5rem)]">{block.heading}</h2>}
+        {block.heading && <h2 className="headline mb-8 text-[clamp(1.5rem,2.6vw,2.125rem)]">{block.heading}</h2>}
         <div className="border-t border-hairline">
           {block.items.map((it, i) => (
             <details key={i} className="group border-b border-hairline [&_summary::-webkit-details-marker]:hidden">
@@ -546,14 +591,14 @@ export function CtaBlock({ block }: { block: BlockOf<"cta"> }) {
   const onDark = dark(tone);
   return (
     <section className="px-3 py-6 sm:px-4">
-      <Reveal className={`tone-${tone === "paper" ? "sand" : tone} mx-auto max-w-6xl rounded-[28px] px-6 py-14 text-center md:py-20`}>
-        <h2 className={`headline mx-auto max-w-2xl text-[clamp(1.75rem,3.6vw,2.75rem)] ${onDark ? "text-white" : "text-ink"}`}>{block.heading}</h2>
-        {block.text && <p className={`lede mx-auto mt-5 max-w-xl ${onDark ? "!text-white/75" : ""}`}>{block.text}</p>}
+      <Reveal className={`tone-${tone === "paper" ? "sand" : tone} mx-auto max-w-6xl rounded-[28px] px-6 py-12 text-center md:py-16`}>
+        <h2 className={`headline mx-auto max-w-2xl text-[clamp(1.5rem,2.8vw,2.25rem)] ${onDark ? "text-white" : "text-ink"}`}>{block.heading}</h2>
+        {block.text && <p className={`mx-auto mt-4 max-w-xl text-[1.0625rem] leading-relaxed ${onDark ? "text-white/75" : "text-muted"}`}>{block.text}</p>}
         <ButtonRow
           buttons={block.buttons.map((b, i) => (i === 0 ? { ...b, style: "primary" } : b))}
           tone={onDark ? "dark" : undefined}
           align="center"
-          className="mt-9"
+          className="mt-8"
         />
       </Reveal>
     </section>
@@ -565,7 +610,7 @@ export function TimelineBlock({ block }: { block: BlockOf<"timeline"> }) {
   return (
     <Section>
       <div className="wrap-text">
-        {block.heading && <h2 className="headline mb-10 text-[clamp(1.75rem,3.5vw,2.5rem)]">{block.heading}</h2>}
+        {block.heading && <h2 className="headline mb-10 text-[clamp(1.5rem,2.6vw,2.125rem)]">{block.heading}</h2>}
         <ol className="space-y-8 border-s border-hairline ps-8">
           {block.items.map((it, i) => (
             <Reveal as="li" key={i} className="relative">
@@ -588,7 +633,7 @@ export function DownloadsBlock({ block }: { block: BlockOf<"downloads"> }) {
   return (
     <Section>
       <div className="wrap-text">
-        {block.heading && <h2 className="headline mb-8 text-[clamp(1.75rem,3.5vw,2.5rem)]">{block.heading}</h2>}
+        {block.heading && <h2 className="headline mb-8 text-[clamp(1.5rem,2.6vw,2.125rem)]">{block.heading}</h2>}
         <ul className="divide-y divide-hairline border-y border-hairline">
           {block.items.map((it, i) => {
             const href = it.file?.url ?? it.url;
@@ -668,6 +713,7 @@ function ClampedText({ doc, onDark }: { doc: BlockOf<"options">["items"][number]
 
 export function OptionsBlock({ block }: { block: BlockOf<"options"> }) {
   const onDark = dark(block.tone);
+  const coverImages = block.imageStyle === "cover";
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("");
   const categories = [...new Set(block.items.map((it) => it.eyebrow).filter((value): value is string => !!value))];
@@ -688,7 +734,7 @@ export function OptionsBlock({ block }: { block: BlockOf<"options"> }) {
   return (
     <Section tone={block.tone}>
       <div className="wrap">
-        <SectionTitle title={block.heading} intro={block.intro} onDark={onDark} />
+        <SectionTitle eyebrow={block.eyebrow} title={block.heading} intro={block.intro} onDark={onDark} />
         {block.searchable && (
           <div className="mb-8 rounded-[24px] bg-mist p-5 sm:p-6">
             <label htmlFor={`search-${block.id}`} className="mb-2 block text-base font-medium text-ink">
@@ -744,17 +790,27 @@ export function OptionsBlock({ block }: { block: BlockOf<"options"> }) {
                 className={`flex h-full flex-col overflow-hidden rounded-[24px] ${onDark ? "bg-white/[0.06]" : "bg-mist"}`}
               >
                 {it.image && (
-                  <div className="flex justify-center px-4 pt-4 sm:px-5 sm:pt-5">
+                  <div className={coverImages ? "aspect-[16/10] overflow-hidden" : "flex justify-center px-4 pt-4 sm:px-5 sm:pt-5"}>
                     {it.imageLink ? (
                       <SmartLink
                         href={it.imageLink}
-                        className="block transition-opacity hover:opacity-90"
+                        className={`block transition-opacity hover:opacity-90 ${coverImages ? "h-full" : ""}`}
                         aria-label={it.title ? undefined : it.buttons[0]?.label}
                       >
-                        <Img image={it.image} sizes="(min-width: 768px) 36rem, 100vw" className="h-auto max-h-72 w-auto rounded-2xl object-contain" />
+                        <Img
+                          image={it.image}
+                          sizes="(min-width: 768px) 36rem, 100vw"
+                          fit={coverImages ? "cover" : undefined}
+                          className={coverImages ? "" : "h-auto max-h-72 w-auto rounded-2xl object-contain"}
+                        />
                       </SmartLink>
                     ) : (
-                      <Img image={it.image} sizes="(min-width: 768px) 36rem, 100vw" className="h-auto max-h-72 w-auto rounded-2xl object-contain" />
+                      <Img
+                        image={it.image}
+                        sizes="(min-width: 768px) 36rem, 100vw"
+                        fit={coverImages ? "cover" : undefined}
+                        className={coverImages ? "" : "h-auto max-h-72 w-auto rounded-2xl object-contain"}
+                      />
                     )}
                   </div>
                 )}
@@ -781,6 +837,99 @@ export function OptionsBlock({ block }: { block: BlockOf<"options"> }) {
             </Reveal>
           ))}
         </ul>
+      </div>
+    </Section>
+  );
+}
+
+// ── Catalog (café menu, store listings, rental items) ───────────────────────
+export function CatalogBlock({ block }: { block: BlockOf<"catalog"> }) {
+  const onDark = dark(block.tone);
+  const [category, setCategory] = useState("");
+  const categories = [...new Set(block.items.map((it) => it.category).filter((value): value is string => !!value))];
+  const tabs = block.filter && categories.length > 1;
+  const shown = block.items.filter((it) => !tabs || !category || it.category === category);
+  const menu = block.layout === "menu";
+  return (
+    <Section tone={block.tone}>
+      <div className="wrap">
+        <SectionTitle eyebrow={block.eyebrow} title={block.heading} intro={block.intro} onDark={onDark} />
+        {block.note && <p className={`-mt-4 mb-8 text-center text-[0.875rem] md:-mt-6 ${onDark ? "text-white/60" : "text-muted"}`}>{block.note}</p>}
+        {tabs && (
+          <div role="group" aria-label="Filter by category" className="mb-8 flex flex-wrap justify-center gap-2">
+            {["", ...categories].map((value) => (
+              <button
+                key={value}
+                type="button"
+                aria-pressed={category === value}
+                onClick={() => setCategory(value)}
+                className={`min-h-10 rounded-full px-4 py-2 text-sm font-medium transition-colors ${category === value ? "bg-brand text-white" : "bg-mist text-ink hover:bg-brand-soft"}`}
+              >
+                {value || "All"}
+              </button>
+            ))}
+          </div>
+        )}
+        <ul className={`grid gap-4 ${menu ? "md:grid-cols-2" : "sm:grid-cols-2 lg:grid-cols-3"}`}>
+          {shown.map((it, i) => {
+            const action = it.link && (
+              <SmartLink href={it.link} className="inline-flex items-center gap-1 text-[0.875rem] font-medium text-brand hover:underline">
+                {it.linkLabel || "Ask about this"} <ChevronRight aria-hidden className="size-3.5" />
+              </SmartLink>
+            );
+            return (
+              <Reveal as="li" key={`${it.title}-${i}`} delay={(i % 3) * 0.05}>
+                {menu ? (
+                  <article className="flex h-full gap-4 rounded-[24px] bg-mist p-4 sm:gap-5">
+                    {it.image && (
+                      <div className="size-24 shrink-0 overflow-hidden rounded-2xl sm:size-28">
+                        <Img image={it.image} sizes="7rem" fit="cover" />
+                      </div>
+                    )}
+                    <div className="flex min-w-0 flex-1 flex-col py-1">
+                      <div className="flex items-baseline justify-between gap-3">
+                        <h3 className="text-[1.0625rem] font-semibold leading-snug tracking-[-0.015em] text-ink">{it.title}</h3>
+                        {it.price && <p className="shrink-0 text-[0.9375rem] font-semibold text-ink">{it.price}</p>}
+                      </div>
+                      {it.text && <p className="mt-1 text-[0.9375rem] leading-relaxed text-ink-2">{it.text}</p>}
+                      {(it.meta || it.badge || action) && (
+                        <div className="mt-auto flex flex-wrap items-center gap-x-3 gap-y-1 pt-3 text-[0.8125rem] text-muted">
+                          {it.badge && <span className="rounded-full bg-brand-soft px-2.5 py-0.5 font-medium text-brand">{it.badge}</span>}
+                          {it.meta && <span>{it.meta}</span>}
+                          {action}
+                        </div>
+                      )}
+                    </div>
+                  </article>
+                ) : (
+                  <article className="flex h-full flex-col overflow-hidden rounded-[24px] bg-mist">
+                    {it.image && (
+                      <div className="relative aspect-[4/3] overflow-hidden">
+                        <Img image={it.image} sizes="(min-width: 1024px) 24rem, 50vw" fit="cover" />
+                        {it.badge && (
+                          <span className="absolute left-3 top-3 rounded-full bg-white/90 px-2.5 py-1 text-[0.75rem] font-semibold text-ink backdrop-blur">
+                            {it.badge}
+                          </span>
+                        )}
+                      </div>
+                    )}
+                    <div className="flex flex-1 flex-col p-5 sm:p-6">
+                      {it.category && <p className="mb-1 text-[0.75rem] font-semibold uppercase tracking-[0.1em] text-brand">{it.category}</p>}
+                      <div className="flex items-baseline justify-between gap-3">
+                        <h3 className="text-[1.0625rem] font-semibold leading-snug tracking-[-0.015em] text-ink">{it.title}</h3>
+                        {it.price && <p className="shrink-0 text-[0.9375rem] font-semibold text-ink">{it.price}</p>}
+                      </div>
+                      {it.text && <p className="mt-1.5 text-[0.9375rem] leading-relaxed text-ink-2">{it.text}</p>}
+                      {it.meta && <p className="mt-2 text-[0.8125rem] text-muted">{it.meta}</p>}
+                      {action && <div className="mt-auto pt-4">{action}</div>}
+                    </div>
+                  </article>
+                )}
+              </Reveal>
+            );
+          })}
+        </ul>
+        {block.buttons.length > 0 && <ButtonRow buttons={block.buttons} tone={onDark ? "dark" : undefined} align="center" className="mt-10" />}
       </div>
     </Section>
   );

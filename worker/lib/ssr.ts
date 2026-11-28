@@ -43,6 +43,13 @@ function blockHtml(b: Block, collections: Record<string, PublicEntry[]>, setting
             `<article>${i.eyebrow ? `<p>${e(i.eyebrow)}</p>` : ""}${i.title ? `<h3>${e(i.title)}</h3>` : ""}${richToHtml(i.doc)}${buttons(i.buttons)}</article>`,
         )
         .join("")}</section>`;
+    case "catalog":
+      return `<section>${b.heading ? `<h2>${e(b.heading)}</h2>` : ""}${b.intro ? `<p>${e(b.intro)}</p>` : ""}<ul>${b.items
+        .map(
+          (i) =>
+            `<li>${i.image ? img(i.image.src, i.image.alt) : ""}<h3>${link(i.link, e(i.title))}</h3>${i.price ? `<p>${e(i.price)}</p>` : ""}${i.text ? `<p>${e(i.text)}</p>` : ""}${i.meta ? `<p>${e(i.meta)}</p>` : ""}</li>`,
+        )
+        .join("")}</ul>${buttons(b.buttons)}</section>`;
     case "stats":
       return `<section>${b.heading ? `<h2>${e(b.heading)}</h2>` : ""}<dl>${b.items.map((i) => `<dt>${e(i.value)}</dt><dd>${e(i.label)}${i.note ? ` — ${e(i.note)}` : ""}</dd>`).join("")}</dl>${b.source ? `<p>${e(b.source)}</p>` : ""}</section>`;
     case "accordion":

@@ -1,7 +1,8 @@
 /** Fixture content for end-to-end tests (deliberately fictional; never mixed with migrated content). */
 import { buildDonationPage } from "../../shared/donation";
 import { pageDocSchema } from "../../shared/blocks";
-import { reorganizeHome, VISITOR_NAVIGATION, VISITOR_QUICK_LINKS } from "../../shared/visitor-content";
+import { VISITOR_QUICK_LINKS } from "../../shared/visitor-content";
+import { applyLayout, LAYOUT_NAVIGATION } from "../../shared/site-layout";
 
 export const E2E_PASSWORD = "Fixture-Lantern-River-2026";
 export const ADMIN = "admin@e2e.test";
@@ -27,7 +28,7 @@ export function FIXTURE({ photo, logo, pdf }: { photo: Img; logo: Img; pdf: Pdf 
         copyright: "© Fixture",
       },
       social: { links: [{ platform: "facebook", url: "https://www.facebook.com/example" }] },
-      navigation: VISITOR_NAVIGATION,
+      navigation: LAYOUT_NAVIGATION,
       quickLinks: VISITOR_QUICK_LINKS,
       programs: {
         heading: "Fixture initiatives",
@@ -203,5 +204,15 @@ export function FIXTURE({ photo, logo, pdf }: { photo: Img; logo: Img; pdf: Pdf 
     ],
     redirects: [{ from: "/events-1/old-fixture-event", to: "/events/fixture-event-1" }],
   };
-  return { ...fixture, pages: fixture.pages.map((p) => (p.path === "" ? { ...p, doc: reorganizeHome(pageDocSchema.parse(p.doc)) } : p)) };
+  return {
+    ...fixture,
+    pages: fixture.pages.map((p) => {
+      if (p.path !== "") return p;
+      const original = pageDocSchema.parse(p.doc);
+      const updated = applyLayout("", original);
+      // Keep the fixture's short, fictional introduction while using the current layout.
+      if (updated.blocks[0]?.type === "hero" && original.blocks[0]?.type === "hero") updated.blocks[0].body = original.blocks[0].body;
+      return { ...p, doc: updated };
+    }),
+  };
 }

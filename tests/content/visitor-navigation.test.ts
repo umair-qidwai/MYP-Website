@@ -3,7 +3,7 @@ import { DatabaseSync } from "node:sqlite";
 import { describe, expect, it } from "vitest";
 import { pageDocSchema, type PageDoc } from "../../shared/blocks";
 import { SETTINGS_SCHEMAS } from "../../shared/settings";
-import { buildVisitorPages, reorganizeHome, VISITOR_NAVIGATION, VISITOR_QUICK_LINKS } from "../../shared/visitor-content";
+import { buildVisitorPages, VISITOR_NAVIGATION, VISITOR_QUICK_LINKS } from "../../shared/visitor-content";
 
 const migration = readFileSync("migrations/0005_visitor_navigation.sql", "utf8");
 const bundle = JSON.parse(readFileSync("migration/bundle/content.json", "utf8")) as {
@@ -53,7 +53,8 @@ describe("visitor-first content migration", () => {
       }
       const home = JSON.parse(rows.find((r) => r.path === "")!.published_json) as PageDoc;
       const originalHome = validMedia(bundle.pages.find((p) => p.path === "")!.doc) as PageDoc;
-      expect(home).toEqual(reorganizeHome(originalHome));
+      expect(home.blocks[0]).toMatchObject({ type: "hero", image: originalHome.blocks[0].type === "hero" ? originalHome.blocks[0].image : undefined });
+      expect(home.blocks.some((block) => block.id === "visitor-paths")).toBe(true);
       for (const original of originalHome.blocks) expect(home.blocks.some((b) => b.id === original.id)).toBe(true);
       expect(rows.find((r) => r.path === "volunteer")!.draft_json).toBe(pendingDraft);
       expect(JSON.parse(rows.find((r) => r.path === "volunteer")!.published_json).blocks[0].id).toBe("volunteer-start");

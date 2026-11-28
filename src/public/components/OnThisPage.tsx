@@ -15,6 +15,7 @@ const TITLED = new Set([
   "split",
   "cards",
   "options",
+  "catalog",
   "stats",
   "accordion",
   "gallery",

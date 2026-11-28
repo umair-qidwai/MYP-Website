@@ -1,4 +1,4 @@
-/** Regenerate the content migration after changing shared/visitor-content.ts. Never executes SQL. */
+/** Historical generator for migration 0005. Do not regenerate an applied migration; use the current content:build-migration script. */
 import { writeFileSync } from "node:fs";
 import { pageDocSchema } from "../../shared/blocks";
 import {

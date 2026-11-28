@@ -2,15 +2,13 @@ import { expect, test } from "@playwright/test";
 
 test("visitors can find pantry access instructions and request clinic care", async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByRole("heading", { name: "How can we help you today?" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Programs that meet families where they are" })).toBeVisible();
   await page.getByRole("link", { name: "Get Help", exact: true }).first().click();
   await expect(page).toHaveURL(/\/services$/);
-  await expect(page.getByText(/Bring your ID on your first visit to register/)).toBeVisible();
-  await page.getByRole("link", { name: "Plan Your First Pantry Visit" }).click();
-  await expect(page).toHaveURL(/\/services#option-get-help-0$/);
-  await expect(page.getByText(/No online application/)).toBeVisible();
-  await page.goto("/services");
-  await page.getByRole("link", { name: "Request a Clinic Appointment", exact: true }).click();
+  await page.getByRole("link", { name: "Food: See details" }).click();
+  await expect(page).toHaveURL(/\/services#section-food$/);
+  await expect(page.locator("#section-food").getByText(/Bring your ID on your first visit to register/)).toBeVisible();
+  await page.getByRole("link", { name: "Request an appointment", exact: true }).click();
   await expect(page).toHaveURL(/\/services#section-clinic-request$/);
   await expect(page.getByLabel("Full name")).toBeVisible();
   await expect(page.getByLabel("Phone number")).toBeVisible();
@@ -34,7 +32,7 @@ test("program directory searches, filters and offers a useful empty result", asy
   await expect(directory.getByRole("link", { name: "contact our team", exact: true })).toBeVisible();
   await search.fill("");
   await page.getByRole("button", { name: "All departments", exact: true }).click();
-  await expect(page.getByRole("status")).toHaveText("13 programs found");
+  await expect(page.getByRole("status")).toHaveText("15 programs found");
 });
 
 test("visitor pages fit mobile, tablet and desktop and mobile actions stay accessible", async ({ page }) => {

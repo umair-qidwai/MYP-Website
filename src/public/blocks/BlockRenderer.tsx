@@ -5,6 +5,7 @@ import {
   AccordionBlock,
   ButtonsBlock,
   CardsBlock,
+  CatalogBlock,
   CtaBlock,
   DownloadsBlock,
   GalleryBlock,
@@ -58,6 +59,8 @@ export function Blocks({ blocks, collections, path }: { blocks: Block[]; collect
         return <CardsBlock key={b.id} block={b} />;
       case "options":
         return <OptionsBlock key={b.id} block={b} />;
+      case "catalog":
+        return <CatalogBlock key={b.id} block={b} />;
       case "stats":
         return <StatsBlock key={b.id} block={b} />;
       case "accordion":

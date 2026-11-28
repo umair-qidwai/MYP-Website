@@ -25,6 +25,22 @@ test.describe("admin dashboard", () => {
     await expect(page.getByRole("alert")).toContainText("didn't work");
   });
 
+  test("opens the new commerce pages and their photo header controls", async ({ page }) => {
+    await signIn(page, ADMIN);
+    await page.goto("/admin/pages");
+    await page.getByRole("link", { name: /^Shop & Rentals/ }).click();
+    await expect(page.getByRole("heading", { name: "Shop & Rentals", exact: true })).toBeVisible();
+    await page
+      .getByRole("button", { name: /^Page introduction/ })
+      .first()
+      .click();
+    await expect(page.getByLabel("Use a compact page header")).toBeChecked();
+    await expect(page.getByLabel("Headline", { exact: true })).toHaveValue("Buy, rent or donate goods");
+    await page.goto("/admin/pages");
+    await expect(page.getByRole("link", { name: /^Community Store/ })).toBeVisible();
+    await expect(page.getByRole("link", { name: /^Event Rentals/ })).toBeVisible();
+  });
+
   test("full page lifecycle: create, draft, preview, publish, unpublish", async ({ page, context }) => {
     await signIn(page, ADMIN);
     await expect(page.getByRole("heading", { name: /Good (morning|afternoon|evening)/ })).toBeVisible();
@@ -83,7 +99,12 @@ test.describe("admin dashboard", () => {
     await page.getByRole("button", { name: "Save draft" }).click();
     await expect(page.getByText(/Draft saved/)).toBeVisible();
     await page.getByRole("button", { name: /history/i }).click();
-    await page.getByRole("button", { name: "Restore this version" }).last().click();
+    await page
+      .getByRole("dialog", { name: "Version history" })
+      .getByRole("listitem")
+      .filter({ hasText: "Imported" })
+      .getByRole("button", { name: "Restore this version" })
+      .click();
     await expect(page.getByText(/Earlier version restored/)).toBeVisible();
     await expect(page.getByText("Fixture vision text.").first()).toBeVisible();
   });

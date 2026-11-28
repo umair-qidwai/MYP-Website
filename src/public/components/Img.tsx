@@ -23,21 +23,28 @@ export function Img({
   alt?: string;
 }) {
   const [loaded, setLoaded] = useState(false);
-  const srcSet = image.variants?.length
-    ? [...image.variants.map((v) => `${v.src} ${v.w}w`), image.width ? `${image.src} ${image.width}w` : null].filter(Boolean).join(", ")
-    : undefined;
+  const [failedSrc, setFailedSrc] = useState<string | null>(null);
+  const failed = failedSrc === image.src;
+  const srcSet =
+    !failed && image.variants?.length
+      ? [...image.variants.map((v) => `${v.src} ${v.w}w`), image.width ? `${image.src} ${image.width}w` : null].filter(Boolean).join(", ")
+      : undefined;
   return (
     <img
-      src={image.src}
+      src={failed ? "/static/placeholders/photo.svg" : image.src}
       srcSet={srcSet}
       sizes={srcSet ? sizes : undefined}
-      alt={alt ?? image.alt ?? ""}
+      alt={failed ? "Photo placeholder" : (alt ?? image.alt ?? "")}
       width={image.width}
       height={image.height}
       loading={priority ? "eager" : "lazy"}
       decoding={priority ? "sync" : "async"}
       fetchPriority={priority ? "high" : undefined}
       onLoad={() => setLoaded(true)}
+      onError={() => {
+        setFailedSrc(image.src);
+        setLoaded(true);
+      }}
       ref={(el) => {
         if (el?.complete) setLoaded(true);
       }}

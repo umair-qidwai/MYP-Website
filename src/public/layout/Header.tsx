@@ -1,7 +1,7 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { Link, useLocation } from "react-router";
 import { AnimatePresence, m, useReducedMotion } from "motion/react";
-import { ChevronDown, Menu, X } from "lucide-react";
+import { ChevronDown, Mail, MapPin, Menu, Phone, X } from "lucide-react";
 import type { NavItem } from "@shared/settings";
 import { useSite } from "../SiteContext";
 import { SmartLink } from "../components/SmartLink";
@@ -19,7 +19,7 @@ export function navLabel(label: string) {
 export function Brand() {
   const { settings } = useSite();
   return (
-    <Link to="/" className="flex items-center gap-2.5" aria-label={`${settings.site.name} — home`}>
+    <Link to="/" className="flex shrink-0 items-center gap-2.5" aria-label={`${settings.site.name} — home`}>
       {settings.site.logo && <img src={settings.site.logo.src} alt="" width={32} height={32} className="size-8 object-contain mix-blend-multiply" />}
       <span className="max-w-[4.5rem] text-sm font-semibold leading-tight tracking-[-0.015em] text-ink max-[360px]:hidden sm:max-w-none sm:text-[0.9375rem]">
         {settings.site.name}
@@ -32,7 +32,7 @@ function DesktopItem({ item, open, onOpen, onClose }: { item: NavItem; open: boo
   const id = useId();
   const location = useLocation();
   const active = (item.href && location.pathname === item.href) || item.children.some((c) => c.href === location.pathname);
-  const cls = `inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-[0.875rem] transition-colors ${active ? "text-ink font-medium" : "text-ink-2 hover:text-ink"}`;
+  const cls = `inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-1.5 text-[0.875rem] transition-colors ${active ? "text-ink font-medium" : "text-ink-2 hover:text-ink"}`;
   if (!item.children.length) {
     return item.href ? (
       <SmartLink href={item.href} className={cls} aria-current={location.pathname === item.href ? "page" : undefined}>
@@ -99,6 +99,49 @@ function DesktopItem({ item, open, onOpen, onClose }: { item: NavItem; open: boo
   );
 }
 
+/** Phone, address and email above the menu on larger screens; tucks away once the visitor scrolls. */
+function UtilityBar({ hidden }: { hidden: boolean }) {
+  const { settings } = useSite();
+  const { phone, visitAddress, email } = settings.contact;
+  if (!phone && !visitAddress && !email) return null;
+  const item = "inline-flex items-center gap-1.5 text-ink-2 transition-colors hover:text-brand";
+  return (
+    <div
+      aria-hidden={hidden || undefined}
+      className={`hidden overflow-hidden transition-[max-height,opacity] duration-300 lg:block ${hidden ? "pointer-events-none max-h-0 opacity-0" : "max-h-10 opacity-100"}`}
+    >
+      <div className="mx-auto flex h-9 max-w-[90rem] items-center justify-between gap-6 px-8 text-[0.8125rem]">
+        <div className="flex items-center gap-6">
+          {phone && (
+            <a href={`tel:${phone.replace(/[^\d+]/g, "")}`} className={item} tabIndex={hidden ? -1 : undefined}>
+              <Phone aria-hidden className="size-3.5 text-brand" />
+              {phone}
+            </a>
+          )}
+          {visitAddress && (
+            <a
+              href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(visitAddress)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={item}
+              tabIndex={hidden ? -1 : undefined}
+            >
+              <MapPin aria-hidden className="size-3.5 text-brand" />
+              {visitAddress}
+            </a>
+          )}
+        </div>
+        {email && (
+          <a href={`mailto:${email}`} className={item} tabIndex={hidden ? -1 : undefined}>
+            <Mail aria-hidden className="size-3.5 text-brand" />
+            {email}
+          </a>
+        )}
+      </div>
+    </div>
+  );
+}
+
 export function Header() {
   const { settings } = useSite();
   const [scrolled, setScrolled] = useState(false);
@@ -123,57 +166,60 @@ export function Header() {
 
   return (
     <>
-      <header className="fixed inset-x-0 top-3 z-40 px-3 sm:top-4 sm:px-4">
-        <div
-          className={`mx-auto flex h-14 max-w-[90rem] items-center justify-between gap-1 rounded-full pl-4 pr-2 ring-1 backdrop-blur-xl backdrop-saturate-150 transition-[background-color,box-shadow] duration-300 sm:gap-2 sm:pl-5 ${
-            scrolled ? "bg-white/80 shadow-[0_8px_30px_-12px_rgb(0_0_0/0.18)] ring-black/[0.06]" : "bg-white/70 ring-black/[0.04]"
-          }`}
-        >
-          <Brand />
-          <nav aria-label="Main" className="hidden xl:block">
-            <ul className="flex items-center">
-              {nav.map((item, i) => (
-                <li key={item.label}>
-                  <DesktopItem
-                    item={item}
-                    open={openIdx === i}
-                    onOpen={() => {
-                      window.clearTimeout(closeTimer.current);
-                      setOpenIdx(i);
-                    }}
-                    onClose={() => {
-                      closeTimer.current = window.setTimeout(() => setOpenIdx((v) => (v === i ? null : v)), 120);
-                    }}
-                  />
-                </li>
-              ))}
-            </ul>
-          </nav>
-          <div className="flex items-center gap-1.5">
-            <SmartLink
-              href="/services"
-              className="inline-flex h-11 shrink-0 items-center rounded-full bg-brand-soft px-3 text-sm font-medium text-brand transition-colors hover:bg-brand/15 sm:px-4"
-            >
-              Get Help
-            </SmartLink>
-            {donate && (
+      <header className="fixed inset-x-0 top-0 z-40">
+        <UtilityBar hidden={scrolled} />
+        <div className={`px-3 pt-3 transition-[padding] duration-300 sm:px-4 sm:pt-4 ${scrolled ? "" : "lg:pt-1"}`}>
+          <div
+            className={`mx-auto flex h-14 max-w-[90rem] items-center justify-between gap-1 rounded-full pl-4 pr-2 ring-1 backdrop-blur-xl backdrop-saturate-150 transition-[background-color,box-shadow] duration-300 sm:gap-2 sm:pl-5 ${
+              scrolled ? "bg-white/80 shadow-[0_8px_30px_-12px_rgb(0_0_0/0.18)] ring-black/[0.06]" : "bg-white/70 ring-black/[0.04]"
+            }`}
+          >
+            <Brand />
+            <nav aria-label="Main" className="hidden xl:block">
+              <ul className="flex items-center">
+                {nav.map((item, i) => (
+                  <li key={item.label}>
+                    <DesktopItem
+                      item={item}
+                      open={openIdx === i}
+                      onOpen={() => {
+                        window.clearTimeout(closeTimer.current);
+                        setOpenIdx(i);
+                      }}
+                      onClose={() => {
+                        closeTimer.current = window.setTimeout(() => setOpenIdx((v) => (v === i ? null : v)), 120);
+                      }}
+                    />
+                  </li>
+                ))}
+              </ul>
+            </nav>
+            <div className="flex items-center gap-1.5">
               <SmartLink
-                href={donate.href}
-                className="inline-flex h-11 shrink-0 items-center rounded-full bg-brand px-3 text-[0.875rem] font-medium text-white transition-colors hover:bg-brand-deep sm:px-4"
+                href="/services"
+                className="inline-flex h-11 shrink-0 items-center rounded-full bg-brand-soft px-3 text-sm font-medium text-brand transition-colors hover:bg-brand/15 sm:px-4"
               >
-                {donate.label}
+                Get Help
               </SmartLink>
-            )}
-            <button
-              type="button"
-              className="inline-flex size-11 shrink-0 items-center justify-center rounded-full text-ink transition-colors hover:bg-black/5 xl:hidden"
-              aria-expanded={menuOpen}
-              aria-controls="mobile-menu"
-              aria-label="Open menu"
-              onClick={() => setMenuOpen(true)}
-            >
-              <Menu className="size-5" aria-hidden />
-            </button>
+              {donate && (
+                <SmartLink
+                  href={donate.href}
+                  className="inline-flex h-11 shrink-0 items-center rounded-full bg-brand px-3 text-[0.875rem] font-medium text-white transition-colors hover:bg-brand-deep sm:px-4"
+                >
+                  {donate.label}
+                </SmartLink>
+              )}
+              <button
+                type="button"
+                className="inline-flex size-11 shrink-0 items-center justify-center rounded-full text-ink transition-colors hover:bg-black/5 xl:hidden"
+                aria-expanded={menuOpen}
+                aria-controls="mobile-menu"
+                aria-label="Open menu"
+                onClick={() => setMenuOpen(true)}
+              >
+                <Menu className="size-5" aria-hidden />
+              </button>
+            </div>
           </div>
         </div>
       </header>

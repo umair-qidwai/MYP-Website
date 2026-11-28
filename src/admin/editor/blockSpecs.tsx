@@ -19,6 +19,7 @@ import {
   Type,
   Video,
   Shapes,
+  Store,
 } from "lucide-react";
 import type { Block, BlockType } from "@shared/blocks";
 import { EMBED_PROVIDERS, newBlockId } from "@shared/blocks";
@@ -89,6 +90,7 @@ export const BLOCK_SPECS: BlockSpec[] = [
     description: "An image beside a heading, text and buttons.",
     icon: Columns2,
     fields: [
+      { key: "eyebrow", label: "Small label above the heading", kind: "text", optional: true },
       { key: "heading", label: "Heading", kind: "text", optional: true },
       { key: "doc", label: "Text", kind: "rich" },
       { key: "image", label: "Image", kind: "image" },
@@ -183,6 +185,7 @@ export const BLOCK_SPECS: BlockSpec[] = [
         ],
       },
       { key: "image", label: "Image", kind: "image", optional: true },
+      { key: "compact", label: "Use a compact page header", kind: "toggle" },
       { key: "buttons", label: "Buttons", kind: "buttons", max: 4 },
     ],
     create: () => ({ id: newBlockId(), type: "hero", variant: "plain", heading: "", buttons: [] }),
@@ -194,6 +197,7 @@ export const BLOCK_SPECS: BlockSpec[] = [
     description: "A set of boxes — programs, people, services, partners.",
     icon: LayoutGrid,
     fields: [
+      { key: "eyebrow", label: "Small label above the heading", kind: "text", optional: true },
       { key: "heading", label: "Heading", kind: "text", optional: true },
       { key: "intro", label: "Introduction", kind: "textarea", optional: true, rows: 2 },
       {
@@ -242,10 +246,20 @@ export const BLOCK_SPECS: BlockSpec[] = [
     description: "Cards people choose from — ways to give, volunteer roles, contacts. Each has its own buttons.",
     icon: LayoutGrid,
     fields: [
+      { key: "eyebrow", label: "Small label above the heading", kind: "text", optional: true },
       { key: "heading", label: "Heading", kind: "text", optional: true },
       { key: "intro", label: "Introduction", kind: "textarea", optional: true, rows: 2 },
       { key: "searchable", label: "Let visitors search and filter these options", kind: "toggle" },
       { key: "showFullText", label: "Always show the full description (recommended for service instructions)", kind: "toggle" },
+      {
+        key: "imageStyle",
+        label: "Image style",
+        kind: "select",
+        options: [
+          { value: "contain", label: "Fit logos and artwork" },
+          { value: "cover", label: "Full-width photos" },
+        ],
+      },
       {
         key: "columns",
         label: "Cards per row",
@@ -275,6 +289,51 @@ export const BLOCK_SPECS: BlockSpec[] = [
     ],
     create: () => ({ id: newBlockId(), type: "options", columns: 2, items: [] }),
     summary: (b) => (b.type === "options" ? `${b.heading ? b.heading + " · " : ""}${b.items.length} options` : ""),
+  },
+  {
+    type: "catalog",
+    label: "Menu or listings",
+    description: "Café menu items, store listings or rental items — each with a photo, price and category.",
+    icon: Store,
+    fields: [
+      { key: "eyebrow", label: "Small label above the heading", kind: "text", optional: true },
+      { key: "heading", label: "Heading", kind: "text", optional: true },
+      { key: "intro", label: "Introduction", kind: "textarea", optional: true, rows: 2 },
+      { key: "note", label: "Small note under the heading", kind: "text", optional: true, placeholder: "Prices and availability may change." },
+      {
+        key: "layout",
+        label: "Layout",
+        kind: "select",
+        options: [
+          { value: "grid", label: "Photo cards (store, rentals)" },
+          { value: "menu", label: "Menu list (food and drinks)" },
+        ],
+      },
+      { key: "filter", label: "Show category tabs", kind: "toggle" },
+      {
+        key: "items",
+        label: "Items",
+        kind: "list",
+        itemLabel: "Item",
+        newItem: () => ({ title: "" }),
+        summary: (i) => [text(i.title), text(i.price)].filter(Boolean).join(" · ") || "Item",
+        fields: [
+          { key: "title", label: "Name", kind: "text" },
+          { key: "category", label: "Category (used for the tabs)", kind: "text", optional: true },
+          { key: "text", label: "Description", kind: "textarea", optional: true, rows: 2 },
+          { key: "price", label: "Price", kind: "text", optional: true, placeholder: "$12" },
+          { key: "meta", label: "Detail line", kind: "text", optional: true, placeholder: "Condition: Good" },
+          { key: "badge", label: "Badge", kind: "text", optional: true, placeholder: "New" },
+          { key: "image", label: "Photo", kind: "image", optional: true },
+          { key: "link", label: "Link", kind: "link", optional: true },
+          { key: "linkLabel", label: "Link text", kind: "text", optional: true, placeholder: "Ask about this" },
+        ],
+      },
+      { key: "buttons", label: "Buttons under the items", kind: "buttons", max: 4 },
+      TONES,
+    ],
+    create: () => ({ id: newBlockId(), type: "catalog", layout: "grid", items: [], buttons: [] }),
+    summary: (b) => (b.type === "catalog" ? `${b.heading ? b.heading + " · " : ""}${b.items.length} items` : ""),
   },
   {
     type: "stats",

@@ -1,6 +1,6 @@
-import { ArrowUpRight, ChevronRight, Download } from "lucide-react";
+import { Download } from "lucide-react";
 import type { ButtonRef } from "@shared/blocks";
-import { SmartLink, isExternal } from "./SmartLink";
+import { SmartLink } from "./SmartLink";
 
 type Variant = ButtonRef["style"];
 
@@ -27,11 +27,10 @@ export function Button({
   tone?: "dark";
 }) {
   const isFile = href.startsWith("/media/") && /\.pdf$/i.test(href);
-  const Icon = isFile ? Download : isExternal(href) ? ArrowUpRight : ChevronRight;
   return (
     <SmartLink href={href} className={`${base} ${styles[style][tone === "dark" ? "dark" : "light"]} ${className}`}>
       {label}
-      <Icon aria-hidden className="size-4 opacity-80 transition-transform duration-200 group-hover/btn:translate-x-0.5" strokeWidth={2} />
+      {isFile && <Download aria-hidden className="size-4 opacity-80" strokeWidth={2} />}
     </SmartLink>
   );
 }

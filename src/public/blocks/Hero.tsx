@@ -30,14 +30,15 @@ export function HeroBlock({ block }: { block: BlockOf<"hero"> }) {
   const y = useTransform(scrollYProgress, [0, 1], reduce ? [0, 0] : [-24, 24]);
   const ratio = block.image?.width && block.image?.height ? block.image.width / block.image.height : 4 / 3;
   const withImage = !!block.image && block.variant !== "plain";
+  const compact = !!block.compact;
   const enter = (delay: number) => ({ animation: reduce ? undefined : `fade-up 1s var(--ease-out-expo) ${delay}s both` });
 
   if (!withImage) {
     return (
-      <section className="pb-12 pt-32 text-center sm:pt-36" aria-labelledby="hero-title">
+      <section className="pb-12 pt-32 text-center sm:pt-36 lg:pt-40" aria-labelledby="hero-title">
         <div className="wrap" style={enter(0)}>
-          {block.eyebrow && <p className="eyebrow mb-3 text-brand">{block.eyebrow}</p>}
-          <h1 id="hero-title" className="display mx-auto max-w-3xl text-[clamp(2.25rem,5vw,3.75rem)] text-ink">
+          {block.eyebrow && <p className="mb-3 text-[0.75rem] font-semibold uppercase tracking-[0.1em] text-brand">{block.eyebrow}</p>}
+          <h1 id="hero-title" className="display mx-auto max-w-3xl text-[clamp(2rem,4vw,3rem)] text-ink">
             <Headline text={block.heading} />
           </h1>
           <RichText doc={block.body} className="lede mx-auto mt-5 max-w-xl [&_p+p]:mt-3" />
@@ -48,27 +49,30 @@ export function HeroBlock({ block }: { block: BlockOf<"hero"> }) {
   }
 
   return (
-    <section className="overflow-hidden pt-28 sm:pt-32" aria-labelledby="hero-title">
+    <section className={`overflow-hidden pt-28 sm:pt-32 lg:pt-36 ${compact ? "pb-6 sm:pb-10" : ""}`} aria-labelledby="hero-title">
       <div className="wrap grid items-center gap-10 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
         <div>
           <div style={enter(0)}>
-            {block.eyebrow && <p className="eyebrow mb-4 text-brand">{block.eyebrow}</p>}
-            <h1 id="hero-title" className="display text-[clamp(2.5rem,5.4vw,4.5rem)] text-ink">
+            {block.eyebrow && <p className="mb-4 text-[0.75rem] font-semibold uppercase tracking-[0.1em] text-brand">{block.eyebrow}</p>}
+            <h1 id="hero-title" className={`display text-ink ${compact ? "text-[clamp(2rem,3.6vw,2.875rem)]" : "text-[clamp(2.25rem,4.6vw,3.75rem)]"}`}>
               <Headline text={block.heading} />
             </h1>
           </div>
           <div style={enter(0.12)}>
-            <RichText doc={block.body} className="lede mt-6 max-w-xl [&_p+p]:mt-3" />
+            <RichText doc={block.body} className={`${compact ? "mt-4 max-w-lg text-lg leading-relaxed text-ink-2" : "lede mt-6 max-w-xl"} [&_p+p]:mt-3`} />
             <ButtonRow buttons={block.buttons} className="mt-8" />
           </div>
         </div>
         <div ref={frame} style={enter(0.2)}>
-          <m.div style={{ y, aspectRatio: String(ratio) }} className="overflow-hidden rounded-[28px] bg-mist shadow-[0_40px_80px_-40px_rgb(40_20_70/0.45)]">
+          <m.div
+            style={{ y: compact ? 0 : y, aspectRatio: compact ? "16 / 10" : String(ratio) }}
+            className={`overflow-hidden rounded-[28px] bg-mist ${compact ? "max-h-[22rem]" : "shadow-[0_40px_80px_-40px_rgb(40_20_70/0.45)]"}`}
+          >
             <Img image={block.image!} priority sizes="(min-width: 1024px) 40rem, 100vw" fit="cover" />
           </m.div>
         </div>
       </div>
-      <MuralRibbon className="mt-16 sm:mt-24" />
+      {!compact && <MuralRibbon className="mt-16 sm:mt-24" />}
     </section>
   );
 }

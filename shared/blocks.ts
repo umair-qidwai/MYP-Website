@@ -22,7 +22,7 @@ export const imageSchema = z
     src: z
       .string()
       .max(2048)
-      .refine((v) => v.startsWith("/media/") || /^https:\/\//.test(v), "Invalid image URL"),
+      .refine((v) => v.startsWith("/media/") || v.startsWith("/static/") || /^https:\/\//.test(v), "Invalid image URL"),
     alt: text(400).default(""),
     width: z.number().int().positive().max(20000).optional(),
     height: z.number().int().positive().max(20000).optional(),
@@ -35,7 +35,7 @@ export const imageSchema = z
             src: z
               .string()
               .max(2048)
-              .refine((v) => v.startsWith("/media/") || /^https:\/\//.test(v)),
+              .refine((v) => v.startsWith("/media/") || v.startsWith("/static/") || /^https:\/\//.test(v)),
           })
           .strip(),
       )
@@ -95,6 +95,7 @@ export const blockSchema = z.discriminatedUnion("type", [
       type: z.literal("hero"),
       // "sculpture" is a legacy value from an earlier design; it now renders like "image"
       variant: z.enum(["image", "plain", "sculpture"]).default("plain"),
+      compact: z.boolean().optional(),
       eyebrow: text(120).optional(),
       heading: text(300).min(1, "Add a heading"),
       body: richDocSchema.optional(),
@@ -152,6 +153,7 @@ export const blockSchema = z.discriminatedUnion("type", [
     .object({
       ...base,
       type: z.literal("split"),
+      eyebrow: text(120).optional(),
       heading: text(300).optional(),
       doc: richDocSchema,
       image: imageSchema.optional(),
@@ -165,6 +167,7 @@ export const blockSchema = z.discriminatedUnion("type", [
     .object({
       ...base,
       type: z.literal("cards"),
+      eyebrow: text(120).optional(),
       heading: text(200).optional(),
       intro: text(1000).optional(),
       style: z.enum(["photo", "logo", "text"]).default("photo"),
@@ -189,10 +192,12 @@ export const blockSchema = z.discriminatedUnion("type", [
     .object({
       ...base,
       type: z.literal("options"), // a grid of choices with actions: ways to give, volunteer roles, departments…
+      eyebrow: text(120).optional(),
       heading: text(200).optional(),
       intro: text(1000).optional(),
       searchable: z.boolean().optional(),
       showFullText: z.boolean().optional(),
+      imageStyle: z.enum(["contain", "cover"]).optional(),
       columns: z.union([z.literal(2), z.literal(3)]).default(2),
       items: z
         .array(
@@ -208,6 +213,37 @@ export const blockSchema = z.discriminatedUnion("type", [
             .strip(),
         )
         .max(60),
+      tone: toneSchema.optional(),
+    })
+    .strip(),
+  z
+    .object({
+      ...base,
+      type: z.literal("catalog"), // menu items, store listings, rental items: photo, price and category tabs
+      eyebrow: text(120).optional(),
+      heading: text(200).optional(),
+      intro: text(1000).optional(),
+      note: text(500).optional(),
+      layout: z.enum(["menu", "grid"]).default("grid"),
+      filter: z.boolean().optional(),
+      items: z
+        .array(
+          z
+            .object({
+              category: text(80).optional(),
+              title: text(200).min(1),
+              text: text(1000).optional(),
+              price: text(60).optional(),
+              meta: text(120).optional(),
+              badge: text(60).optional(),
+              image: imageSchema.optional(),
+              link: href.optional(),
+              linkLabel: text(80).optional(),
+            })
+            .strip(),
+        )
+        .max(200),
+      buttons: z.array(buttonSchema).max(4).default([]),
       tone: toneSchema.optional(),
     })
     .strip(),

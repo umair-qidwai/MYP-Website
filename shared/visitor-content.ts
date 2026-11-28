@@ -2,6 +2,7 @@
 import type { Block, BlockOf, ButtonRef, PageDoc } from "./blocks";
 import type { Settings } from "./settings";
 import type { RichDoc } from "./richtext";
+import { buildCommercePages, refinePresentation, SHOP_MENU } from "./site-presentation";
 
 const doc = (...paragraphs: string[]): RichDoc => ({
   type: "doc",
@@ -48,6 +49,7 @@ export const VISITOR_NAVIGATION: Settings["navigation"] = {
       ],
     },
     { label: "Café & Catering", href: "/my-community-cafe", children: [] },
+    SHOP_MENU,
     { label: "Get Involved", href: "/get-involved", children: [] },
     { label: "News & Events", href: "/news", children: [] },
     { label: "Contact", href: "/contacts", children: [] },
@@ -264,6 +266,7 @@ export const ABOUT_SECTION_SOURCES = ["vision-mission-goals", "boa", "collaborat
 
 export function buildVisitorPages(originals: Record<string, PageDoc> = {}): Record<string, PageDoc> {
   const pages: Record<string, PageDoc> = {
+    ...buildCommercePages(),
     services: page(
       "Our Programs & Get Help",
       "Find food, free healthcare, employment help and family support. See how to access each service before you visit.",
@@ -462,7 +465,7 @@ export function buildVisitorPages(originals: Record<string, PageDoc> = {}): Reco
     if (originals[source]) pages.about.blocks.push(...originals[source].blocks.map((block) => ({ ...block, id: `about-${source}-${block.id}` })));
   }
   for (const block of originals[""]?.blocks ?? []) if (block.type === "stats") pages.impact.blocks.push({ ...block, id: "impact-highlights" });
-  return pages;
+  return Object.fromEntries(Object.entries(pages).map(([path, page]) => [path, refinePresentation(path, page)]));
 }
 
 /** Keep existing CMS content and photography, while putting the three visitor paths first. */
@@ -514,7 +517,7 @@ export function reorganizeHome(original: PageDoc): PageDoc {
       button("Get Involved", "/get-involved", "secondary"),
     ]),
   );
-  return { ...original, blocks };
+  return refinePresentation("", { ...original, blocks });
 }
 
 export const CLINIC_NEXT_STEPS = options("clinic-next-steps", "How to get care", [
@@ -817,8 +820,9 @@ export function reorganizePage(path: string, original: PageDoc): PageDoc {
         ),
       ) as PageDoc;
     }
-    return updated;
+    return refinePresentation(path, updated);
   }
-  if (path === "team" && !original.blocks.some((b) => b.id === TEAM_PLACEHOLDERS.id)) return { ...original, blocks: [...original.blocks, TEAM_PLACEHOLDERS] };
-  return original;
+  if (path === "team" && !original.blocks.some((b) => b.id === TEAM_PLACEHOLDERS.id))
+    return refinePresentation(path, { ...original, blocks: [...original.blocks, TEAM_PLACEHOLDERS] });
+  return refinePresentation(path, original);
 }

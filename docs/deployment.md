@@ -134,6 +134,8 @@ Only after the new site has been live and checked for a while:
 
 `npm run deploy` builds and uploads the local working copy directly to Cloudflare. It does not commit or push changes to GitHub; Git-based deployment is a separate option described in step 11.
 
+For the Shop & Rentals and photo update, deploy the new code first (or push and wait for the Cloudflare build), then run `npm run db:migrate:remote`. Migration `0006_shop_rentals_and_visuals.sql` adds the three commerce pages and menu item, adds imagery, and simplifies page introductions. The code deployment must finish first because the new content references static image files and new editor fields. Previous content is saved in revisions; unpublished staff drafts are preserved. No media re-import or new R2 bucket is needed. See [the content checklist](visitor-layout-and-content-checklist.md) for image placeholders and unconfirmed details.
+
 For the donation page update, apply `npm run db:migrate:remote` and then run `npm run deploy`. Migration `0002_donation_page.sql` adds the standalone form. Migration `0003_full_donation_page.sql` moves the full Donors page to `/donate`, inserts the sustainability form and all-campaigns link, updates navigation, and redirects `/donors`. It preserves the original page ID, revisions, media, and unpublished edits; the earlier standalone form is retained in the bin. Migration `0004_single_donate_navigation.sql` removes the duplicate menu entry, keeping the primary Donate action. No full content re-import is needed. Use `npm run db:migrate:local` for an existing local database.
 
 | Task | Command |
