@@ -32,16 +32,20 @@ const page = (db: DatabaseSync, path: string) => {
 };
 const block = (doc: PageDoc, id: string) => doc.blocks.find((b) => b.id === id) as Record<string, unknown> & { image?: unknown; items?: { image?: unknown }[] };
 
-describe("2026 Drive photos migration (0010)", () => {
+describe("Drive photos migration (0010)", () => {
   it("puts each new photo in its section, and every photo file exists", () => {
     const db = migratedDatabase();
     for (const which of ["draft", "published"] as const) {
       const home = page(db, "")[which];
       expect(block(home, "home-hero").image).toEqual(PHOTOS.funRun);
       expect(block(home, "home-programs").items!.map((i) => i.image)).toContainEqual(PHOTOS.wellnessWarriors);
+      expect(block(home, "home-programs").items!.map((i) => i.image)).toContainEqual(PHOTOS.clinic);
+      expect(block(home, "home-programs").items!.map((i) => i.image)).toContainEqual(PHOTOS.meals);
       expect(block(home, "home-climate").image).toEqual(PHOTOS.climateLab);
       expect(block(home, "home-shop").items!.map((i) => i.image)).toContainEqual(PHOTOS.donationSorting);
       expect(block(page(db, "services")[which], "family").image).toEqual(PHOTOS.wellnessWarriors);
+      expect(block(page(db, "services")[which], "healthcare").image).toEqual(PHOTOS.clinic);
+      expect(block(page(db, "services")[which], "meals").image).toEqual(PHOTOS.meals);
       expect(block(page(db, "shop")[which], "shop-choices").items!.map((i) => i.image)).toContainEqual(PHOTOS.donationSorting);
       expect(block(page(db, "about")[which], "about-awards").image).toEqual(PHOTOS.youthAwards);
       for (const path of ["", "services", "shop", "about"]) expect(() => pageDocSchema.parse(page(db, path)[which]), path).not.toThrow();
