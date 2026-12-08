@@ -75,6 +75,17 @@ export function PublicApp() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [key]);
 
+  // Links like "/about#section-team-profiles" (header menus, buttons) land on that section once the page
+  // is on screen — React Router doesn't scroll to the hash itself. Re-runs when the same link is clicked again.
+  useEffect(() => {
+    if (!location.hash || !data || loadedKey.current !== key) return;
+    const id = decodeURIComponent(location.hash.slice(1));
+    const smooth = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const frame = requestAnimationFrame(() => scrollToId(id, smooth));
+    return () => cancelAnimationFrame(frame);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [data, location.hash, location.key]);
+
   // Document title + language for client-side navigations
   useEffect(() => {
     if (!data) return;

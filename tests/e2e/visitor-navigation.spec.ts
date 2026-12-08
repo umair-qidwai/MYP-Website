@@ -55,3 +55,20 @@ test("visitor pages fit mobile, tablet and desktop and mobile actions stay acces
   await expect(page).toHaveURL(/\/services$/);
   await expect(menu).toBeHidden();
 });
+
+test("header menu links to a section land on that section, from another page or the same one", async ({ page }) => {
+  await page.goto("/");
+  const nav = page.getByRole("navigation", { name: "Main" });
+  const directory = page.locator("#section-program-directory");
+  const openDirectoryLink = async () => {
+    await nav.getByRole("button", { name: /our programs/i }).hover();
+    await nav.getByRole("link", { name: "Program Directory", exact: true }).click();
+  };
+  await openDirectoryLink();
+  await expect(page).toHaveURL(/\/services#section-program-directory$/);
+  await expect(directory).toBeInViewport();
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
+  await expect(directory).not.toBeInViewport();
+  await openDirectoryLink();
+  await expect(directory).toBeInViewport();
+});

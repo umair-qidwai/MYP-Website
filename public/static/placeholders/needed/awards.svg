@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900" role="img" aria-label="Photo needed: Honorees on stage at the Youth Excellence Awards ceremony">
+<rect width="1200" height="900" fill="#f3eefa"/>
+<rect x="24" y="24" width="1152" height="852" rx="28" fill="none" stroke="#5b2d8e" stroke-opacity=".28" stroke-width="3" stroke-dasharray="14 12"/>
+<g transform="translate(552 252.5) scale(4)" fill="none" stroke="#5b2d8e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></g>
+<text x="600" y="402.5" text-anchor="middle" fill="#5b2d8e" font-family="Inter, Arial, sans-serif" font-size="27.28" font-weight="700" letter-spacing="4">PHOTO NEEDED</text>
+<text x="600" y="462.5" text-anchor="middle" fill="#45206d" font-family="Inter, Arial, sans-serif" font-size="44" font-weight="500">Honorees on stage at the Youth</text>
+<text x="600" y="517.5" text-anchor="middle" fill="#45206d" font-family="Inter, Arial, sans-serif" font-size="44" font-weight="500">Excellence Awards ceremony</text>
+</svg>

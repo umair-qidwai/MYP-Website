@@ -76,6 +76,7 @@ export const PHOTO_NEEDS = {
   "rental-serving": { what: "Serving trays, chafing dishes and utensils", shape: "landscape" },
   "rental-settings": { what: "Table settings: plates, napkins and décor", shape: "landscape" },
   "goods-donation": { what: "Volunteers sorting donated clothing into bins", shape: "landscape" },
+  awards: { what: "Honorees on stage at the Youth Excellence Awards ceremony", shape: "landscape" },
 } as const satisfies Record<string, { what: string; shape: "landscape" | "square" }>;
 
 export type PhotoNeed = keyof typeof PHOTO_NEEDS;
@@ -98,8 +99,10 @@ export const LAYOUT_NAVIGATION: Settings["navigation"] = {
       children: [
         { label: "Leadership & Board", href: "/about#section-team-profiles" },
         { label: "Partners", href: "/about#section-about-collaborators-b_0001m" },
-        { label: "Impact & Reports", href: "/impact" },
+        { label: "Awards & Recognition", href: "/about#section-about-awards" },
         { label: "Jobs", href: "/about#section-about-jobs" },
+        // Last: the only item that opens a different page rather than a section of /about
+        { label: "Impact & Reports", href: "/impact" },
       ],
     },
     {
@@ -468,6 +471,25 @@ const SERVICES: LayoutPage = {
   ],
 };
 
+/** Added to the About page by migration 0008, so "Awards & Recognition" in the menu lands on a section like the others. */
+export const ABOUT_AWARDS = split(
+  "about-awards",
+  "Awards & Recognition",
+  "Youth Excellence Awards",
+  doc(
+    para(
+      "MY Project USA’s Youth Excellence Awards celebrate outstanding young people and the allies, advocates, organizations and community leaders who support, empower and create opportunities for youth.",
+    ),
+    para(
+      "Originally established in honor of Deah Barakat and Chrys Gee, the awards recognize the values they represented: service, compassion, activism, social justice and a commitment to building stronger communities.",
+    ),
+  ),
+  needed("awards"),
+  [btn("About the awards", "/awards"), btn("2026 honoree book", "/awards/2026honorees", "secondary")],
+  "right",
+  "paper",
+);
+
 const ABOUT: LayoutPage = {
   intro: "Protecting youth and uplifting families through education, services and advocacy.",
   blocks: [
@@ -517,6 +539,7 @@ const ABOUT: LayoutPage = {
     { advisors: "about-advisors", heading: "Board of Advisors" },
     { keep: "about-collaborators-b_0001m" },
     { keep: "about-collaborators-b_0001n", set: { layout: "columns" } },
+    ABOUT_AWARDS,
     {
       id: "about-jobs",
       type: "cta",
