@@ -45,6 +45,12 @@ export const PHOTOS = {
   youthGroup: wix("be0c83_ee7bf02c17e64fa796ba8feae777b7bf~mv2.jpg", "MY Project USA youth leaders at a community event", 1180, 1200),
   cafeBanner: wix("be0c83_6b971abdc65648e29cb376ae01c2029a~mv2.jpg", "MY Community Café — kabobs and gyros, feeding the future", 1600, 396),
   svpBanner: wix("be0c83_659d1ec7446349fe91a284aee3e1a922~mv2.png", "MY Project USA Social Ventures Partnerships banner", 1600, 898),
+  // From the Communication shared drive, 2026 (cropped to 4:3, 1600×1200, metadata stripped)
+  funRun: photo("fun-run-2026", "Children collect medals at the finish line of the 2026 Empower the Future 5K, cheered on by families and volunteers", 1600, 1200),
+  youthAwards: photo("youth-awards-2026", "A young honoree holds her award at the 2026 Youth Excellence Awards, alongside MY Project USA leaders", 1600, 1200),
+  donationSorting: photo("donation-sorting", "Volunteers sorting donated household items into bins at the Climate Justice Lab", 1600, 1200),
+  climateLab: photo("climate-lab-volunteers", "Families and volunteers sorting donated goods at the Climate Justice Lab warehouse", 1600, 1200),
+  wellnessWarriors: photo("wellness-warriors", "A facilitator leads an icebreaker at a MY Wellness Warriors youth session", 1600, 1200),
   banquet: wix("be0c83_91681a2af87545dbb8a36fa3bff73821~mv2.jpg", "Flyer: MY Project USA Annual Banquet, January 31, 2027", 1270, 1800),
 };
 
@@ -76,7 +82,6 @@ export const PHOTO_NEEDS = {
   "rental-serving": { what: "Serving trays, chafing dishes and utensils", shape: "landscape" },
   "rental-settings": { what: "Table settings: plates, napkins and décor", shape: "landscape" },
   "goods-donation": { what: "Volunteers sorting donated clothing into bins", shape: "landscape" },
-  awards: { what: "Honorees on stage at the Youth Excellence Awards ceremony", shape: "landscape" },
 } as const satisfies Record<string, { what: string; shape: "landscape" | "square" }>;
 
 export type PhotoNeed = keyof typeof PHOTO_NEEDS;
@@ -205,7 +210,7 @@ const HOME: LayoutPage = {
       "Columbus, Ohio · Since 2014",
       "Protect. Educate. Empower Our Youth.",
       "Free food, healthcare, youth leadership and family support — rooted in the Hilltop community.",
-      PHOTOS.mural,
+      PHOTOS.funRun,
       [btn("Get Help", "/services"), btn("Donate", "/donate", "secondary")],
       false,
     ),
@@ -243,7 +248,7 @@ const HOME: LayoutPage = {
           eyebrow: "Youth",
           title: "MY Leaders Lab & youth programs",
           doc: text("Leadership, service and wellness for young people."),
-          image: PHOTOS.youthGroup,
+          image: PHOTOS.wellnessWarriors,
           buttons: [btn("Youth programs", "/youth")],
         },
         {
@@ -327,7 +332,7 @@ const HOME: LayoutPage = {
         para("Our Climate Justice Warriors turn donated goods into opportunity through reuse, recycling and environmental education."),
         para({ b: "Donations by appointment" }, " · 4004 Fondorf Dr., Columbus, OH 43228"),
       ),
-      PHOTOS.recycling,
+      PHOTOS.climateLab,
       [btn("Donate items", "/cjl-dropoff-locations"), btn("Get involved", "/climatejustice", "secondary")],
       "left",
     ),
@@ -356,7 +361,7 @@ const HOME: LayoutPage = {
         {
           title: "Donate goods",
           text: "Give reusable items through the Climate Justice Lab.",
-          image: needed("goods-donation"),
+          image: PHOTOS.donationSorting,
           link: "/cjl-dropoff-locations",
           linkLabel: "Donation instructions",
         },
@@ -462,7 +467,7 @@ const SERVICES: LayoutPage = {
         para("Leadership, wellness and parenting programs for young people and families."),
         bullets(["MY Leaders Lab & MY Wellness Warriors"], ["Climate Justice Warriors"], ["Wellness Parents"]),
       ),
-      PHOTOS.youthGroup,
+      PHOTOS.wellnessWarriors,
       [btn("Youth programs", "/youth"), btn("Email the youth team", "mailto:Youth@MYProjectUSA.org", "secondary")],
       "left",
     ),
@@ -484,7 +489,7 @@ export const ABOUT_AWARDS = split(
       "Originally established in honor of Deah Barakat and Chrys Gee, the awards recognize the values they represented: service, compassion, activism, social justice and a commitment to building stronger communities.",
     ),
   ),
-  needed("awards"),
+  PHOTOS.youthAwards,
   [btn("About the awards", "/awards"), btn("2026 honoree book", "/awards/2026honorees", "secondary")],
   "right",
   "paper",
@@ -682,7 +687,7 @@ const SHOP: LayoutPage = {
           eyebrow: "Donate",
           title: "Give goods",
           doc: text("Donate reusable items through the Climate Justice Lab, by appointment or at a drop-off point."),
-          image: needed("goods-donation"),
+          image: PHOTOS.donationSorting,
           buttons: [btn("Donation instructions", "/cjl-dropoff-locations")],
         },
       ],

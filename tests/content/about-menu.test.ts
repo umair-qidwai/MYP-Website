@@ -39,7 +39,8 @@ describe("About Us menu and awards section migration (0008)", () => {
     const { draft, published } = aboutPage(db);
     for (const doc of [draft, published]) {
       expect(ids(doc)).toEqual(["about-hero", "team-profiles", "about-awards", "about-jobs"]);
-      expect(doc.blocks[2]).toEqual(ABOUT_AWARDS);
+      // 0008 adds the section with a "photo needed" placeholder; 0010 swaps in the real photo
+      expect(doc.blocks[2]).toEqual({ ...ABOUT_AWARDS, image: expect.objectContaining({ src: "/static/placeholders/needed/awards.svg" }) });
       expect(() => pageDocSchema.parse(doc)).not.toThrow();
     }
     // Every About Us link to a section has that section on the page
