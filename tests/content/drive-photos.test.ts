@@ -4,9 +4,10 @@ import { describe, expect, it } from "vitest";
 import { pageDocSchema, type PageDoc } from "../../shared/blocks";
 import { PHOTOS } from "../../shared/site-layout";
 
-const MIGRATION = readFileSync("migrations/0010_drive_photos_2026.sql", "utf8");
+// 0010 ran on the live site first; 0011 adds the clinic and meals photos found afterwards
+const MIGRATIONS = ["migrations/0010_drive_photos_2026.sql", "migrations/0011_clinic_and_meals_photos.sql"].map((f) => readFileSync(f, "utf8"));
 
-/** The original import plus every migration through 0010; `beforeLast` runs just before 0010. */
+/** The original import plus every migration through 0011; `beforeLast` runs just before 0010. */
 function migratedDatabase(beforeLast?: (db: DatabaseSync) => void) {
   const db = new DatabaseSync(":memory:");
   const names = readdirSync("migrations")
@@ -23,7 +24,7 @@ function migratedDatabase(beforeLast?: (db: DatabaseSync) => void) {
   for (const [key, value] of Object.entries(bundle.settings)) settings.run(key, media(value));
   for (const name of names.filter((name) => name >= "0005" && name < "0010")) db.exec(readFileSync(`migrations/${name}`, "utf8"));
   beforeLast?.(db);
-  db.exec(MIGRATION);
+  for (const sql of MIGRATIONS) db.exec(sql);
   return db;
 }
 const page = (db: DatabaseSync, path: string) => {
@@ -32,7 +33,7 @@ const page = (db: DatabaseSync, path: string) => {
 };
 const block = (doc: PageDoc, id: string) => doc.blocks.find((b) => b.id === id) as Record<string, unknown> & { image?: unknown; items?: { image?: unknown }[] };
 
-describe("Drive photos migration (0010)", () => {
+describe("Real photos migrations (0010, 0011)", () => {
   it("puts each new photo in its section, and every photo file exists", () => {
     const db = migratedDatabase();
     for (const which of ["draft", "published"] as const) {
@@ -69,7 +70,7 @@ describe("Drive photos migration (0010)", () => {
   it("can run twice", () => {
     const db = migratedDatabase();
     const before = ["", "services", "shop", "about"].map((path) => page(db, path));
-    db.exec(MIGRATION);
+    for (const sql of MIGRATIONS) db.exec(sql);
     expect(["", "services", "shop", "about"].map((path) => page(db, path))).toEqual(before);
   });
 });
