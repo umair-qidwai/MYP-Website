@@ -43,7 +43,7 @@ export const PHOTOS = {
   pantry: photo("pantry", "Volunteers preparing food at MY Family Pantry", 640, 853),
   recycling: wix("be0c83_bf807bc27f764519a8c7eeb78d900cb1~mv2.jpg", "Climate Justice Lab youth ambassadors holding “Proud Recyclers” signs", 1600, 1200),
   youthGroup: wix("be0c83_ee7bf02c17e64fa796ba8feae777b7bf~mv2.jpg", "MY Project USA youth leaders at a community event", 1180, 1200),
-  cafeBanner: wix("be0c83_6b971abdc65648e29cb376ae01c2029a~mv2.jpg", "MY Community Café — kabobs and gyros, feeding the future", 1600, 396),
+  cafeBanner: wix("be0c83_6b971abdc65648e29cb376ae01c2029a~mv2.jpg", "MY Community Café: kabobs and gyros, feeding the future", 1600, 396),
   svpBanner: wix("be0c83_659d1ec7446349fe91a284aee3e1a922~mv2.png", "MY Project USA Social Ventures Partnerships banner", 1600, 898),
   // From the Communication shared drive, 2026 (cropped to 4:3, 1600×1200, metadata stripped)
   funRun: photo(
@@ -212,7 +212,7 @@ const HOME: LayoutPage = {
       ...hero(
         "home-hero",
         "Protect. Educate. Empower Our Youth.",
-        "Free food, healthcare, youth leadership and family support — rooted in the Hilltop community.",
+        "Free food, healthcare, youth leadership and family support, rooted in the Hilltop community.",
         PHOTOS.funRun,
         [btn("Get Help", "/services"), btn("Donate", "/donate", "secondary")],
         false,
@@ -425,7 +425,7 @@ const SERVICES: LayoutPage = {
       "Food",
       "The Community Table & MY Soup Kitchen",
       doc(
-        para("Free hot meals for anyone who needs one. No signup — first come, first served."),
+        para("Free hot meals for anyone who needs one. No signup. First come, first served."),
         bullets([{ b: "Hours: " }, "Tue–Sat, noon–3 PM (call to confirm)"], [{ b: "Where: " }, "3275 Sullivant Ave., Columbus"]),
       ),
       PHOTOS.meals,
@@ -571,7 +571,7 @@ const ABOUT: LayoutPage = {
 const CAFE: LayoutPage = {
   intro: "Kabobs, gyros, wraps and platters made fresh, plus catering for every gathering.",
   blocks: [
-    hero("cafe-hero", "MY Community Café", "Kabobs, gyros, wraps and platters made fresh — plus catering for every gathering.", needed("cafe-food"), [
+    hero("cafe-hero", "MY Community Café", "Kabobs, gyros, wraps and platters made fresh, plus catering for every gathering.", needed("cafe-food"), [
       btn("See the menu", "#section-order"),
       btn("Request catering", "#section-catering-intro", "secondary"),
     ]),
@@ -601,7 +601,7 @@ const CAFE: LayoutPage = {
       type: "catalog",
       eyebrow: "Daily takeout",
       heading: "Today’s menu",
-      note: "Sample menu — items and prices are being confirmed. Call for today’s options.",
+      note: "Sample menu. Items and prices are being confirmed. Call for today’s options.",
       layout: "menu",
       filter: true,
       items: [
@@ -633,7 +633,7 @@ const CAFE: LayoutPage = {
       id: "catering-packages",
       type: "catalog",
       heading: "Catering packages",
-      note: "Serving sizes and prices are being confirmed — send an inquiry for a quote.",
+      note: "Serving sizes and prices are being confirmed. Send an inquiry for a quote.",
       layout: "grid",
       items: [
         { title: "Small gathering", text: "Platters for family or team gatherings.", price: "Quote", meta: "Serving size TBC" },
@@ -719,7 +719,7 @@ const STORE: LayoutPage = {
       type: "catalog",
       eyebrow: "Shop donated items",
       heading: "Available items",
-      note: "Sample listings — ask us about current stock and prices.",
+      note: "Sample listings. Ask us about current stock and prices.",
       layout: "grid",
       filter: true,
       items: [
@@ -801,7 +801,7 @@ const STORE: LayoutPage = {
         { id: "item", label: "Item(s) and anything we should know", type: "textarea", required: true },
       ],
       submitLabel: "Send inquiry",
-      successMessage: "Thank you — your inquiry has been received. The team will confirm availability before you visit.",
+      successMessage: "Thank you. Your inquiry has been received. The team will confirm availability before you visit.",
     },
   ],
 };
@@ -819,7 +819,7 @@ const RENTALS: LayoutPage = {
       type: "catalog",
       eyebrow: "Rental categories",
       heading: "What you can rent",
-      note: "Example items — quantities and prices are being confirmed.",
+      note: "Example items. Quantities and prices are being confirmed.",
       layout: "grid",
       filter: true,
       items: [
@@ -870,7 +870,7 @@ const RENTALS: LayoutPage = {
       id: "rental-inquiry",
       type: "form",
       title: "Request availability",
-      intro: "Tell us about your event. A request doesn’t confirm a booking — the team will reply with availability and pricing.",
+      intro: "Tell us about your event. A request doesn’t confirm a booking. The team will reply with availability and pricing.",
       fields: [
         { id: "name", label: "Full name", type: "text", required: true },
         { id: "email", label: "Email", type: "email", required: true },

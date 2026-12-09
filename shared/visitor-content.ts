@@ -251,7 +251,7 @@ export const CLINIC_REQUEST: BlockOf<"form"> = {
       label: "Preferred language",
       type: "select",
       required: true,
-      options: ["English", "Spanish", "French", "Haitian Creole", "Arabic", "Somali", "Another language — please call me"],
+      options: ["English", "Spanish", "French", "Haitian Creole", "Arabic", "Somali", "Another language (please call me)"],
     },
     { id: "contact", label: "Best time and way to contact you", type: "text", required: false },
     { id: "acknowledge", label: "I understand this is a request and my appointment must be confirmed by the clinic team.", type: "checkbox", required: true },

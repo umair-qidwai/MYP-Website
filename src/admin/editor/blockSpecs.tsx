@@ -644,7 +644,7 @@ export const BLOCK_SPECS: BlockSpec[] = [
       title: "",
       fields: [],
       submitLabel: "Send",
-      successMessage: "Thank you — your submission has been received.",
+      successMessage: "Thank you. Your submission has been received.",
     }),
     summary: (b) => (b.type === "form" ? b.title : ""),
   },

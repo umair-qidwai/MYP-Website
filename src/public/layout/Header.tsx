@@ -19,7 +19,7 @@ export function navLabel(label: string) {
 export function Brand() {
   const { settings } = useSite();
   return (
-    <Link to="/" className="flex shrink-0 items-center gap-2.5" aria-label={`${settings.site.name} — home`}>
+    <Link to="/" className="flex shrink-0 items-center gap-2.5" aria-label={`${settings.site.name}, home`}>
       {settings.site.logo && <img src={settings.site.logo.src} alt="" width={32} height={32} className="size-8 object-contain mix-blend-multiply" />}
       <span className="max-w-[4.5rem] text-sm font-semibold leading-tight tracking-[-0.015em] text-ink max-[360px]:hidden sm:max-w-none sm:text-[0.9375rem]">
         {settings.site.name}

@@ -404,7 +404,7 @@ export const blockSchema = z.discriminatedUnion("type", [
       intro: text(2000).optional(),
       fields: z.array(formFieldSchema).min(1).max(30),
       submitLabel: text(60).default("Send"),
-      successMessage: text(500).default("Thank you — your message has been received."),
+      successMessage: text(500).default("Thank you. Your message has been received."),
       privacyNote: text(1000).optional(),
     })
     .strip(),

@@ -212,7 +212,7 @@ function Reports({ items: unsorted, display }: { items: PublicEntry[]; display: 
               ) : (
                 <span className="flex items-center gap-3 rounded-2xl bg-mist px-5 py-4 text-muted">
                   <FileText aria-hidden className="size-5" />
-                  {e.title} — coming soon
+                  {e.title} (coming soon)
                 </span>
               )}
             </li>

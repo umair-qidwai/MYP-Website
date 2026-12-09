@@ -51,7 +51,7 @@ function blockHtml(b: Block, collections: Record<string, PublicEntry[]>, setting
         )
         .join("")}</ul>${buttons(b.buttons)}</section>`;
     case "stats":
-      return `<section>${b.heading ? `<h2>${e(b.heading)}</h2>` : ""}<dl>${b.items.map((i) => `<dt>${e(i.value)}</dt><dd>${e(i.label)}${i.note ? ` — ${e(i.note)}` : ""}</dd>`).join("")}</dl>${b.source ? `<p>${e(b.source)}</p>` : ""}</section>`;
+      return `<section>${b.heading ? `<h2>${e(b.heading)}</h2>` : ""}<dl>${b.items.map((i) => `<dt>${e(i.value)}</dt><dd>${e(i.label)}${i.note ? ` (${e(i.note)})` : ""}</dd>`).join("")}</dl>${b.source ? `<p>${e(b.source)}</p>` : ""}</section>`;
     case "accordion":
       return `<section>${b.heading ? `<h2>${e(b.heading)}</h2>` : ""}${b.items.map((i) => `<details><summary>${e(i.title)}</summary>${richToHtml(i.doc)}</details>`).join("")}</section>`;
     case "cta":
@@ -59,9 +59,9 @@ function blockHtml(b: Block, collections: Record<string, PublicEntry[]>, setting
     case "quote":
       return `<blockquote><p>${e(b.text)}</p>${b.attribution ? `<cite>${e(b.attribution)}</cite>` : ""}</blockquote>`;
     case "timeline":
-      return `<section>${b.heading ? `<h2>${e(b.heading)}</h2>` : ""}<ol>${b.items.map((i) => `<li><strong>${e(i.date)}</strong> ${e(i.title)}${i.text ? ` — ${e(i.text)}` : ""}</li>`).join("")}</ol></section>`;
+      return `<section>${b.heading ? `<h2>${e(b.heading)}</h2>` : ""}<ol>${b.items.map((i) => `<li><strong>${e(i.date)}</strong> ${e(i.title)}${i.text ? `: ${e(i.text)}` : ""}</li>`).join("")}</ol></section>`;
     case "downloads":
-      return `<section>${b.heading ? `<h2>${e(b.heading)}</h2>` : ""}<ul>${b.items.map((i) => `<li>${link(i.file?.url ?? i.url, e(i.title))}${i.description ? ` — ${e(i.description)}` : ""}</li>`).join("")}</ul></section>`;
+      return `<section>${b.heading ? `<h2>${e(b.heading)}</h2>` : ""}<ul>${b.items.map((i) => `<li>${link(i.file?.url ?? i.url, e(i.title))}${i.description ? `: ${e(i.description)}` : ""}</li>`).join("")}</ul></section>`;
     case "embed":
       return `<p><a href="${attr(embedFallbackUrl(b.url, b.provider))}" rel="noopener">${e(b.title)}</a></p>`;
     case "buttons":

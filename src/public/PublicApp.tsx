@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Link, useLocation } from "react-router";
+import { Link, useLocation, useNavigationType } from "react-router";
 import { LazyMotion, MotionConfig } from "motion/react";
 import type { PublicPagePayload } from "@shared/types";
 import { DEFAULT_SETTINGS } from "@shared/settings-defaults";
@@ -42,6 +42,7 @@ function useSmoothInPageLinks() {
 export function PublicApp() {
   useSmoothInPageLinks();
   const location = useLocation();
+  const navigationType = useNavigationType();
   const isPreview = location.pathname.startsWith("/preview");
   const key = isPreview ? (boot?.data.path ?? "") : pathKey(location.pathname);
   const [data, setData] = useState<PublicPagePayload | null>(() => (boot && (isPreview || boot.data.path === key) ? boot.data : null));
@@ -86,6 +87,18 @@ export function PublicApp() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [data, location.hash, location.key]);
 
+  // A link to the page already on screen, without a "#…" (e.g. About Us while reading /about#section-team-profiles,
+  // or the logo on the home page), goes back to the top. Back/forward keeps the browser's own scroll position.
+  const lastLocationKey = useRef(location.key);
+  useEffect(() => {
+    if (location.key === lastLocationKey.current) return;
+    lastLocationKey.current = location.key;
+    if (location.hash || navigationType === "POP" || !data || loadedKey.current !== key) return;
+    const smooth = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: smooth ? "smooth" : ("instant" as ScrollBehavior) });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [location.key]);
+
   // Document title + language for client-side navigations
   useEffect(() => {
     if (!data) return;
@@ -123,7 +136,7 @@ export function PublicApp() {
           )}
           {isPreview && (
             <div className="sticky top-0 z-[45] flex items-center justify-center gap-3 bg-saffron px-4 py-2 text-center text-sm font-semibold text-ink">
-              Preview — this is a draft and is not visible to the public.
+              Preview: this is a draft and is not visible to the public.
               <Link to="/admin/" className="underline">
                 Back to editor
               </Link>

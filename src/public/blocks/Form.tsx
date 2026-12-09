@@ -25,7 +25,7 @@ export function FormBlock({ block, path }: { block: BlockOf<"form">; path: strin
     e.preventDefault();
     if (preview) {
       setState("error");
-      setMessage("This is a preview — forms can only be submitted on the published page.");
+      setMessage("This is a preview. Forms can only be submitted on the published page.");
       return;
     }
     setState("sending");
