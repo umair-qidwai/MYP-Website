@@ -98,6 +98,7 @@ export const blockSchema = z.discriminatedUnion("type", [
       compact: z.boolean().optional(),
       eyebrow: text(120).optional(),
       heading: text(300).min(1, "Add a heading"),
+      highlight: text(120).optional(), // words of the heading set in purple; empty = the last sentence
       body: richDocSchema.optional(),
       image: imageSchema.optional(),
       buttons: z.array(buttonSchema).max(4).default([]),

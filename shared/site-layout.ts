@@ -178,12 +178,12 @@ export type Advisors = { advisors: string; heading: string };
 export type LayoutItem = Block | Keep | Advisors;
 export type LayoutPage = { title?: string; intro: string; blocks: LayoutItem[] };
 
-const hero = (id: string, eyebrow: string, heading: string, summary: string, image: ImageRef, buttons: ButtonRef[], compact = true): BlockOf<"hero"> => ({
+/** Page headers carry no small label above the headline: the headline says it plainly. */
+const hero = (id: string, heading: string, summary: string, image: ImageRef, buttons: ButtonRef[], compact = true): BlockOf<"hero"> => ({
   id,
   type: "hero",
   variant: "image",
   compact,
-  eyebrow,
   heading,
   body: text(summary),
   image,
@@ -208,15 +208,17 @@ const item = (category: string, title: string, rest: Omit<CatalogItem, "category
 const HOME: LayoutPage = {
   intro: "Free food, healthcare, youth leadership and family support in Columbus, Ohio.",
   blocks: [
-    hero(
-      "home-hero",
-      "Columbus, Ohio · Since 2014",
-      "Protect. Educate. Empower Our Youth.",
-      "Free food, healthcare, youth leadership and family support — rooted in the Hilltop community.",
-      PHOTOS.funRun,
-      [btn("Get Help", "/services"), btn("Donate", "/donate", "secondary")],
-      false,
-    ),
+    {
+      ...hero(
+        "home-hero",
+        "Protect. Educate. Empower Our Youth.",
+        "Free food, healthcare, youth leadership and family support — rooted in the Hilltop community.",
+        PHOTOS.funRun,
+        [btn("Get Help", "/services"), btn("Donate", "/donate", "secondary")],
+        false,
+      ),
+      highlight: "Empower",
+    },
     {
       id: "home-programs",
       type: "options",
@@ -386,7 +388,6 @@ const SERVICES: LayoutPage = {
   blocks: [
     hero(
       "help-hero",
-      "Our programs & get help",
       "Find free help for your family",
       "Food, healthcare, jobs and family support. Free for eligible neighbors.",
       PHOTOS.pantry,
@@ -503,7 +504,6 @@ const ABOUT: LayoutPage = {
   blocks: [
     hero(
       "about-hero",
-      "About us",
       "Rooted in Columbus. Serving youth and families.",
       "Protecting youth and uplifting families through education, services and advocacy.",
       PHOTOS.mural,
@@ -564,7 +564,6 @@ const CAFE: LayoutPage = {
   blocks: [
     hero(
       "cafe-hero",
-      "Takeout & catering",
       "MY Community Café",
       "Kabobs, gyros, wraps and platters made fresh — plus catering for every gathering.",
       needed("cafe-food"),
@@ -659,7 +658,7 @@ const SHOP: LayoutPage = {
   title: "Shop & Rentals",
   intro: "Every reused item and rental keeps resources in our community.",
   blocks: [
-    hero("shop-hero", "Shop & rentals", "Buy, rent or donate goods", "Every reused item and rental keeps resources in our community.", needed("store-front"), [
+    hero("shop-hero", "Buy, rent or donate goods", "Every reused item and rental keeps resources in our community.", needed("store-front"), [
       btn("Community Store", "/store"),
       btn("Event Rentals", "/event-rentals", "secondary"),
     ]),
@@ -704,7 +703,6 @@ const STORE: LayoutPage = {
   blocks: [
     hero(
       "store-hero",
-      "Community Store",
       "Pre-loved goods, community impact",
       "Furniture, household goods and clothing given a second life by the Climate Justice Lab.",
       needed("store-front"),
@@ -808,7 +806,6 @@ const RENTALS: LayoutPage = {
   blocks: [
     hero(
       "rentals-hero",
-      "Event rentals",
       "Rent for your next event",
       "Request availability for tables, chairs and serving equipment.",
       needed("rentals-hall"),
@@ -902,7 +899,7 @@ const RENTALS: LayoutPage = {
 const GET_INVOLVED: LayoutPage = {
   intro: "Give your time, skills or support.",
   blocks: [
-    hero("involved-hero", "Get involved", "MY Project USA is your project", "Give your time, skills or support.", PHOTOS.volunteers, [
+    hero("involved-hero", "MY Project USA is your project", "Give your time, skills or support.", PHOTOS.volunteers, [
       btn("Volunteer", "#section-volunteer-application"),
       btn("Partner with us", "#section-partnership-inquiry", "secondary"),
     ]),

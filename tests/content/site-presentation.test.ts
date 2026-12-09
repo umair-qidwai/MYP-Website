@@ -13,7 +13,9 @@ describe("pictures and commerce pages", () => {
       if (["privacy", "terms", "accessibility"].includes(path)) continue;
       expect(page.blocks[0].type, path).toBe("hero");
       if (page.blocks[0].type === "hero") {
-        expect(page.blocks[0].image, path).toBeDefined();
+        // Pages without a photo of their own get a text header instead of repeating a stock photo
+        if (["contacts", "team", "news", "impact", "donate", "volunteer"].includes(path)) expect(page.blocks[0].image, path).toBeUndefined();
+        else expect(page.blocks[0].image, path).toBeDefined();
         expect(richToText(page.blocks[0].body).split(/\s+/).length, `${path} introduction`).toBeLessThanOrEqual(12);
       }
       const refs = [...JSON.stringify(page).matchAll(/"src":"(\/static\/[^"?]+)"/g)].map((m) => m[1]);

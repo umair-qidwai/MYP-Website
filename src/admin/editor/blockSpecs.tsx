@@ -174,6 +174,7 @@ export const BLOCK_SPECS: BlockSpec[] = [
     fields: [
       { key: "eyebrow", label: "Small label above the headline", kind: "text", optional: true },
       { key: "heading", label: "Headline", kind: "text" },
+      { key: "highlight", label: "Words of the headline in purple (leave empty for the last sentence)", kind: "text", optional: true },
       { key: "body", label: "Introduction", kind: "rich", optional: true },
       {
         key: "variant",

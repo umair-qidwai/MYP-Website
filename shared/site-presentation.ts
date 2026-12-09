@@ -34,7 +34,8 @@ export const SHOP_MENU: NavItem = {
   ],
 };
 
-function opening(id: string, heading: string, summary: string, image: ImageRef, buttons: ButtonRef[]): BlockOf<"hero"> {
+function opening(id: string, heading: string, summary: string, image: ImageRef | undefined, buttons: ButtonRef[]): BlockOf<"hero"> {
+  if (!image) return { id, type: "hero", variant: "plain", heading, body: text(summary), buttons };
   return { id, type: "hero", variant: "image", compact: true, heading, body: text(summary), image, buttons };
 }
 function choices(id: string, heading: string, items: BlockOf<"options">["items"]): BlockOf<"options"> {
@@ -179,7 +180,8 @@ export function buildCommercePages(): Record<string, PageDoc> {
   };
 }
 
-const HEADERS: Record<string, { title: string; summary: string; image: ImageRef; buttons: ButtonRef[] }> = {
+/** Pages without a photo of their own get a text header rather than repeating a stock photo used elsewhere. */
+const HEADERS: Record<string, { title: string; summary: string; image?: ImageRef; buttons: ButtonRef[] }> = {
   services: {
     title: "Get Help",
     summary: "Food, healthcare and support for your family.",
@@ -201,13 +203,11 @@ const HEADERS: Record<string, { title: string; summary: string; image: ImageRef;
   impact: {
     title: "Our impact",
     summary: "See what your support makes possible.",
-    image: PAGE_IMAGES.community,
     buttons: [link("Read Our Reports", "#section-impact-reports"), link("Donate", "/donate", "secondary")],
   },
   news: {
     title: "News & events",
     summary: "What’s happening in our community.",
-    image: PAGE_IMAGES.volunteers,
     buttons: [link("Upcoming Events", "/events-2"), link("Subscribe", "/contact-8-1", "secondary")],
   },
   youth: {
@@ -231,25 +231,21 @@ const HEADERS: Record<string, { title: string; summary: string; image: ImageRef;
   donate: {
     title: "Donate",
     summary: "Help youth and families thrive.",
-    image: PAGE_IMAGES.community,
     buttons: [link("Give Now", "#section-donation-form"), link("Giving Questions", "mailto:treasurer@myprojectusa.org", "secondary")],
   },
   contacts: {
     title: "Contact us",
     summary: "We’re here to help.",
-    image: PAGE_IMAGES.volunteers,
     buttons: [link("Call Our Team", "tel:6149050977"), link("Email Us", "mailto:info@myprojectusa.org", "secondary")],
   },
   volunteer: {
     title: "Volunteer",
     summary: "Find your way to make a difference.",
-    image: PAGE_IMAGES.volunteers,
     buttons: [link("Find a Role", "#section-volunteer-start"), link("Apply to Volunteer", "/get-involved#section-volunteer-application", "secondary")],
   },
   team: {
     title: "Our team",
     summary: "The people behind our work.",
-    image: PAGE_IMAGES.volunteers,
     buttons: [link("Join Us", "/get-involved"), link("Contact Us", "/contacts", "secondary")],
   },
 };
@@ -265,6 +261,11 @@ const SERVICE_SUMMARIES = [
   ["Leadership, wellness and family programs.", "Choose a program and check its registration requirements."],
   ["Ask about available clothing, furniture and household items.", "Contact the Climate Justice Lab to arrange a visit."],
 ];
+/** Link cards that stay text-only: a photo on every card would only repeat the same stock photos. */
+const TEXT_CARD_BLOCKS = ["news-explore", "impact-explore", "climate-next-steps", "youth-next-steps", "youth-enrollment", "youth-family"];
+const isFiller = (image?: ImageRef) =>
+  !!image && (image.src.startsWith("/static/placeholders/") || [PAGE_IMAGES.volunteers.src, PAGE_IMAGES.community.src].includes(image.src));
+
 const SERVICE_PHOTOS = [PAGE_IMAGES.pantry, PAGE_IMAGES.clinic, PAGE_IMAGES.meals, PAGE_IMAGES.careers, PAGE_IMAGES.community, PAGE_IMAGES.climate];
 
 function directoryImage(title = ""): ImageRef {
@@ -320,7 +321,9 @@ export function refinePresentation(path: string, source: PageDoc): PageDoc {
         block.showFullText = true;
         delete block.intro;
         block.items.forEach((item, index) => {
-          item.image ??= directoryImage(item.title);
+          if (TEXT_CARD_BLOCKS.includes(block.id)) {
+            if (isFiller(item.image)) delete item.image;
+          } else item.image ??= directoryImage(item.title);
           if (block.id === "visitor-paths") {
             item.doc = text(
               ["Find food, healthcare and family support.", "Find a role and sign up to help.", "Support the programs you care about."][index] ?? "",

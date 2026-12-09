@@ -6,15 +6,34 @@ import { ButtonRow } from "../components/Button";
 import { Img } from "../components/Img";
 import { MuralRibbon } from "../components/MuralRibbon";
 
-/** "Protect. Educate. Empower Our Youth." → the last sentence is set in the brand colour. */
-function Headline({ text }: { text: string }) {
-  const parts = text.match(/[^.!?]+[.!?]+\s*/g);
-  if (!parts || parts.length < 2) return <>{text}</>;
-  const last = parts.pop()!;
+/** Sets `words` in the brand colour wherever they first appear in `text`. */
+function Highlighted({ text, words }: { text: string; words: string }) {
+  const at = text.indexOf(words);
+  if (at < 0) return <>{text}</>;
   return (
     <>
-      {parts.join("")}
-      <span className="text-brand">{last.trim()}</span>
+      {text.slice(0, at)}
+      <span className="text-brand">{words}</span>
+      {text.slice(at + words.length)}
+    </>
+  );
+}
+
+/**
+ * "Protect. Educate. Empower Our Youth." → the words chosen in the editor are set in the brand colour (by default,
+ * the last sentence). On the large home header the last sentence starts its own line and is not broken.
+ */
+function Headline({ text, highlight, keepLastLine }: { text: string; highlight?: string; keepLastLine?: boolean }) {
+  const parts = text.match(/[^.!?]+[.!?]+\s*/g);
+  const words = highlight?.trim();
+  if (!parts || parts.length < 2) return words ? <Highlighted text={text} words={words} /> : <>{text}</>;
+  const last = parts.pop()!.trim();
+  const lead = parts.join("");
+  const lastLine = words ? <Highlighted text={last} words={words} /> : <span className="text-brand">{last}</span>;
+  return (
+    <>
+      {words ? <Highlighted text={lead} words={words} /> : lead}
+      {keepLastLine ? <span className="sm:block sm:whitespace-nowrap">{lastLine}</span> : lastLine}
     </>
   );
 }
@@ -39,7 +58,7 @@ export function HeroBlock({ block }: { block: BlockOf<"hero"> }) {
         <div className="wrap" style={enter(0)}>
           {block.eyebrow && <p className="mb-3 text-[0.75rem] font-semibold uppercase tracking-[0.1em] text-brand">{block.eyebrow}</p>}
           <h1 id="hero-title" className="display mx-auto max-w-3xl text-[clamp(2rem,4vw,3rem)] text-ink">
-            <Headline text={block.heading} />
+            <Headline text={block.heading} highlight={block.highlight} />
           </h1>
           <RichText doc={block.body} className="lede mx-auto mt-5 max-w-xl [&_p+p]:mt-3" />
           <ButtonRow buttons={block.buttons} align="center" className="mt-8" />
@@ -55,7 +74,7 @@ export function HeroBlock({ block }: { block: BlockOf<"hero"> }) {
           <div style={enter(0)}>
             {block.eyebrow && <p className="mb-4 text-[0.75rem] font-semibold uppercase tracking-[0.1em] text-brand">{block.eyebrow}</p>}
             <h1 id="hero-title" className={`display text-ink ${compact ? "text-[clamp(2rem,3.6vw,2.875rem)]" : "text-[clamp(2.25rem,4.6vw,3.75rem)]"}`}>
-              <Headline text={block.heading} />
+              <Headline text={block.heading} highlight={block.highlight} keepLastLine={!compact} />
             </h1>
           </div>
           <div style={enter(0.12)}>
