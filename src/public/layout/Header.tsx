@@ -2,7 +2,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import { Link, useLocation } from "react-router";
 import { AnimatePresence, m, useReducedMotion } from "motion/react";
 import { ChevronDown, Mail, MapPin, Menu, Phone, X } from "lucide-react";
-import type { NavItem } from "@shared/settings";
+import { isSectionLink, type NavItem } from "@shared/settings";
 import { useSite } from "../SiteContext";
 import { SmartLink } from "../components/SmartLink";
 import { SocialIcon, SOCIAL_LABEL } from "../components/SocialIcon";
@@ -27,6 +27,9 @@ export function Brand() {
     </Link>
   );
 }
+
+/** The phone menu lists pages only; the page itself links to its sections. */
+const pagesOnly = (item: NavItem): NavItem => ({ ...item, children: item.children.filter((c, i) => !isSectionLink(c.href, item, i)) });
 
 function DesktopItem({ item, open, onOpen, onClose }: { item: NavItem; open: boolean; onOpen: () => void; onClose: () => void }) {
   const id = useId();
@@ -79,13 +82,18 @@ function DesktopItem({ item, open, onOpen, onClose }: { item: NavItem; open: boo
                   </SmartLink>
                 </li>
               )}
-              {item.children.map((c) => (
+              {item.children.map((c, i) => (
                 <li key={c.label}>
                   <SmartLink
                     href={c.href || "/"}
                     onClick={onClose}
                     aria-current={location.pathname === c.href ? "page" : undefined}
-                    className="block rounded-xl px-3.5 py-2.5 text-[0.875rem] text-ink-2 hover:bg-mist hover:text-ink"
+                    className={
+                      // Sections of a page sit indented under it, smaller and lighter than the pages
+                      isSectionLink(c.href, item, i)
+                        ? "block rounded-xl py-1.5 pl-7 pr-3.5 text-[0.8125rem] text-muted hover:bg-mist hover:text-ink"
+                        : "block rounded-xl px-3.5 py-2.5 text-[0.875rem] text-ink-2 hover:bg-mist hover:text-ink"
+                    }
                   >
                     {navLabel(c.label)}
                   </SmartLink>
@@ -314,7 +322,7 @@ function MobileMenu({ open, onClose, nav }: { open: boolean; onClose: () => void
               </SmartLink>
             </div>
             <ul>
-              {[{ label: "Home", href: "/", children: [] } as NavItem, ...nav].map((item, i) => (
+              {[{ label: "Home", href: "/", children: [] } as NavItem, ...nav.map(pagesOnly)].map((item, i) => (
                 <m.li
                   key={item.label}
                   className="border-b border-line"

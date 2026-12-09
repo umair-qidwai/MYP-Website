@@ -380,6 +380,7 @@ export const blockSchema = z.discriminatedUnion("type", [
     .object({
       ...base,
       type: z.literal("buttons"),
+      label: text(80).optional(), // e.g. "On this page": shows the links as a full-width row of shortcuts
       buttons: z.array(buttonSchema).min(1).max(30),
       align: z.enum(["start", "center"]).default("start"),
     })

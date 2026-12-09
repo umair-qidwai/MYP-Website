@@ -22,6 +22,16 @@ export const navItemSchema = z
   .strip();
 export type NavItem = z.infer<typeof navItemSchema>;
 
+/**
+ * Whether child `index` of a menu item links to a section of a page already listed above it (e.g. /about#section-awards
+ * under About Us at /about). Such links sit indented under their page on desktop and are left out of the phone menu.
+ */
+export function isSectionLink(href: string, item: NavItem, index: number) {
+  const page = href.split("#")[0];
+  if (!href.includes("#") || !page) return false;
+  return page === item.href || item.children.slice(0, index).some((c) => c.href === page);
+}
+
 export const SETTINGS_SCHEMAS = {
   site: z
     .object({

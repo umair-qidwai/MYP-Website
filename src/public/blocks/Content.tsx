@@ -658,6 +658,20 @@ export function DownloadsBlock({ block }: { block: BlockOf<"downloads"> }) {
 
 // ── Buttons ─────────────────────────────────────────────────────────────────
 export function ButtonsBlock({ block }: { block: BlockOf<"buttons"> }) {
+  if (block.label)
+    // A row of shortcuts to this page's sections, lined up with the page's content
+    return (
+      <nav aria-label={block.label} className="wrap">
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-2 border-y border-line py-4 text-[0.9375rem]">
+          <span className="text-muted">{block.label}</span>
+          {block.buttons.map((b) => (
+            <SmartLink key={b.href + b.label} href={b.href} className="font-medium text-ink-2 transition-colors hover:text-brand">
+              {b.label}
+            </SmartLink>
+          ))}
+        </div>
+      </nav>
+    );
   return (
     <Section size="sm">
       <div className={block.align === "center" ? "wrap" : "wrap-text"}>

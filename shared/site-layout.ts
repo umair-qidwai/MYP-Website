@@ -46,7 +46,12 @@ export const PHOTOS = {
   cafeBanner: wix("be0c83_6b971abdc65648e29cb376ae01c2029a~mv2.jpg", "MY Community Café — kabobs and gyros, feeding the future", 1600, 396),
   svpBanner: wix("be0c83_659d1ec7446349fe91a284aee3e1a922~mv2.png", "MY Project USA Social Ventures Partnerships banner", 1600, 898),
   // From the Communication shared drive, 2026 (cropped to 4:3, 1600×1200, metadata stripped)
-  funRun: photo("fun-run-2026", "Children collect medals at the finish line of the 2026 Empower the Future 5K, cheered on by families and volunteers", 1600, 1200),
+  funRun: photo(
+    "fun-run-2026",
+    "Children collect medals at the finish line of the 2026 Empower the Future 5K, cheered on by families and volunteers",
+    1600,
+    1200,
+  ),
   youthAwards: photo("youth-awards-2026", "A young honoree holds her award at the 2026 Youth Excellence Awards, alongside MY Project USA leaders", 1600, 1200),
   donationSorting: photo("donation-sorting", "Volunteers sorting donated household items into bins at the Climate Justice Lab", 1600, 1200),
   climateLab: photo("climate-lab-volunteers", "Families and volunteers sorting donated goods at the Climate Justice Lab warehouse", 1600, 1200),
@@ -109,7 +114,7 @@ export const LAYOUT_NAVIGATION: Settings["navigation"] = {
         { label: "Partners", href: "/about#section-about-collaborators-b_0001m" },
         { label: "Awards & Recognition", href: "/about#section-about-awards" },
         { label: "Jobs", href: "/about#section-about-jobs" },
-        // Last: the only item that opens a different page rather than a section of /about
+        // The four above are sections of /about: indented under it on desktop, left out of the phone menu
         { label: "Impact & Reports", href: "/impact" },
       ],
     },
@@ -120,16 +125,12 @@ export const LAYOUT_NAVIGATION: Settings["navigation"] = {
         { label: "Youth & Family Programs", href: "/youth" },
         { label: "Hilltop Free Clinic", href: "/free-clinic" },
         { label: "Climate Justice Lab", href: "/climatejustice" },
-        { label: "Program Directory", href: "/services#section-program-directory" },
       ],
     },
     {
       label: "Café & Catering",
       href: "/my-community-cafe",
-      children: [
-        { label: "Menu & Ordering", href: "/my-community-cafe#section-order" },
-        { label: "Catering", href: "/my-community-cafe#section-catering-intro" },
-      ],
+      children: [],
     },
     {
       label: "Shop & Rentals",
@@ -144,7 +145,6 @@ export const LAYOUT_NAVIGATION: Settings["navigation"] = {
       href: "/get-involved",
       children: [
         { label: "Volunteer", href: "/volunteer" },
-        { label: "Partner & Sponsor", href: "/get-involved#section-partnership-inquiry" },
         { label: "Social Venture Partnerships", href: "/ventures" },
         { label: "News & Events", href: "/news" },
       ],
@@ -386,13 +386,10 @@ const HOME: LayoutPage = {
 const SERVICES: LayoutPage = {
   intro: "Food, healthcare, jobs and family support. Free for eligible neighbors.",
   blocks: [
-    hero(
-      "help-hero",
-      "Find free help for your family",
-      "Food, healthcare, jobs and family support. Free for eligible neighbors.",
-      PHOTOS.pantry,
-      [btn("Call (614) 905-0977", "tel:6149050977"), btn("All programs", "#section-program-directory", "secondary")],
-    ),
+    hero("help-hero", "Find free help for your family", "Food, healthcare, jobs and family support. Free for eligible neighbors.", PHOTOS.pantry, [
+      btn("Call (614) 905-0977", "tel:6149050977"),
+      btn("All programs", "#section-program-directory", "secondary"),
+    ]),
     {
       id: "help-start",
       type: "cards",
@@ -499,6 +496,17 @@ export const ABOUT_AWARDS = split(
   "paper",
 );
 
+/** Links to the About page's sections, just under its header (the same four as the About Us menu). */
+export const ABOUT_JUMPS: BlockOf<"buttons"> = {
+  id: "about-jumps",
+  type: "buttons",
+  label: "On this page",
+  align: "start",
+  buttons: LAYOUT_NAVIGATION.main[0].children
+    .filter((c) => c.href.startsWith("/about#"))
+    .map((c) => ({ label: c.label, href: c.href.slice("/about".length), style: "link" })),
+};
+
 const ABOUT: LayoutPage = {
   intro: "Protecting youth and uplifting families through education, services and advocacy.",
   blocks: [
@@ -509,6 +517,7 @@ const ABOUT: LayoutPage = {
       PHOTOS.mural,
       [btn("Our impact", "/impact"), btn("Get involved", "/get-involved", "secondary")],
     ),
+    ABOUT_JUMPS,
     split(
       "about-story",
       "Our story",
@@ -562,13 +571,10 @@ const ABOUT: LayoutPage = {
 const CAFE: LayoutPage = {
   intro: "Kabobs, gyros, wraps and platters made fresh, plus catering for every gathering.",
   blocks: [
-    hero(
-      "cafe-hero",
-      "MY Community Café",
-      "Kabobs, gyros, wraps and platters made fresh — plus catering for every gathering.",
-      needed("cafe-food"),
-      [btn("See the menu", "#section-order"), btn("Request catering", "#section-catering-intro", "secondary")],
-    ),
+    hero("cafe-hero", "MY Community Café", "Kabobs, gyros, wraps and platters made fresh — plus catering for every gathering.", needed("cafe-food"), [
+      btn("See the menu", "#section-order"),
+      btn("Request catering", "#section-catering-intro", "secondary"),
+    ]),
     {
       id: "cafe-info",
       type: "cards",
@@ -804,13 +810,10 @@ const RENTALS: LayoutPage = {
   title: "Event Rentals",
   intro: "Request availability for tables, chairs and serving equipment.",
   blocks: [
-    hero(
-      "rentals-hero",
-      "Rent for your next event",
-      "Request availability for tables, chairs and serving equipment.",
-      needed("rentals-hall"),
-      [btn("Request availability", "#section-rental-inquiry"), btn("See items", "#section-rental-items", "secondary")],
-    ),
+    hero("rentals-hero", "Rent for your next event", "Request availability for tables, chairs and serving equipment.", needed("rentals-hall"), [
+      btn("Request availability", "#section-rental-inquiry"),
+      btn("See items", "#section-rental-items", "secondary"),
+    ]),
     {
       id: "rental-items",
       type: "catalog",

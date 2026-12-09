@@ -409,6 +409,7 @@ export const BLOCK_SPECS: BlockSpec[] = [
     description: "One or more buttons linking to pages, forms or donation sites.",
     icon: MousePointerClick,
     fields: [
+      { key: "label", label: "Label before the buttons (e.g. “On this page”, for a row of links to this page’s sections)", kind: "text", optional: true },
       { key: "buttons", label: "Buttons", kind: "buttons", max: 30 },
       {
         key: "align",
