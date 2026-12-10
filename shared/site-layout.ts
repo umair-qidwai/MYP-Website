@@ -273,21 +273,8 @@ const HOME: LayoutPage = {
       ],
     },
     { id: "home-all-programs", type: "buttons", align: "center", buttons: [btn("See all programs", "/services#section-program-directory", "secondary")] },
-    {
-      id: "home-impact",
-      type: "stats",
-      eyebrow: "Our impact · 2014–2025",
-      heading: "Eleven years of service in Central Ohio",
-      tone: "ink",
-      items: [
-        { value: "310K", label: "Youth served" },
-        { value: "200K", label: "Households" },
-        { value: "700K+", label: "Clients served" },
-        { value: "$60+M", label: "Community impact" },
-      ],
-      source: "Figures as published in MY Project USA’s 11-year impact card.",
-      sourceLink: "/impact",
-    },
+    // The full 11-year figures in coloured tiles, the same section as on the Impact page (the original home section)
+    { keep: "b_00004", set: { id: "home-impact", tone: "paper" } },
     {
       id: "home-featured",
       type: "options",
