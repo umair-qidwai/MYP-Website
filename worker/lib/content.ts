@@ -5,6 +5,7 @@
 import { TRANSLATION_LANGS, type BlockOf, type PageDoc } from "@shared/blocks";
 import { getCollection, COLLECTIONS, type EntryDoc } from "@shared/collections";
 import { DEFAULT_SETTINGS, SETTINGS_KEYS, type Settings } from "@shared/settings";
+import { buildSearchIndex, type SearchItem } from "@shared/search";
 import type { PublicEntry, PublicPagePayload } from "@shared/types";
 import { parseJson } from "./util";
 
@@ -148,11 +149,38 @@ export const cachedSettings = (env: Env, ctx: WaitUntil) => cached(env, ctx, "se
 export const cachedPath = (env: Env, ctx: WaitUntil, path: string) =>
   cached(env, ctx, `path:${path.replace(/^\/+|\/+$/g, "").toLowerCase()}`, () => resolvePath(env.DB, path));
 
+/** Everything a visitor can find with the site search: published pages (not those hidden from search engines) and entries. */
+export async function getSearchIndex(db: D1Database): Promise<SearchItem[]> {
+  const [pages, entries] = await db.batch([
+    db.prepare("SELECT path, published_json FROM pages WHERE status = 'published' AND deleted_at IS NULL AND published_json IS NOT NULL"),
+    db.prepare(
+      "SELECT id, collection, slug, title, status, sort_order, sort_date, draft_json, published_json FROM entries WHERE status = 'published' AND deleted_at IS NULL AND published_json IS NOT NULL",
+    ),
+  ]);
+  const settings = await getSettings(db);
+  const docs: { path: string; doc: PageDoc }[] = [];
+  for (const r of pages.results as { path: string; published_json: string }[]) {
+    if (/^(ar|es|fr|ht|so)(\/|$)/.test(r.path)) continue; // old translations, archived
+    const doc = parseJson<PageDoc | null>(r.published_json, null);
+    if (doc && !doc.seo?.noindex) docs.push({ path: r.path, doc });
+  }
+  return buildSearchIndex({
+    pages: docs,
+    entries: (entries.results as EntryRow[]).map((r) => rowToPublicEntry(r)),
+    navigation: settings.navigation.main,
+    programs: settings.programs.items,
+    today: new Date().toISOString().slice(0, 10),
+  });
+}
+
+export const cachedSearchIndex = (env: Env, ctx: WaitUntil) => cached(env, ctx, "search", () => getSearchIndex(env.DB));
+
 /** Purge cache entries after a publish. Pass the paths that changed (and whether settings changed). */
 export async function purge(paths: string[], settings = false): Promise<void> {
   const cache = caches.default;
   const keys = paths.map((p) => `path:${p.replace(/^\/+|\/+$/g, "").toLowerCase()}`);
   if (settings) keys.push("settings");
+  keys.push("search"); // any publish can change what the site search finds
   await Promise.all(keys.map((k) => cache.delete(new Request(`${CACHE_ORIGIN}/${encodeURIComponent(k)}`))));
 }
 

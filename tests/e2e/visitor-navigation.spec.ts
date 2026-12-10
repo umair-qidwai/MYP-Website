@@ -16,6 +16,27 @@ test("visitors can find pantry access instructions and request clinic care", asy
   await expect(page.getByRole("button", { name: "Send Appointment Request" })).toBeVisible();
 });
 
+test("the home page search finds anything on the site and opens the best match", async ({ page }) => {
+  await page.goto("/");
+  const search = page.getByRole("combobox", { name: "Find what you need" });
+  await search.fill("clinic");
+  const results = page.getByRole("listbox", { name: "Search results" });
+  await expect(results.getByRole("option").first()).toContainText("Clinic");
+  await search.fill("no-such-thing-anywhere");
+  await expect(page.getByText("No results for “no-such-thing-anywhere”")).toBeVisible();
+  await search.press("Escape");
+  await expect(results).toBeHidden();
+  await page.getByRole("button", { name: "volunteer", exact: true }).click();
+  await expect(search).toHaveValue("volunteer");
+  await expect(search).toHaveAttribute("aria-activedescendant", /opt-0$/);
+  await search.press("ArrowDown");
+  await expect(search).toHaveAttribute("aria-activedescendant", /opt-1$/);
+  await search.press("ArrowUp");
+  const best = await results.getByRole("option").first().getAttribute("href");
+  await search.press("Enter");
+  await expect(page).toHaveURL((url) => url.pathname + url.hash === best);
+});
+
 test("program directory searches, filters and offers a useful empty result", async ({ page }) => {
   await page.goto("/services#section-program-directory");
   const directory = page.locator("#section-program-directory");

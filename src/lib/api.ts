@@ -1,3 +1,4 @@
+import type { SearchItem } from "@shared/search";
 import type { PublicPagePayload } from "@shared/types";
 
 const cache = new Map<string, { at: number; data: PublicPagePayload }>();
@@ -30,4 +31,21 @@ export async function postJson<T>(url: string, body: unknown, headers: Record<st
   const data = (await res.json().catch(() => ({ error: "Unexpected response from the server." }))) as T & ApiError;
   if (!res.ok) throw Object.assign(new Error(data.error ?? "Request failed"), { status: res.status, details: data.details });
   return data;
+}
+
+let searchIndex: Promise<SearchItem[]> | null = null;
+
+/** The site search list, downloaded once per visit (on first use) and shared by every search box. */
+export function loadSearchIndex(): Promise<SearchItem[]> {
+  searchIndex ??= fetch("/api/public/search", { headers: { accept: "application/json" } })
+    .then((res) => {
+      if (!res.ok) throw new Error(`Search is unavailable (${res.status})`);
+      return res.json() as Promise<{ items: SearchItem[] }>;
+    })
+    .then((d) => d.items)
+    .catch((e) => {
+      searchIndex = null; // let the next attempt try again
+      throw e;
+    });
+  return searchIndex;
 }

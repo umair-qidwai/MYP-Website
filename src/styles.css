@@ -102,6 +102,11 @@ body {
 .on-dark :focus-visible {
   outline-color: #fff;
 }
+/* The site search box shows its own soft focus ring; the result rows are highlighted instead */
+.site-search input:focus-visible,
+.site-search [role="option"]:focus-visible {
+  outline: none;
+}
 
 @layer base {
   img,

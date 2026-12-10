@@ -28,6 +28,8 @@ import { blockAnchor } from "../components/OnThisPage";
 
 export function Blocks({ blocks, collections, path }: { blocks: Block[]; collections: Record<string, PublicEntry[]>; path: string }) {
   let splitIndex = 0;
+  // The home page's opening section carries the site search
+  const searchHero = path === "" ? blocks.find((b) => !b.hidden && b.type === "hero")?.id : undefined;
   return (
     <>
       {blocks.map((b) => {
@@ -44,7 +46,7 @@ export function Blocks({ blocks, collections, path }: { blocks: Block[]; collect
   function renderBlock(b: Block) {
     switch (b.type) {
       case "hero":
-        return <HeroBlock key={b.id} block={b} />;
+        return <HeroBlock key={b.id} block={b} search={b.id === searchHero} />;
       case "richText":
         return <RichTextBlock key={b.id} block={b} />;
       case "statement":

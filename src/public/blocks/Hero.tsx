@@ -5,6 +5,7 @@ import { RichText } from "../components/RichText";
 import { ButtonRow } from "../components/Button";
 import { Img } from "../components/Img";
 import { MuralRibbon } from "../components/MuralRibbon";
+import { SiteSearch } from "../components/SiteSearch";
 
 /** Sets `words` in the brand colour wherever they first appear in `text`. */
 function Highlighted({ text, words }: { text: string; words: string }) {
@@ -42,7 +43,7 @@ function Headline({ text, highlight, keepLastLine }: { text: string; highlight?:
  * Page-opening section. With a photo: headline, one-line mission and buttons beside the photo (which
  * keeps its own proportions), then the mural band. Without: a centred headline.
  */
-export function HeroBlock({ block }: { block: BlockOf<"hero"> }) {
+export function HeroBlock({ block, search }: { block: BlockOf<"hero">; search?: boolean }) {
   const reduce = useReducedMotion();
   const frame = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: frame, offset: ["start end", "end start"] });
@@ -62,13 +63,14 @@ export function HeroBlock({ block }: { block: BlockOf<"hero"> }) {
           </h1>
           <RichText doc={block.body} className="lede mx-auto mt-5 max-w-xl [&_p+p]:mt-3" />
           <ButtonRow buttons={block.buttons} align="center" className="mt-8" />
+          {search && <SiteSearch className="mx-auto mt-10 text-left" />}
         </div>
       </section>
     );
   }
 
   return (
-    <section className={`overflow-hidden pt-28 sm:pt-32 lg:pt-36 ${compact ? "pb-6 sm:pb-10" : ""}`} aria-labelledby="hero-title">
+    <section className={`overflow-x-clip pt-28 sm:pt-32 lg:pt-36 ${compact ? "pb-6 sm:pb-10" : ""}`} aria-labelledby="hero-title">
       <div className="wrap grid items-center gap-10 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
         <div>
           <div style={enter(0)}>
@@ -81,6 +83,11 @@ export function HeroBlock({ block }: { block: BlockOf<"hero"> }) {
             <RichText doc={block.body} className={`${compact ? "mt-4 max-w-lg text-lg leading-relaxed text-ink-2" : "lede mt-6 max-w-xl"} [&_p+p]:mt-3`} />
             <ButtonRow buttons={block.buttons} className="mt-8" />
           </div>
+          {search && (
+            <div className="relative z-20" style={enter(0.18)}>
+              <SiteSearch className="mt-10" />
+            </div>
+          )}
         </div>
         <div ref={frame} style={enter(0.2)}>
           <m.div

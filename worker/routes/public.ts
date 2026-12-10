@@ -1,7 +1,7 @@
 import { z } from "zod";
 import type { BlockOf, FormField, PageDoc } from "@shared/blocks";
 import { createApp, HttpError } from "../app";
-import { cachedPath, withMediaBase } from "../lib/content";
+import { cachedPath, cachedSearchIndex, withMediaBase } from "../lib/content";
 import { body } from "../lib/guards";
 import { hit } from "../lib/ratelimit";
 import { verifyTurnstile } from "../lib/turnstile";
@@ -14,6 +14,13 @@ publicRoutes.get("/page", async (c) => {
   const payload = withMediaBase(await cachedPath(c.env, c.executionCtx, path), c.env.MEDIA_PUBLIC_BASE);
   c.header("Cache-Control", "public, max-age=30");
   return c.json(payload, payload.kind === "notFound" ? 404 : 200);
+});
+
+/** The list the site search matches against in the browser (fetched once, when a visitor starts searching). */
+publicRoutes.get("/search", async (c) => {
+  const items = withMediaBase(await cachedSearchIndex(c.env, c.executionCtx), c.env.MEDIA_PUBLIC_BASE);
+  c.header("Cache-Control", "public, max-age=120");
+  return c.json({ items });
 });
 
 const submitSchema = z.object({
