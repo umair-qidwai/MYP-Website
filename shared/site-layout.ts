@@ -90,6 +90,8 @@ export const PHOTO_NEEDS = {
   "rental-serving": { what: "Serving trays, chafing dishes and utensils", shape: "landscape" },
   "rental-settings": { what: "Table settings: plates, napkins and décor", shape: "landscape" },
   "goods-donation": { what: "Volunteers sorting donated clothing into bins", shape: "landscape" },
+  "youth-garden": { what: "Young people planting or harvesting at the Hilltop Youth Garden", shape: "landscape" },
+  "wellness-parents": { what: "Parents and caregivers talking together at a Wellness Parents gathering", shape: "landscape" },
 } as const satisfies Record<string, { what: string; shape: "landscape" | "square" }>;
 
 export type PhotoNeed = keyof typeof PHOTO_NEEDS;

@@ -390,10 +390,13 @@ export const blockSchema = z.discriminatedUnion("type", [
       ...base,
       type: z.literal("collection"),
       collection: z.string().max(40),
+      eyebrow: text(120).optional(),
       heading: text(200).optional(),
+      intro: text(1000).optional(),
       limit: z.number().int().min(1).max(500).default(12),
       display: z.enum(["grid", "list"]).default("grid"),
       filter: text(80).optional(),
+      search: z.boolean().optional(), // programs: search box and category filters
     })
     .strip(),
   z

@@ -253,7 +253,10 @@ export function buildSearchIndex(src: SearchSource): SearchItem[] {
     }
   }
 
-  for (const p of src.programs ?? []) if (p.name && p.href) out.push({ t: clean(p.name), u: p.href, c: "Program", k: "program", w: 1.3 });
+  // Site settings › Programs, unless the program already has its own page in the list
+  const listed = new Set(out.map((it) => it.u));
+  for (const p of src.programs ?? [])
+    if (p.name && p.href && !listed.has(p.href)) out.push({ t: clean(p.name), u: p.href, c: "Program", k: "program", w: 1.3 });
 
   // The same place reached twice (a program and its page): keep the first, most descriptive one
   const seen = new Set<string>();
@@ -335,12 +338,15 @@ function wordScore(field: string, w: string): number {
   return w.length >= 4 && field.includes(w) ? 0.4 : 0;
 }
 
+const best1 = (field: string, forms: string[]) => Math.max(...forms.map((f) => wordScore(field, f)));
+
 function termScore(it: Prepared, term: string): number {
   // A typed word, its singular ("jobs" → "job"), then the related words, at a discount
   const forms = [...new Set([term, stem(term)])];
-  let best = 0;
-  for (const f of forms) best = Math.max(best, 10 * wordScore(it.nt, f), 8 * wordScore(it.nx, f), 3 * wordScore(it.nc, f), 2 * wordScore(it.nb, f));
-  if (best > 0) return best;
+  const fields = [10 * best1(it.nt, forms), 8 * best1(it.nx, forms), 3 * best1(it.nc, forms), 2 * best1(it.nb, forms)];
+  let best = Math.max(...fields);
+  // The strongest match counts in full; matching in more places (keywords, category and text) breaks ties
+  if (best > 0) return best + 0.2 * (fields.reduce((a, b) => a + b, 0) - best);
   for (const f of forms)
     for (const r of RELATED[f] ?? []) best = Math.max(best, 0.6 * Math.max(10 * wordScore(it.nt, r), 8 * wordScore(it.nx, r), 2 * wordScore(it.nb, r)));
   return best;
@@ -412,15 +418,17 @@ export function searchIndex(index: PreparedIndex, query: string, limit = 8): Sea
   scored.sort((a, b) => b.score - a.score || a.item.t.length - b.item.t.length);
   const perPage = new Map<string, number>();
   const titles = new Set<string>();
+  const urls = new Set<string>();
   const out: SearchResult[] = [];
   for (const r of scored) {
     // One "Hilltop Free Clinic" is enough, even if three pages have a section by that name
     const title = normalize(r.item.t);
     const page = r.item.u.split("#")[0];
     const n = perPage.get(page) ?? 0;
-    if (n >= 2 || titles.has(title)) continue;
+    if (n >= 2 || titles.has(title) || urls.has(r.item.u)) continue;
     perPage.set(page, n + 1);
     titles.add(title);
+    urls.add(r.item.u);
     const { item } = r;
     out.push({ ...r, item: { t: item.t, u: item.u, c: item.c, k: item.k, b: item.b } });
     if (out.length >= limit) break;

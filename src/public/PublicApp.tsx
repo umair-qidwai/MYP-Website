@@ -60,6 +60,12 @@ export function PublicApp() {
     setError(null);
     fetchPage(key, ac.signal)
       .then((d) => {
+        // An old address (a moved program, an imported Wix link) is redirected by the server, not the API:
+        // load it as a full page once so the redirect applies. A real 404 comes back with the server's own copy.
+        if (d.kind === "notFound" && loadedKey.current !== null) {
+          window.location.replace(window.location.href);
+          return;
+        }
         loadedKey.current = key;
         setData(d);
         setLoading(false);

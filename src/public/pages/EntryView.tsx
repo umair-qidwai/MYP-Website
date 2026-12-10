@@ -9,8 +9,14 @@ import { RichText } from "../components/RichText";
 import { Reveal } from "../components/Reveal";
 import { Button } from "../components/Button";
 import { fmtDate } from "../blocks/Collection";
+import { ProgramView } from "./ProgramView";
 
 export function EntryView({ collection, entry, related }: { collection: string; entry: PublicEntry; related: PublicEntry[] }) {
+  if (collection === "programs") return <ProgramView entry={entry} related={related} />;
+  return <GenericEntry collection={collection} entry={entry} related={related} />;
+}
+
+function GenericEntry({ collection, entry, related }: { collection: string; entry: PublicEntry; related: PublicEntry[] }) {
   const def = getCollection(collection);
   const d = entry.data;
   const image = d.image as ImageRef | undefined;

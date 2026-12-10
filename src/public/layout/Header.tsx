@@ -204,7 +204,7 @@ export function Header() {
             </nav>
             <div className="flex items-center gap-1.5">
               <SmartLink
-                href="/services"
+                href="/programs"
                 className="inline-flex h-11 shrink-0 items-center rounded-full bg-brand-soft px-3 text-sm font-medium text-brand transition-colors hover:bg-brand/15 sm:px-4"
               >
                 Get Help
@@ -300,7 +300,7 @@ function MobileMenu({ open, onClose, nav }: { open: boolean; onClose: () => void
           <nav aria-label="Mobile" className="px-7 pb-12 pt-4">
             <div className="mb-6 flex flex-wrap gap-2" aria-label="Quick actions">
               <SmartLink
-                href="/services"
+                href="/programs"
                 onClick={onClose}
                 className="inline-flex min-h-11 items-center rounded-full bg-brand px-5 py-2.5 text-base font-medium text-white"
               >

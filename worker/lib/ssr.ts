@@ -78,7 +78,9 @@ function blockHtml(b: Block, collections: Record<string, PublicEntry[]>, setting
       return `<section>${b.heading ? `<h2>${e(b.heading)}</h2>` : ""}<ul>${items
         .map(
           (it) =>
-            `<li>${def?.publicPath ? `<a href="/${def.publicPath}/${attr(it.slug)}">${e(it.title)}</a>` : link(String(it.data.url ?? ""), e(it.title))}</li>`,
+            `<li>${def?.publicPath ? `<a href="/${def.publicPath}/${attr(it.slug)}">${e(it.title)}</a>` : link(String(it.data.url ?? ""), e(it.title))}${
+              b.collection === "programs" && it.data.summary ? ` ${e(String(it.data.summary))}` : ""
+            }</li>`,
         )
         .join("")}</ul></section>`;
     }
@@ -122,6 +124,21 @@ export function renderSnapshot(payload: PublicPagePayload, settings: Settings): 
     main = `${hasHero || p.hideTitle ? "" : `<h1>${e(p.title)}</h1>`}${p.blocks.map((b) => blockHtml(b, payload.collections, settings)).join("")}`;
   } else if (payload.kind === "entry") {
     const d = payload.entry.data;
+    if (payload.collection === "programs") {
+      const fact = (label: string, value: unknown) => (typeof value === "string" && value.trim() ? `<li>${e(label)}: ${e(value)}</li>` : "");
+      main = `<article><h1>${e(payload.entry.title)}</h1>${d.summary ? `<p>${e(String(d.summary))}</p>` : ""}<ul>${[
+        fact("Who it’s for", d.audience),
+        fact("Cost", d.cost),
+        fact("How to start", d.access),
+        fact("When", d.schedule),
+        fact("Where", d.location),
+        fact("Phone", d.phone),
+        fact("Email", d.email),
+      ].join("")}</ul>${richToHtml(d.body as RichDoc | undefined)}${d.helpText ? `<p>${e(String(d.helpText))}</p>` : ""}${
+        d.helpUrl && d.helpLabel ? `<p>${link(String(d.helpUrl), e(String(d.helpLabel)))}</p>` : ""
+      }${richToHtml(d.faq as RichDoc | undefined)}</article>`;
+      return `<div class="ssr">${navHtml(settings)}<main id="main">${main}</main>${footerHtml(settings)}</div>`;
+    }
     main = `<article><h1>${e(payload.entry.title)}</h1>${d.date ? `<p><time datetime="${attr(String(d.date))}">${e(String(d.date))}</time></p>` : ""}${d.summary ? `<p>${e(String(d.summary))}</p>` : ""}${richToHtml(d.body as RichDoc | undefined)}</article>`;
   } else {
     main = `<h1>Page not found</h1><p>Sorry, we couldn't find that page.</p><p><a href="/">Go to the homepage</a></p>`;

@@ -49,6 +49,17 @@ Photos are resized automatically, and hidden location data from phones is remove
 Events → **Add event** → title → fill in date, time, location, price, image, details, and an optional registration link → **Publish**.
 It appears on the Events page and gets its own page. Past events can be **archived** (hidden but kept).
 
+## Programs
+
+Every program is described once, in **Programs**. That one entry feeds the program directory (/programs), the program's own page (/programs/its-name), the site search and, for the first six, the cards on the home page.
+
+- **Edit a program:** Programs → open it → change the short description, photo, who it's for, hours, location, the "Get help or join", "Volunteer" and "Donate" links, or the About and Common questions text → **Publish**. Anything left empty is simply hidden on the page.
+- **Common questions:** write each question as a heading, with its answer underneath. Each one opens and closes on the page.
+- **Add a program:** Programs → **Add program** → title → choose a **Category** and write the **Short description** → fill in the rest → **Publish**. It appears in the directory under its category straight away.
+- **Order:** reorder programs (↑ ↓) to change the directory order. The first six show on the home page.
+- **Search words:** add words people might type that aren't in the text (for example "groceries, food bank" for the pantry).
+- The clinic appointment form is its own page, **Request a Clinic Appointment** (/programs/hilltop-free-clinic/request), edited like any other page.
+
 ## Upload a report
 
 Reports → **Add report** → title → choose the **Type** (Annual Report, Financial Statement, Tax Return…) and **Year** → upload the PDF in **Document** → optional cover image → **Publish**.

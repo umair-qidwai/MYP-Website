@@ -3,6 +3,7 @@ import { buildDonationPage } from "../../shared/donation";
 import { pageDocSchema } from "../../shared/blocks";
 import { VISITOR_QUICK_LINKS } from "../../shared/visitor-content";
 import { applyLayout, LAYOUT_NAVIGATION } from "../../shared/site-layout";
+import { withProgramCards, withProgramLinks, withProgramsMenu } from "../../shared/programs-content";
 
 export const E2E_PASSWORD = "Fixture-Lantern-River-2026";
 export const ADMIN = "admin@e2e.test";
@@ -28,8 +29,8 @@ export function FIXTURE({ photo, logo, pdf }: { photo: Img; logo: Img; pdf: Pdf 
         copyright: "© Fixture",
       },
       social: { links: [{ platform: "facebook", url: "https://www.facebook.com/example" }] },
-      navigation: LAYOUT_NAVIGATION,
-      quickLinks: VISITOR_QUICK_LINKS,
+      navigation: withProgramLinks(withProgramsMenu(LAYOUT_NAVIGATION)),
+      quickLinks: withProgramLinks(VISITOR_QUICK_LINKS),
       programs: {
         heading: "Fixture initiatives",
         items: [
@@ -212,7 +213,7 @@ export function FIXTURE({ photo, logo, pdf }: { photo: Img; logo: Img; pdf: Pdf 
       const updated = applyLayout("", original);
       // Keep the fixture's short, fictional introduction while using the current layout.
       if (updated.blocks[0]?.type === "hero" && original.blocks[0]?.type === "hero") updated.blocks[0].body = original.blocks[0].body;
-      return { ...p, doc: updated };
+      return { ...p, doc: withProgramLinks(withProgramCards(updated)) };
     }),
   };
 }

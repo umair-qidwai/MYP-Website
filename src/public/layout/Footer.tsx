@@ -7,7 +7,7 @@ import { MuralRibbon } from "../components/MuralRibbon";
 import { navLabel } from "./Header";
 
 const PARTICIPATE = [
-  { label: "Get Help", href: "/services" },
+  { label: "Get Help", href: "/programs" },
   { label: "Volunteer", href: "/volunteer" },
   { label: "Donate", href: "/donate" },
   { label: "News & Events", href: "/news" },

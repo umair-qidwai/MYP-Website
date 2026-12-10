@@ -15,7 +15,7 @@ test("Shop & Rentals is in the desktop menu and its pages have working images", 
   await expect(listings.getByRole("button", { name: "Furniture", exact: true })).toHaveAttribute("aria-pressed", "true");
   await expect(listings.getByRole("heading", { name: "Three-seat sofa" })).toBeVisible();
   await expect(listings.getByRole("heading", { name: "Winter coats" })).toBeHidden();
-  for (const path of ["/shop", "/store", "/event-rentals", "/services"]) {
+  for (const path of ["/shop", "/store", "/event-rentals", "/programs"]) {
     for (const width of [375, 768, 1280, 1440]) {
       await page.setViewportSize({ width, height: 900 });
       await page.goto(path);

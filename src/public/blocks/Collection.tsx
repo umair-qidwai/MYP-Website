@@ -8,6 +8,7 @@ import { Img } from "../components/Img";
 import { Reveal } from "../components/Reveal";
 import { SmartLink } from "../components/SmartLink";
 import { Section, fmtSize } from "./Content";
+import { ProgramCards, ProgramDirectory } from "./Programs";
 
 export const fmtDate = (d?: unknown) => {
   if (typeof d !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(d)) return "";
@@ -22,6 +23,23 @@ export function CollectionBlock({ block, entries }: { block: BlockOf<"collection
   if (block.filter) items = items.filter((e) => String(e.data.category ?? "") === block.filter);
   items = items.slice(0, block.limit);
   if (!def) return null;
+  if (block.collection === "programs") {
+    return (
+      <Section>
+        <div className="wrap">
+          {(block.eyebrow || block.heading || block.intro) && (
+            <Reveal className="mx-auto mb-8 max-w-2xl text-center md:mb-10">
+              {block.eyebrow && <p className="mb-3 text-[0.75rem] font-semibold uppercase tracking-[0.1em] text-brand">{block.eyebrow}</p>}
+              {block.heading && <h2 className="headline text-[clamp(1.625rem,2.8vw,2.25rem)] text-ink">{block.heading}</h2>}
+              {block.intro && <p className="mx-auto mt-4 max-w-xl text-[1.0625rem] leading-relaxed text-muted">{block.intro}</p>}
+            </Reveal>
+          )}
+          {block.search ? <ProgramDirectory block={block} entries={items} /> : <ProgramCards items={items} />}
+          {items.length === 0 && !block.search && <p className="text-center text-muted">Nothing here yet.</p>}
+        </div>
+      </Section>
+    );
+  }
   return (
     <Section>
       <div className="wrap">

@@ -98,11 +98,11 @@ test.describe("public website", () => {
 
   test("in-page links glide to their section", async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 600 });
-    await page.goto("/services");
+    await page.goto("/programs/hilltop-free-clinic");
     const early = await page.evaluate(() => window.scrollY);
-    await page.getByRole("link", { name: "Healthcare: See details" }).click();
-    await expect(page).toHaveURL(/#section-healthcare$/);
-    await expect(page.getByRole("heading", { level: 2, name: "Hilltop Free Clinic" })).toBeInViewport();
+    await page.locator("article header").getByRole("link", { name: "Donate", exact: true }).click();
+    await expect(page).toHaveURL(/#take-part$/);
+    await expect(page.getByRole("heading", { level: 2, name: "Ways to take part" })).toBeInViewport();
     let last = -1;
     await expect
       .poll(async () => {

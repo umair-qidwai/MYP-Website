@@ -8,7 +8,7 @@ describe("clinic appointment requests", () => {
       method: "POST",
       headers: { "cf-connecting-ip": freshIp() },
       body: {
-        path: "services",
+        path: "programs/hilltop-free-clinic/request",
         formId: "clinic-request",
         turnstileToken: "pass",
         values: {
@@ -39,7 +39,7 @@ describe("clinic appointment requests", () => {
       const response = await call("/api/public/forms/submit", {
         method: "POST",
         headers: { "cf-connecting-ip": freshIp() },
-        body: { path: "services", formId: "clinic-request", turnstileToken: "pass", values },
+        body: { path: "programs/hilltop-free-clinic/request", formId: "clinic-request", turnstileToken: "pass", values },
       });
       expect(response.status).toBe(422);
     }

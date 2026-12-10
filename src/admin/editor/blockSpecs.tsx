@@ -496,12 +496,14 @@ export const BLOCK_SPECS: BlockSpec[] = [
   },
   {
     type: "collection",
-    label: "List of events, articles, news or reports",
+    label: "List of programs, events, articles, news or reports",
     description: "Automatically shows items from a collection — new items appear by themselves.",
     icon: Rows3,
     fields: [
       { key: "collection", label: "Show", kind: "select", options: COLLECTIONS.map((c) => ({ value: c.key, label: c.label })) },
+      { key: "eyebrow", label: "Small label above the heading", kind: "text", optional: true },
       { key: "heading", label: "Heading", kind: "text", optional: true },
+      { key: "intro", label: "One line under the heading", kind: "text", optional: true },
       { key: "limit", label: "How many to show", kind: "number", min: 1, max: 500 },
       {
         key: "display",
@@ -514,11 +516,12 @@ export const BLOCK_SPECS: BlockSpec[] = [
       },
       {
         key: "filter",
-        label: "Only reports of this type (reports only)",
+        label: "Only this type or category (reports and programs)",
         kind: "text",
         optional: true,
-        help: "For example: Tax Return. Leave empty to show everything.",
+        help: "For example: Tax Return, or a program category such as Youth. Leave empty to show everything.",
       },
+      { key: "search", label: "Let visitors search and filter (programs)", kind: "toggle", optional: true },
     ],
     create: () => ({ id: newBlockId(), type: "collection", collection: "events", limit: 12, display: "grid" }),
     summary: (b) =>

@@ -68,7 +68,7 @@ test.describe("admin dashboard", () => {
     // Private preview (needs the session)
     const preview = await context.newPage();
     await preview.goto("/preview/e2e-programs");
-    await expect(preview.getByText("Preview — this is a draft")).toBeVisible();
+    await expect(preview.getByText("Preview: this is a draft")).toBeVisible();
     await expect(preview.getByText("Our new summer programs start soon.")).toBeVisible();
     await preview.close();
 
