@@ -80,6 +80,20 @@ const SOURCE: SearchSource = {
       date: null,
       data: { category: "Annual Report", year: "2022", file: { url: "/media/r.pdf" } },
     },
+    {
+      id: "p1",
+      collection: "programs",
+      slug: "my-family-pantry",
+      title: "MY Family Pantry",
+      date: null,
+      data: {
+        category: "Food",
+        summary: "Free groceries for families.",
+        schedule: "Tuesdays 10 AM to 2 PM",
+        keywords: "food bank, free food",
+        faq: { type: "doc", content: [{ type: "heading", attrs: { level: 3 }, content: [{ type: "text", text: "Is halal meat available?" }] }] },
+      },
+    },
     { id: "n1", collection: "news", slug: "no-link", title: "Story without a link", date: null, data: {} },
   ],
 };
@@ -115,6 +129,16 @@ describe("Site search index", () => {
 });
 
 describe("Site search results", () => {
+  it("finds a program page by its keywords, FAQ and hours, and shows its category", () => {
+    const bank = find("food bank")[0];
+    expect(bank.item).toMatchObject({ u: "/programs/my-family-pantry", c: "Food", k: "program" });
+    expect(find("halal")[0].item.u).toBe("/programs/my-family-pantry");
+    expect(find("tuesdays")[0].item.u).toBe("/programs/my-family-pantry");
+    // The program page wins over the Site settings link and the /services card of the same name
+    expect(find("pantry").filter((r) => r.item.t === "MY Family Pantry")).toHaveLength(1);
+    expect(find("pantry")[0].item.u).toBe("/programs/my-family-pantry");
+  });
+
   it("puts the page itself first, then its sections, without repeating a title", () => {
     const r = find("clinic");
     expect(r[0].item.u).toBe("/free-clinic");

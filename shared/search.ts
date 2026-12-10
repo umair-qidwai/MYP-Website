@@ -22,6 +22,8 @@ export type SearchItem = {
   k: SearchKind;
   /** Text to search and to quote from */
   b?: string;
+  /** Extra words that find it as well as its title does, never shown (a program's keywords: "groceries, food bank") */
+  x?: string;
   /** Ranking weight: menu pages above old pages, upcoming events above past ones */
   w?: number;
 };
@@ -234,17 +236,20 @@ export function buildSearchIndex(src: SearchSource): SearchItem[] {
           b: body || undefined,
           w: 0.95,
         });
-    } else if (def?.publicPath) {
-      // Any other collection with its own pages (e.g. programs at /programs/<slug>)
-      const isProgram = e.collection === "programs";
+    } else if (e.collection === "programs") {
+      const richText = (key: string) => docText(d[key] as RichDoc | undefined);
       out.push({
         t: clean(e.title),
-        u: `/${def.publicPath}/${e.slug}`,
-        c: str("category") || (isProgram ? "Program" : def.singular),
-        k: isProgram ? "program" : "page",
-        b: cut(join(body, str("description"), str("eligibility"), str("hours")), BODY_MAX) || undefined,
-        w: isProgram ? 1.5 : 1,
+        u: `/${def?.publicPath ?? "programs"}/${e.slug}`,
+        c: str("category") || "Program",
+        k: "program",
+        b: cut(join(str("summary"), str("audience"), str("schedule"), str("location"), str("cost"), richText("body"), richText("faq")), BODY_MAX) || undefined,
+        x: clean(join(str("keywords").replace(/,/g, " "), str("category"))) || undefined,
+        w: 1.5,
       });
+    } else if (def?.publicPath) {
+      // Any other collection with its own pages
+      out.push({ t: clean(e.title), u: `/${def.publicPath}/${e.slug}`, c: def.singular, k: "page", b: body || undefined, w: 1 });
     }
   }
 
@@ -315,11 +320,11 @@ export const stem = (w: string) =>
         ? w.slice(0, -1)
         : w;
 
-type Prepared = SearchItem & { nt: string; nc: string; nb: string };
+type Prepared = SearchItem & { nt: string; nc: string; nb: string; nx: string };
 export type PreparedIndex = Prepared[];
 
 export const prepareIndex = (items: SearchItem[]): PreparedIndex =>
-  items.map((it) => ({ ...it, nt: ` ${normalize(it.t)} `, nc: ` ${normalize(it.c)} `, nb: ` ${normalize(it.b ?? "")} ` }));
+  items.map((it) => ({ ...it, nt: ` ${normalize(it.t)} `, nc: ` ${normalize(it.c)} `, nb: ` ${normalize(it.b ?? "")} `, nx: ` ${normalize(it.x ?? "")} ` }));
 
 export type SearchResult = { item: SearchItem; score: number; snippet?: string };
 
@@ -334,9 +339,10 @@ function termScore(it: Prepared, term: string): number {
   // A typed word, its singular ("jobs" → "job"), then the related words, at a discount
   const forms = [...new Set([term, stem(term)])];
   let best = 0;
-  for (const f of forms) best = Math.max(best, 10 * wordScore(it.nt, f), 3 * wordScore(it.nc, f), 2 * wordScore(it.nb, f));
+  for (const f of forms) best = Math.max(best, 10 * wordScore(it.nt, f), 8 * wordScore(it.nx, f), 3 * wordScore(it.nc, f), 2 * wordScore(it.nb, f));
   if (best > 0) return best;
-  for (const f of forms) for (const r of RELATED[f] ?? []) best = Math.max(best, 0.6 * Math.max(10 * wordScore(it.nt, r), 2 * wordScore(it.nb, r)));
+  for (const f of forms)
+    for (const r of RELATED[f] ?? []) best = Math.max(best, 0.6 * Math.max(10 * wordScore(it.nt, r), 8 * wordScore(it.nx, r), 2 * wordScore(it.nb, r)));
   return best;
 }
 
