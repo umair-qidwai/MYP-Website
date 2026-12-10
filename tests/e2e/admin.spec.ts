@@ -34,7 +34,7 @@ test.describe("admin dashboard", () => {
       .getByRole("button", { name: /^Page introduction/ })
       .first()
       .click();
-    await expect(page.getByLabel("Use a compact page header")).toBeChecked();
+    await expect(page.getByLabel("Hide photo effects and mural")).toBeChecked();
     await expect(page.getByLabel("Headline", { exact: true })).toHaveValue("Buy, rent or donate goods");
     await page.goto("/admin/pages");
     await expect(page.getByRole("link", { name: /^Community Store/ })).toBeVisible();

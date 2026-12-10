@@ -57,10 +57,10 @@ export function PageView({
   return (
     <article lang={page.lang} dir={LANGUAGES[lang]?.dir}>
       {showTitle ? (
-        <header className="pb-4 pt-32 text-center sm:pt-36 md:pb-8 lg:pt-40" style={{ animation: "fade-up .9s var(--ease-out-expo) both" }}>
+        <header className="page-header pb-4 text-center md:pb-8" style={{ animation: "fade-up .9s var(--ease-out-expo) both" }}>
           <div className="wrap">
             {section && section.toLowerCase() !== page.title.toLowerCase() && <p className="eyebrow mb-4 text-muted">{section}</p>}
-            <h1 className="display mx-auto max-w-3xl text-[clamp(2rem,4vw,3rem)] text-ink">{page.title}</h1>
+            <h1 className="display page-title mx-auto max-w-3xl text-ink">{page.title}</h1>
             {page.intro && <p className="lede mx-auto mt-6 max-w-2xl">{page.intro}</p>}
             {translations && (
               <div className="mt-8">

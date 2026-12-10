@@ -154,6 +154,7 @@ export const blockSchema = z.discriminatedUnion("type", [
     .object({
       ...base,
       type: z.literal("split"),
+      layout: z.enum(["image", "heading-left"]).optional(),
       eyebrow: text(120).optional(),
       heading: text(300).optional(),
       doc: richDocSchema,
@@ -276,6 +277,7 @@ export const blockSchema = z.discriminatedUnion("type", [
     .object({
       ...base,
       type: z.literal("accordion"),
+      layout: z.enum(["centered", "heading-left"]).optional(),
       heading: text(200).optional(),
       items: z.array(z.object({ title: text(300).min(1), doc: richDocSchema }).strip()).max(100),
     })

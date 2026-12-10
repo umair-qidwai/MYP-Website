@@ -86,10 +86,20 @@ export const BLOCK_SPECS: BlockSpec[] = [
   },
   {
     type: "split",
-    label: "Picture with text",
-    description: "An image beside a heading, text and buttons.",
+    label: "Split section",
+    description: "An image or heading beside text and buttons.",
     icon: Columns2,
     fields: [
+      {
+        key: "layout",
+        label: "Layout",
+        kind: "select",
+        options: [
+          { value: "image", label: "Image beside text (default)" },
+          { value: "heading-left", label: "Heading beside text" },
+        ],
+        help: "Heading beside text uses the heading and text fields without an image.",
+      },
       { key: "eyebrow", label: "Small label above the heading", kind: "text", optional: true },
       { key: "heading", label: "Heading", kind: "text", optional: true },
       { key: "doc", label: "Text", kind: "rich" },
@@ -169,7 +179,7 @@ export const BLOCK_SPECS: BlockSpec[] = [
   {
     type: "hero",
     label: "Page introduction",
-    description: "A big headline at the top of a page.",
+    description: "The headline and introduction at the top of a page.",
     icon: Sparkles,
     fields: [
       { key: "eyebrow", label: "Small label above the headline", kind: "text", optional: true },
@@ -182,11 +192,11 @@ export const BLOCK_SPECS: BlockSpec[] = [
         kind: "select",
         options: [
           { value: "plain", label: "Headline only" },
-          { value: "image", label: "Headline with a large photo" },
+          { value: "image", label: "Headline with a photo" },
         ],
       },
       { key: "image", label: "Image", kind: "image", optional: true },
-      { key: "compact", label: "Use a compact page header", kind: "toggle" },
+      { key: "compact", label: "Hide photo effects and mural", kind: "toggle" },
       { key: "buttons", label: "Buttons", kind: "buttons", max: 4 },
     ],
     create: () => ({ id: newBlockId(), type: "hero", variant: "plain", heading: "", buttons: [] }),
@@ -372,6 +382,15 @@ export const BLOCK_SPECS: BlockSpec[] = [
     description: "Expandable sections — great for FAQs.",
     icon: ListCollapse,
     fields: [
+      {
+        key: "layout",
+        label: "Layout",
+        kind: "select",
+        options: [
+          { value: "centered", label: "Centered (default)" },
+          { value: "heading-left", label: "Heading beside questions" },
+        ],
+      },
       { key: "heading", label: "Heading", kind: "text", optional: true },
       {
         key: "items",

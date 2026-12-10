@@ -169,15 +169,15 @@ export function ProgramView({ entry, related }: { entry: PublicEntry; related: P
 
   return (
     <article>
-      <header className="pt-28 sm:pt-32 lg:pt-36" style={{ animation: "fade-up .9s var(--ease-out-expo) both" }}>
-        <div className={`wrap grid items-center gap-10 ${image ? "lg:grid-cols-[1fr_1.05fr] lg:gap-16" : ""}`}>
+      <header className="page-header" style={{ animation: "fade-up .9s var(--ease-out-expo) both" }}>
+        <div className={`wrap grid items-center gap-10 ${image ? "lg:grid-cols-[1fr_1.1fr] lg:gap-16" : ""}`}>
           <div className={image ? "" : "mx-auto max-w-3xl text-center"}>
             <Link to="/programs" className="inline-flex items-center gap-0.5 text-[0.875rem] text-brand hover:underline">
               <ChevronLeft className="size-4" aria-hidden /> All programs
             </Link>
             {category && <p className="eyebrow mt-6 text-brand">{category}</p>}
-            <h1 className="display mt-2 text-[clamp(2.25rem,5vw,3.5rem)] text-ink">{entry.title}</h1>
-            {summary && <p className={`lede mt-5 max-w-xl ${image ? "" : "mx-auto"}`}>{summary}</p>}
+            <h1 className="display page-title mt-2 text-ink">{entry.title}</h1>
+            {summary && <p className={`mt-4 max-w-lg text-lg leading-relaxed text-ink-2 ${image ? "" : "mx-auto"}`}>{summary}</p>}
             <div className={`mt-8 flex flex-wrap items-center gap-3 ${image ? "" : "justify-center"}`}>
               {helpUrl && <Button href={helpUrl} label={str(d.helpLabel) || (joins ? "Join" : "Get help")} />}
               {volunteerUrl && <Button href="#take-part" label="Volunteer" style="secondary" />}
@@ -185,8 +185,8 @@ export function ProgramView({ entry, related }: { entry: PublicEntry; related: P
             </div>
           </div>
           {image && (
-            <div className="overflow-hidden rounded-[28px] bg-mist">
-              <Img image={image} priority sizes="(min-width: 1024px) 50vw, 100vw" className="aspect-[4/3] w-full object-cover" />
+            <div className="hero-photo">
+              <Img image={image} priority sizes="(min-width: 1024px) 40rem, 100vw" fit="cover" />
             </div>
           )}
         </div>

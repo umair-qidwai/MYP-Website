@@ -13,6 +13,7 @@ import { optionAnchor } from "../components/OnThisPage";
 import { richToText } from "@shared/richtext";
 
 const dark = (t?: Tone) => t === "ink" || t === "brand";
+const headingLeftGrid = "wrap grid items-start gap-5 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:gap-14";
 
 /** Section wrapper: tinted sections get full bands; plain ones flow with modest spacing. */
 export function Section({
@@ -266,10 +267,30 @@ function Lightbox({ images, index, onClose, onIndex }: { images: ImageRef[]; ind
 }
 
 // ── Split (image + text) ────────────────────────────────────────────────────
-export function SplitBlock({ block }: { block: BlockOf<"split">; index: number }) {
+export function SplitBlock({ block, tall }: { block: BlockOf<"split">; index: number; tall?: boolean }) {
   const small = !!block.image && (block.image.width ?? 1000) < 520; // portraits / logos: compact column
   const imageLeft = block.imageSide === "left";
   const onDark = dark(block.tone);
+  const headingClass = `headline text-[clamp(1.5rem,2.6vw,2.125rem)] ${onDark ? "text-white" : "text-ink"}`;
+  const proseClass = onDark ? "prose-myp !text-white/80 [&_strong]:!text-white" : "prose-myp";
+
+  if (block.layout === "heading-left" && block.heading) {
+    return (
+      <Section tone={block.tone}>
+        <div className={headingLeftGrid}>
+          <Reveal>
+            <Eyebrow onDark={onDark}>{block.eyebrow}</Eyebrow>
+            <h2 className={headingClass}>{block.heading}</h2>
+          </Reveal>
+          <Reveal delay={0.08}>
+            <RichText doc={block.doc} className={proseClass} />
+            <ButtonRow buttons={block.buttons} className="mt-6" tone={onDark ? "dark" : undefined} />
+          </Reveal>
+        </div>
+      </Section>
+    );
+  }
+
   const hasText = block.doc.content.length > 0 || !!block.heading;
   const img = block.image && (
     <Img image={block.image} sizes={small ? "320px" : "(min-width: 768px) 50vw, 100vw"} className={`w-full ${small ? "rounded-2xl" : "rounded-[28px]"}`} />
@@ -297,12 +318,15 @@ export function SplitBlock({ block }: { block: BlockOf<"split">; index: number }
   }
   return (
     <Section tone={block.tone}>
-      <div className={`wrap grid items-center gap-8 md:gap-14 ${small ? "md:grid-cols-[12rem_1fr] lg:grid-cols-[14rem_1fr]" : "md:grid-cols-2"}`}>
-        {imageEl && <Reveal className={imageLeft ? "" : "md:order-2"}>{imageEl}</Reveal>}
+      <div
+        className={`wrap grid gap-8 md:gap-14 ${tall ? "items-start" : "items-center"} ${small ? "md:grid-cols-[12rem_1fr] lg:grid-cols-[14rem_1fr]" : "md:grid-cols-2"}`}
+      >
+        {/* Beside a long text the picture stays in view while the reader scrolls */}
+        {imageEl && <Reveal className={`${imageLeft ? "" : "md:order-2"} ${tall ? "md:sticky md:top-28" : ""}`}>{imageEl}</Reveal>}
         <Reveal delay={0.08} className={imageLeft ? "" : "md:order-1"}>
           <Eyebrow onDark={onDark}>{block.eyebrow}</Eyebrow>
-          {block.heading && <h2 className={`headline mb-4 text-[clamp(1.5rem,2.6vw,2.125rem)] ${onDark ? "text-white" : "text-ink"}`}>{block.heading}</h2>}
-          <RichText doc={block.doc} className={onDark ? "prose-myp !text-white/80 [&_strong]:!text-white" : "prose-myp"} />
+          {block.heading && <h2 className={`${headingClass} mb-4`}>{block.heading}</h2>}
+          <RichText doc={block.doc} className={proseClass} />
           <ButtonRow buttons={block.buttons} className="mt-8" tone={onDark ? "dark" : undefined} />
         </Reveal>
       </div>
@@ -563,10 +587,11 @@ export function StatsBlock({ block }: { block: BlockOf<"stats"> }) {
 
 // ── Accordion ───────────────────────────────────────────────────────────────
 export function AccordionBlock({ block }: { block: BlockOf<"accordion"> }) {
+  const headingLeft = block.layout === "heading-left" && !!block.heading;
   return (
     <Section>
-      <div className="wrap-text">
-        {block.heading && <h2 className="headline mb-8 text-[clamp(1.5rem,2.6vw,2.125rem)]">{block.heading}</h2>}
+      <div className={headingLeft ? headingLeftGrid : "wrap-text"}>
+        {block.heading && <h2 className={`headline text-[clamp(1.5rem,2.6vw,2.125rem)] ${headingLeft ? "" : "mb-8"}`}>{block.heading}</h2>}
         <div className="border-t border-hairline">
           {block.items.map((it, i) => (
             <details key={i} className="group border-b border-hairline [&_summary::-webkit-details-marker]:hidden">
@@ -682,18 +707,35 @@ export function ButtonsBlock({ block }: { block: BlockOf<"buttons"> }) {
 }
 
 // ── Video ───────────────────────────────────────────────────────────────────
-export function VideoBlock({ block }: { block: BlockOf<"video"> }) {
+export function VideoBlock({
+  block,
+  posters,
+}: {
+  block: BlockOf<"video">;
+  posters?: { src: string; imageAnchor: string; videoAnchor: string }[];
+}) {
   return (
     <Section>
       <div className="wrap">
         <SectionTitle title={block.heading} />
         <div className={`mx-auto grid max-w-4xl gap-4 ${block.videos.length > 1 ? "sm:grid-cols-2" : ""}`}>
-          {block.videos.map((v, i) => (
-            <figure key={i}>
-              <video controls preload="metadata" playsInline src={v.file.url} className="w-full rounded-[24px] bg-black" />
-              {v.caption && <figcaption className="mt-2 text-[0.875rem] text-muted">{v.caption}</figcaption>}
-            </figure>
-          ))}
+          {block.videos.map((v, i) => {
+            const poster = posters?.[i];
+            return (
+              <figure key={i} id={poster?.videoAnchor}>
+                {poster && <span id={poster.imageAnchor} />}
+                <video
+                  controls
+                  preload="metadata"
+                  playsInline
+                  src={v.file.url}
+                  poster={poster?.src}
+                  className={`w-full rounded-[24px] bg-black ${poster ? "max-h-[min(70svh,36rem)] object-contain" : ""}`}
+                />
+                {v.caption && <figcaption className="mt-2 text-[0.875rem] text-muted">{v.caption}</figcaption>}
+              </figure>
+            );
+          })}
         </div>
       </div>
     </Section>

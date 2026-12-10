@@ -58,6 +58,27 @@ test.describe("public website", () => {
     expect(errors).toEqual([]);
   });
 
+  test("page introductions and detail pages share the Programs header sizing", async ({ page }) => {
+    await page.goto("/programs");
+    const heading = page.getByRole("main").getByRole("heading", { level: 1 });
+    const fontSize = await heading.evaluate((el) => getComputedStyle(el).fontSize);
+    expect(parseFloat(fontSize)).toBeGreaterThanOrEqual(32);
+    expect(parseFloat(fontSize)).toBeLessThanOrEqual(46);
+    const programPhoto = page.locator("section[aria-labelledby='hero-title']").getByRole("img");
+    await expect(programPhoto).toBeVisible();
+    const photoHeight = (await programPhoto.boundingBox())!.height;
+
+    for (const path of ["/", "/about", "/donate", "/events/fixture-event-1", "/programs/my-family-pantry"]) {
+      const response = await page.goto(path);
+      expect(response?.ok(), path).toBe(true);
+      await expect(heading, path).toHaveCSS("font-size", fontSize);
+    }
+
+    const detailPhoto = page.locator("article > header").getByRole("img");
+    await expect(detailPhoto).toBeVisible();
+    expect((await detailPhoto.boundingBox())!.height).toBeCloseTo(photoHeight);
+  });
+
   test("server HTML carries SEO metadata and readable content before JavaScript runs", async ({ request }) => {
     const res = await request.get("/about");
     expect(res.status()).toBe(200);

@@ -32,12 +32,12 @@ function GenericEntry({ collection, entry, related }: { collection: string; entr
 
   return (
     <article>
-      <header className="pt-32 text-center sm:pt-36" style={{ animation: "fade-up .9s var(--ease-out-expo) both" }}>
+      <header className="page-header text-center" style={{ animation: "fade-up .9s var(--ease-out-expo) both" }}>
         <div className="wrap">
           <Link to={back} className="inline-flex items-center gap-0.5 text-[0.875rem] text-brand hover:underline">
             <ChevronLeft className="size-4" aria-hidden /> {isEvent ? "All events" : (def?.label ?? "Back")}
           </Link>
-          <h1 className="display mx-auto mt-4 max-w-3xl text-[clamp(2rem,4.4vw,3.25rem)] text-ink">{entry.title}</h1>
+          <h1 className="display page-title mx-auto mt-4 max-w-3xl text-ink">{entry.title}</h1>
           {meta.length > 0 && <p className="mt-5 text-[1.0625rem] text-muted">{meta.join(" · ")}</p>}
         </div>
       </header>

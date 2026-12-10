@@ -1,4 +1,4 @@
-import type { Block } from "@shared/blocks";
+import type { Block, BlockOf } from "@shared/blocks";
 import type { PublicEntry } from "@shared/types";
 import { HeroBlock } from "./Hero";
 import {
@@ -26,14 +26,66 @@ import { FormBlock } from "./Form";
 import { CollectionBlock } from "./Collection";
 import { blockAnchor } from "../components/OnThisPage";
 
+type Paired = { image: BlockOf<"image">; text: BlockOf<"richText">; buttons?: BlockOf<"buttons"> };
+type PosterVideo = { image: BlockOf<"image">; video: BlockOf<"video"> };
+type VideoGroup = { clips: PosterVideo[] };
+
+/** Wix exports a video's first frame as an image immediately before that video. */
+function isVideoPoster(image: BlockOf<"image">, video: BlockOf<"video">) {
+  if (image.link || image.caption || image.image.alt || image.size === "full" || video.heading || video.videos.length !== 1) return false;
+  const wixId = video.videos[0].file.url.match(/^https:\/\/video\.wixstatic\.com\/video\/([^/]+)\//)?.[1];
+  return !!wixId && image.image.src.startsWith(`https://static.wixstatic.com/media/${wixId}f000.`);
+}
+
+/**
+ * Pages brought over from the old site are stacks of separate image, text and button blocks, each in a
+ * narrow centred column, which reads like a phone layout on a laptop. An image followed by plain text
+ * (and its buttons) is shown as one image-beside-text section instead, alternating sides down the page.
+ */
+function pairBlocks(blocks: Block[]): (Block | Paired | VideoGroup)[] {
+  const out: (Block | Paired | VideoGroup)[] = [];
+  for (let i = 0; i < blocks.length; i++) {
+    const b = blocks[i];
+    const next = blocks[i + 1];
+    if (b.type === "image" && b.size !== "full" && !b.caption && next?.type === "richText" && next.layout === "default" && next.doc.content.length > 0) {
+      const after = blocks[i + 2];
+      const buttons = after?.type === "buttons" && !after.label && after.buttons.length <= 4 ? after : undefined;
+      out.push({ image: b, text: next, buttons });
+      i += buttons ? 2 : 1;
+    } else if (b.type === "image" && next?.type === "video" && isVideoPoster(b, next)) {
+      const previous = out.at(-1);
+      const clip = { image: b, video: next };
+      if (previous && "clips" in previous) previous.clips.push(clip);
+      else out.push({ clips: [clip] });
+      i++;
+    } else out.push(b);
+  }
+  return out;
+}
+
+/** Rough length of a rich-text document, to tell a long text from a short one. */
+function textLength(doc: BlockOf<"richText">["doc"]): number {
+  return JSON.stringify(doc).length;
+}
+
 export function Blocks({ blocks, collections, path }: { blocks: Block[]; collections: Record<string, PublicEntry[]>; path: string }) {
   let splitIndex = 0;
-  // The home page's opening section carries the site search
-  const searchHero = path === "" ? blocks.find((b) => !b.hidden && b.type === "hero")?.id : undefined;
+  let pairIndex = 0;
+  const homeHeroId = path === "" ? blocks.find((b) => !b.hidden && b.type === "hero")?.id : undefined;
   return (
     <>
-      {blocks.map((b) => {
-        if (b.hidden) return null;
+      {pairBlocks(blocks.filter((b) => !b.hidden)).map((b) => {
+        if ("image" in b && "text" in b) return renderPair(b);
+        if ("clips" in b) {
+          const [first] = b.clips;
+          return (
+            <VideoBlock
+              key={first.video.id}
+              block={{ ...first.video, videos: b.clips.flatMap(({ video }) => video.videos) }}
+              posters={b.clips.map(({ image, video }) => ({ src: image.image.src, imageAnchor: blockAnchor(image), videoAnchor: blockAnchor(video) }))}
+            />
+          );
+        }
         return (
           <div key={b.id} id={blockAnchor(b)}>
             {renderBlock(b)}
@@ -43,10 +95,31 @@ export function Blocks({ blocks, collections, path }: { blocks: Block[]; collect
     </>
   );
 
+  function renderPair({ image, text, buttons }: Paired) {
+    const split: BlockOf<"split"> = {
+      id: image.id,
+      type: "split",
+      doc: text.doc,
+      image: image.image,
+      imageLink: image.link,
+      imageSide: pairIndex++ % 2 === 0 ? "left" : "right",
+      buttons: buttons?.buttons ?? [],
+      tone: text.tone,
+    };
+    return (
+      <div key={image.id} id={blockAnchor(image)}>
+        {/* Keep links to the text and buttons blocks working */}
+        <span id={blockAnchor(text)} />
+        {buttons && <span id={blockAnchor(buttons)} />}
+        <SplitBlock block={split} index={splitIndex++} tall={textLength(text.doc) > 1500} />
+      </div>
+    );
+  }
+
   function renderBlock(b: Block) {
     switch (b.type) {
       case "hero":
-        return <HeroBlock key={b.id} block={b} search={b.id === searchHero} />;
+        return <HeroBlock key={b.id} block={b} home={b.id === homeHeroId} />;
       case "richText":
         return <RichTextBlock key={b.id} block={b} />;
       case "statement":

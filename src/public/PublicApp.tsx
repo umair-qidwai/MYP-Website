@@ -179,7 +179,7 @@ function NotFound() {
     <section className="pb-28 pt-40 text-center sm:pt-48" style={{ animation: "fade-up .9s var(--ease-out-expo) both" }}>
       <div className="wrap">
         <p className="eyebrow text-muted">404</p>
-        <h1 className="display mx-auto mt-4 max-w-3xl text-[clamp(2.5rem,6vw,4.5rem)]">We can&rsquo;t find that page.</h1>
+        <h1 className="display page-title mx-auto mt-4 max-w-3xl">We can&rsquo;t find that page.</h1>
         <p className="lede mx-auto mt-6 max-w-xl">It may have moved when our website was rebuilt.</p>
         <div className="mt-10 flex flex-wrap justify-center gap-3">
           <Link to="/" className="inline-flex h-11 items-center rounded-full bg-brand px-6 font-medium text-white hover:bg-brand-deep">
@@ -197,7 +197,7 @@ function NotFound() {
 function ErrorState({ message }: { message: string }) {
   return (
     <section className="wrap pb-28 pt-40 text-center">
-      <h1 className="display text-[clamp(2.25rem,5vw,3.5rem)]">Something went wrong</h1>
+      <h1 className="display page-title">Something went wrong</h1>
       <p className="mt-4 text-ink-2">We couldn&rsquo;t load this page. Please check your connection and try again.</p>
       <p className="mt-2 text-sm text-muted">{message}</p>
       <button type="button" onClick={() => location.reload()} className="mt-8 h-11 rounded-full bg-brand px-6 font-medium text-white">
