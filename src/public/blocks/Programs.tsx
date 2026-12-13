@@ -1,10 +1,27 @@
-import { useMemo, useState } from "react";
+import { useMemo, useState, type ReactNode } from "react";
 import { Link, useSearchParams } from "react-router";
-import { Briefcase, ChevronRight, HeartHandshake, Leaf, Search, ShoppingBasket, Stethoscope, Users, type LucideIcon } from "lucide-react";
+import {
+  Armchair,
+  Briefcase,
+  ChevronRight,
+  Clock,
+  DoorOpen,
+  HandCoins,
+  HandHeart,
+  HeartHandshake,
+  Leaf,
+  MapPin,
+  Search,
+  ShoppingBasket,
+  Stethoscope,
+  Users,
+  type LucideIcon,
+} from "lucide-react";
 import type { BlockOf, ImageRef } from "@shared/blocks";
-import { categorySlug, PROGRAM_CATEGORIES } from "@shared/collections";
+import { categorySlug, GET_HELP_NEEDS, PROGRAM_CATEGORIES } from "@shared/collections";
 import { richToText, type RichDoc } from "@shared/richtext";
 import type { PublicEntry } from "@shared/types";
+import { Button } from "../components/Button";
 import { Img } from "../components/Img";
 import { Reveal } from "../components/Reveal";
 import { SmartLink } from "../components/SmartLink";
@@ -19,8 +36,36 @@ export const CATEGORY_ICON: Record<string, LucideIcon> = {
   Environment: Leaf,
 };
 
+/** An icon for each need on the Get Help page. */
+const NEED_ICON: Record<string, LucideIcon> = {
+  Food: ShoppingBasket,
+  Healthcare: Stethoscope,
+  "Jobs & English": Briefcase,
+  "Household goods": Armchair,
+  "Family support": HeartHandshake,
+};
+
 const str = (v: unknown) => (typeof v === "string" ? v.trim() : "");
 export const programHref = (e: PublicEntry) => `/programs/${e.slug}`;
+
+/** "3275 Sullivant Ave., Columbus" gets a map link; "Confirmed with your appointment" doesn't. */
+export const isAddress = (s: string) => /\d+\s+\S+/.test(s);
+export const mapLink = (s: string) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s)}`;
+
+/** One labelled fact with an icon: a program's "When", "Where" and so on. */
+export function Fact({ icon: Icon, label, children }: { icon: LucideIcon; label: string; children: ReactNode }) {
+  return (
+    <div className="flex gap-3.5">
+      <span className="grid size-10 shrink-0 place-items-center rounded-full bg-white text-brand">
+        <Icon aria-hidden className="size-[1.125rem]" strokeWidth={1.8} />
+      </span>
+      <div className="min-w-0">
+        <dt className="text-[0.8125rem] font-medium uppercase tracking-[0.06em] text-muted">{label}</dt>
+        <dd className="mt-1 break-words text-[1rem] leading-snug text-ink">{children}</dd>
+      </div>
+    </div>
+  );
+}
 
 /** Everything a visitor might type to find a program, lower-cased. */
 function searchText(e: PublicEntry): string {
@@ -171,5 +216,153 @@ export function ProgramDirectory({ block, entries }: { block: BlockOf<"collectio
         </div>
       )}
     </>
+  );
+}
+
+/**
+ * Get Help: the programs that are services, grouped by the need they answer (each program's "Get Help section"), with
+ * what someone needs to know before they go. Needs with no programs are left out; programs with no section are not shown.
+ */
+export function ProgramsByNeed({ entries }: { entries: PublicEntry[] }) {
+  const used = new Set(entries.map((e) => str(e.data.helpSection)).filter(Boolean));
+  const needs = [...GET_HELP_NEEDS.filter((n) => used.has(n)), ...[...used].filter((n) => !(GET_HELP_NEEDS as readonly string[]).includes(n))];
+  if (!needs.length) return <p className="text-center text-muted">Nothing here yet.</p>;
+  const programsFor = (need: string) => entries.filter((e) => str(e.data.helpSection) === need);
+  return (
+    <>
+      <nav aria-label="Jump to a need" className="mb-14">
+        <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+          {needs.map((need) => {
+            const Icon = NEED_ICON[need] ?? HeartHandshake;
+            const count = programsFor(need).length;
+            return (
+              <li key={need}>
+                <a
+                  href={`#need-${categorySlug(need)}`}
+                  className="flex h-full flex-col items-start gap-3 rounded-[20px] bg-mist p-5 transition-colors hover:bg-brand-soft"
+                >
+                  <Icon aria-hidden className="size-7 text-brand" strokeWidth={1.6} />
+                  <span className="text-[1.0625rem] font-semibold leading-snug text-ink">{need}</span>
+                  <span className="text-[0.8125rem] text-muted">
+                    {count} {count === 1 ? "program" : "programs"}
+                  </span>
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      </nav>
+      <div className="space-y-14">
+        {needs.map((need) => {
+          const Icon = NEED_ICON[need] ?? HeartHandshake;
+          return (
+            <section key={need} id={`need-${categorySlug(need)}`} aria-labelledby={`need-${categorySlug(need)}-h`} className="scroll-mt-28">
+              <h3 id={`need-${categorySlug(need)}-h`} className="headline mb-6 flex items-center gap-3 text-[clamp(1.375rem,2.4vw,1.75rem)] text-ink">
+                <Icon aria-hidden className="size-7 text-brand" strokeWidth={1.6} />
+                {need}
+              </h3>
+              <ul className="grid gap-5">
+                {programsFor(need).map((e) => (
+                  <HelpCard key={e.id} entry={e} />
+                ))}
+              </ul>
+            </section>
+          );
+        })}
+      </div>
+    </>
+  );
+}
+
+function HelpCard({ entry: e }: { entry: PublicEntry }) {
+  const [summary, schedule, location, access, cost, helpText, helpUrl] = [
+    e.data.summary,
+    e.data.schedule,
+    e.data.location,
+    e.data.access,
+    e.data.cost,
+    e.data.helpText,
+    e.data.helpUrl,
+  ].map(str);
+  const facts = [
+    schedule && (
+      <Fact key="when" icon={Clock} label="When">
+        {schedule}
+      </Fact>
+    ),
+    location && (
+      <Fact key="where" icon={MapPin} label="Where">
+        {location}
+        {isAddress(location) && (
+          <>
+            {" "}
+            <SmartLink href={mapLink(location)} className="whitespace-nowrap font-medium text-brand hover:underline">
+              Get directions
+            </SmartLink>
+          </>
+        )}
+      </Fact>
+    ),
+    access && (
+      <Fact key="how" icon={DoorOpen} label="How to start">
+        {access}
+      </Fact>
+    ),
+    cost && (
+      <Fact key="cost" icon={HandCoins} label="Cost">
+        {cost}
+      </Fact>
+    ),
+  ].filter(Boolean);
+  return (
+    <Reveal as="li">
+      <article className="rounded-[24px] bg-mist p-6 sm:p-8">
+        <h4 className="text-[1.25rem] font-semibold leading-snug tracking-[-0.02em] text-ink">
+          <Link to={programHref(e)} className="hover:text-brand">
+            {e.title}
+          </Link>
+        </h4>
+        {summary && <p className="mt-2 max-w-3xl text-[1rem] leading-relaxed text-ink-2">{summary}</p>}
+        {facts.length > 0 && <dl className="mt-6 grid gap-5 sm:grid-cols-2">{facts}</dl>}
+        {helpText && <p className="mt-6 max-w-3xl text-[0.9375rem] leading-relaxed text-ink-2">{helpText}</p>}
+        <div className="mt-6 flex flex-wrap items-center gap-3">
+          {helpUrl && <Button href={helpUrl} label={str(e.data.helpLabel) || "Get help"} />}
+          <Button href={programHref(e)} label="Program details" style="secondary" className="!bg-white ring-1 ring-black/5 hover:!bg-brand-soft" />
+        </div>
+      </article>
+    </Reveal>
+  );
+}
+
+/** Volunteer: every program with a volunteer sign-up link, in directory order, with what volunteers do there. */
+export function VolunteerPrograms({ entries }: { entries: PublicEntry[] }) {
+  const items = entries.filter((e) => str(e.data.volunteerUrl));
+  if (!items.length) return <p className="text-center text-muted">Nothing here yet.</p>;
+  return (
+    <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {items.map((e, i) => {
+        const category = str(e.data.category);
+        return (
+          <Reveal as="li" key={e.id} delay={(i % 3) * 0.05} className="flex">
+            <article className="flex w-full flex-col rounded-[24px] bg-mist p-6 sm:p-7">
+              <HandHeart aria-hidden className="size-7 text-brand" strokeWidth={1.6} />
+              {category && <p className="eyebrow mt-4 text-brand">{category}</p>}
+              <h3 className="mt-1.5 text-[1.25rem] font-semibold leading-snug tracking-[-0.02em] text-ink">
+                <Link to={programHref(e)} className="hover:text-brand">
+                  {e.title}
+                </Link>
+              </h3>
+              <p className="mt-2 text-[0.9375rem] leading-relaxed text-ink-2">
+                {str(e.data.volunteerText) || "Give your time and help this program reach more neighbors."}
+              </p>
+              <div className="mt-auto flex flex-wrap items-center gap-x-4 gap-y-2 pt-6">
+                <Button href={str(e.data.volunteerUrl)} label="Volunteer sign-up" />
+                <Button href={programHref(e)} label="About the program" style="link" />
+              </div>
+            </article>
+          </Reveal>
+        );
+      })}
+    </ul>
   );
 }

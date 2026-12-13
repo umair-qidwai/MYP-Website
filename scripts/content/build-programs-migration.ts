@@ -7,7 +7,7 @@ import { writeFileSync } from "node:fs";
 import { blockSchema, pageDocSchema } from "../../shared/blocks";
 import { getCollection } from "../../shared/collections";
 import { entryDocSchema } from "../../shared/collections-schema";
-import { CLINIC_REQUEST_PAGE, HOME_PROGRAMS, LINK_UPDATES, MOVED_PAGES, PROGRAMS, PROGRAMS_NAV, PROGRAMS_PAGE } from "../../shared/programs-content";
+import { CLINIC_REQUEST_PAGE, HOME_PROGRAMS, LINK_UPDATES, MOVED_PAGES, PROGRAMS, PROGRAMS_CATEGORY_NAV, PROGRAMS_PAGE } from "../../shared/programs-content";
 import { navItemSchema } from "../../shared/settings";
 import { writePlaceholder } from "./placeholders";
 
@@ -75,9 +75,9 @@ updated_at = ${now}
 WHERE path = '' AND deleted_at IS NULL;`);
 
 // ── Menu: "Our Programs" lists the categories; other menu items, including ones staff added, are kept ──
-navItemSchema.parse(PROGRAMS_NAV);
+navItemSchema.parse(PROGRAMS_CATEGORY_NAV);
 sql.push(`UPDATE settings SET value_json = json_set(value_json, '$.main', json((
-  SELECT json_group_array(json(CASE WHEN json_extract(m.value, '$.href') = '/services' THEN ${json(PROGRAMS_NAV)} ELSE m.value END))
+  SELECT json_group_array(json(CASE WHEN json_extract(m.value, '$.href') = '/services' THEN ${json(PROGRAMS_CATEGORY_NAV)} ELSE m.value END))
   FROM (SELECT value FROM json_each(settings.value_json, '$.main') ORDER BY CAST(key AS INTEGER)) m
 ))), updated_at = ${now}
 WHERE key = 'navigation';`);

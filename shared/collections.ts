@@ -63,6 +63,12 @@ export type CollectionDef = {
 
 /** Program categories: the directory's filters, the menu under "Our Programs" and each card's label. */
 export const PROGRAM_CATEGORIES = ["Food", "Healthcare", "Youth", "Families", "Jobs & English", "Environment"] as const;
+/**
+ * The needs on the Get Help page, in page order. A program's "Get Help section" puts it under one of them; programs
+ * without one (the youth programs, for example) are not on Get Help. Separate from the category, which describes the
+ * program rather than the need: Climate Justice Lab is "Environment", but people come to it for household goods.
+ */
+export const GET_HELP_NEEDS = ["Food", "Healthcare", "Jobs & English", "Household goods", "Family support"] as const;
 /** How someone starts with a program, shown on its card and in its quick facts. */
 export const PROGRAM_ACCESS = ["Walk in", "Request an appointment", "Apply or register", "Contact the team"] as const;
 /** "Jobs & English" → "jobs-english": the value used in /programs?category=… links. */
@@ -82,6 +88,13 @@ export const COLLECTIONS: CollectionDef[] = [
     sortBy: "manual",
     fields: [
       { name: "category", label: "Category", type: "select", options: [...PROGRAM_CATEGORIES], required: true, help: "Used for the directory filters." },
+      {
+        name: "helpSection",
+        label: "Get Help section",
+        type: "select",
+        options: [...GET_HELP_NEEDS],
+        help: "Lists this program on the Get Help page under this need. Leave empty for programs people join rather than services they use.",
+      },
       {
         name: "summary",
         label: "Short description",

@@ -7,7 +7,7 @@
  * Wellness Parents, Climate Justice Lab) and the Volunteer page's department listings.
  */
 import type { Block, BlockOf, ButtonRef, RichDoc } from "./blocks";
-import { categorySlug, PROGRAM_CATEGORIES, type EntryDoc } from "./collections";
+import { categorySlug, type GET_HELP_NEEDS, PROGRAM_CATEGORIES, type EntryDoc } from "./collections";
 import type { NavItem } from "./settings";
 import { needed, PHOTOS } from "./site-layout";
 import { CLINIC_REQUEST } from "./visitor-content";
@@ -471,12 +471,136 @@ export const HOME_PROGRAMS: BlockOf<"collection"> = {
   display: "grid",
 };
 
-/** "Our Programs" in the menu: the directory, then each category as a filtered list. */
+/** "Our Programs" in the menu: the directory, then each program's own page, in directory order (migration 0020). */
 export const PROGRAMS_NAV: NavItem = {
+  label: "Our Programs",
+  href: "/programs",
+  children: PROGRAMS.map((p) => ({ label: p.doc.title, href: `/programs/${p.slug}` })),
+};
+
+/** The menu migration 0017 wrote: the directory, then each category as a filtered list. Replaced by PROGRAMS_NAV in 0020. */
+export const PROGRAMS_CATEGORY_NAV: NavItem = {
   label: "Our Programs",
   href: "/programs",
   children: PROGRAM_CATEGORIES.map((c) => ({ label: c, href: `/programs?category=${categorySlug(c)}` })),
 };
+
+// ── Get Help and Volunteer (migration 0021) ─────────────────────────────────
+/** Which need each service answers on the Get Help page. Programs not listed (the youth programs) are not on it. */
+export const GET_HELP_SECTIONS: Record<string, (typeof GET_HELP_NEEDS)[number]> = {
+  "my-family-pantry": "Food",
+  "community-table": "Food",
+  "hilltop-free-clinic": "Healthcare",
+  "my-pathways": "Jobs & English",
+  "climate-justice-lab": "Household goods",
+  "wellness-parents": "Family support",
+};
+
+/** /get-help: the services, grouped by need, with hours and how to start. Fills itself from the Programs entries. */
+export const GET_HELP_PAGE: { path: string; title: string; intro: string; blocks: Block[] } = {
+  path: "get-help",
+  title: "Get Help",
+  intro: "Free food, healthcare, job help, household goods and family support in Columbus, Ohio.",
+  blocks: [
+    {
+      id: "get-help-hero",
+      type: "hero",
+      variant: "image",
+      compact: true,
+      heading: "Find free help for your family",
+      highlight: "free help",
+      body: text("Food, healthcare, jobs and English classes, household goods and family support. Pick what you need below, or call and we will help you."),
+      image: PHOTOS.pantry,
+      buttons: [btn("Call (614) 905-0977", "tel:6149050977"), btn("All programs", "/programs", "secondary")],
+    },
+    {
+      id: "get-help-needs",
+      type: "collection",
+      collection: "programs",
+      heading: "What do you need help with?",
+      intro: "Every service here is free unless it says otherwise. Hours can change, so call before you travel.",
+      limit: 100,
+      display: "grid",
+      show: "help",
+    },
+    {
+      id: "get-help-contact",
+      type: "cta",
+      heading: "You don’t have to figure it out alone.",
+      text: "Tell us what you need and our team will help you find the next step. Interpreters are available.",
+      buttons: [btn("Contact our team", "/contacts"), btn(`Call ${PHONE}`, "tel:6149050977", "secondary")],
+      tone: "sand",
+    },
+  ],
+};
+
+/** /volunteer: one general application, then every program with a volunteer sign-up, filled from the Programs entries. */
+export const VOLUNTEER_PAGE: { path: string; title: string; intro: string; blocks: Block[] } = {
+  path: "volunteer",
+  title: "Volunteer",
+  intro: "Volunteer with MY Project USA in Columbus: food access, the free clinic, youth programs, gardens and climate action.",
+  blocks: [
+    {
+      id: "volunteer-hero",
+      type: "hero",
+      variant: "image",
+      compact: true,
+      heading: "Give an hour, or a season",
+      highlight: "an hour",
+      body: text(
+        "Volunteers of every age and background keep our programs running. Choose a program below, or apply once and we will match you with a role.",
+      ),
+      image: PHOTOS.climateLab,
+      buttons: [btn("Find a role", "#section-volunteer-programs"), btn("Apply to volunteer", GENERAL_VOLUNTEER, "secondary")],
+    },
+    {
+      id: "volunteer-programs",
+      type: "collection",
+      collection: "programs",
+      heading: "Volunteer with a program",
+      intro: "Each program signs up its own volunteers. Openings change with the seasons, so check current dates with the team.",
+      limit: 100,
+      display: "grid",
+      show: "volunteer",
+    },
+    {
+      id: "volunteer-more",
+      type: "options",
+      heading: "More ways to help",
+      columns: 2,
+      showFullText: true,
+      items: [
+        {
+          eyebrow: "Not sure which role fits?",
+          title: "General volunteering",
+          doc: text("Apply once and share your interests, skills and availability. We will match you with a program that needs you."),
+          buttons: [btn("Complete the volunteer application", GENERAL_VOLUNTEER)],
+        },
+        {
+          eyebrow: "Summer initiative",
+          title: "Cancer Screening & Prevention Initiative",
+          doc: text(
+            "Supported by the McKesson Foundation, this initiative brings together medical and undergraduate students, healthcare professionals, medical interpreters and community volunteers to expand cancer prevention, education, outreach and screening for underserved communities in Columbus.",
+          ),
+          buttons: [btn("Apply now", "https://docs.google.com/forms/d/e/1FAIpQLSfvhBIiLbwP9J2n3LyRVQVg0QoOyt-GYhn2yjESoaxxG5c-3g/viewform?usp=header")],
+        },
+      ],
+    },
+    {
+      id: "volunteer-groups",
+      type: "cta",
+      heading: "Volunteering as a group, school or company?",
+      text: "Groups can sort donations, serve meals, work in the garden or support an event. Tell us what you have in mind.",
+      buttons: [btn("Get involved", "/get-involved"), btn("Contact our team", "/contacts", "secondary")],
+      tone: "sand",
+    },
+  ],
+};
+
+/** "Get Help" buttons and links that 0017 pointed at the directory, and where 0021 points them. */
+export const GET_HELP_LINK_UPDATE: [string, string] = ['"label":"Get Help","href":"/programs"', '"label":"Get Help","href":"/get-help"'];
+/** The same change as migration 0021, for content built in code (the end-to-end test fixture). */
+export const withGetHelpLinks = <T>(value: T): T => JSON.parse(JSON.stringify(value).replaceAll(...GET_HELP_LINK_UPDATE)) as T;
 
 /** Pages replaced by programs: archived (restorable from the admin), with their addresses redirected. */
 export const MOVED_PAGES: Record<string, string> = {
@@ -508,7 +632,7 @@ export function withProgramLinks<T>(value: T): T {
   for (const [from, to] of LINK_UPDATES) s = s.replaceAll(JSON.stringify(from), JSON.stringify(to));
   return JSON.parse(s) as T;
 }
-/** The menu with "Our Programs" listing the categories. */
+/** The menu with "Our Programs" listing each program. */
 export const withProgramsMenu = (nav: { main: NavItem[] }) => ({ main: nav.main.map((item) => (item.href === "/services" ? PROGRAMS_NAV : item)) });
 /** A home page whose program tiles become cards drawn from the Programs entries. */
 export const withProgramCards = <T extends { blocks: Block[] }>(page: T): T => ({

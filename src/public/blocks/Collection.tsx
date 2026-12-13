@@ -8,7 +8,7 @@ import { Img } from "../components/Img";
 import { Reveal } from "../components/Reveal";
 import { SmartLink } from "../components/SmartLink";
 import { Section, fmtSize } from "./Content";
-import { ProgramCards, ProgramDirectory } from "./Programs";
+import { ProgramCards, ProgramDirectory, ProgramsByNeed, VolunteerPrograms } from "./Programs";
 
 export const fmtDate = (d?: unknown) => {
   if (typeof d !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(d)) return "";
@@ -34,8 +34,16 @@ export function CollectionBlock({ block, entries }: { block: BlockOf<"collection
               {block.intro && <p className="mx-auto mt-4 max-w-xl text-[1.0625rem] leading-relaxed text-muted">{block.intro}</p>}
             </Reveal>
           )}
-          {block.search ? <ProgramDirectory block={block} entries={items} /> : <ProgramCards items={items} />}
-          {items.length === 0 && !block.search && <p className="text-center text-muted">Nothing here yet.</p>}
+          {block.show === "help" ? (
+            <ProgramsByNeed entries={items} />
+          ) : block.show === "volunteer" ? (
+            <VolunteerPrograms entries={items} />
+          ) : block.search ? (
+            <ProgramDirectory block={block} entries={items} />
+          ) : (
+            <ProgramCards items={items} />
+          )}
+          {items.length === 0 && !block.search && (!block.show || block.show === "directory") && <p className="text-center text-muted">Nothing here yet.</p>}
         </div>
       </Section>
     );

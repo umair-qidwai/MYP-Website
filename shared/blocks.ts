@@ -399,6 +399,8 @@ export const blockSchema = z.discriminatedUnion("type", [
       display: z.enum(["grid", "list"]).default("grid"),
       filter: text(80).optional(),
       search: z.boolean().optional(), // programs: search box and category filters
+      // programs: "help" groups the Get Help programs by need; "volunteer" lists the programs with a volunteer sign-up
+      show: z.enum(["directory", "help", "volunteer"]).optional(),
     })
     .strip(),
   z

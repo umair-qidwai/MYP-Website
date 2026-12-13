@@ -51,12 +51,15 @@ It appears on the Events page and gets its own page. Past events can be **archiv
 
 ## Programs
 
-Every program is described once, in **Programs**. That one entry feeds the program directory (/programs), the program's own page (/programs/its-name), the site search and, for the first six, the cards on the home page.
+Every program is described once, in **Programs**. That one entry feeds the program directory (/programs), the program's own page (/programs/its-name), the **Get Help** page (/get-help), the **Volunteer** page (/volunteer), the site search and, for the first six, the cards on the home page.
 
 - **Edit a program:** Programs → open it → change the short description, photo, who it's for, hours, location, the "Get help or join", "Volunteer" and "Donate" links, or the About and Common questions text → **Publish**. Anything left empty is simply hidden on the page.
 - **Common questions:** write each question as a heading, with its answer underneath. Each one opens and closes on the page.
 - **Add a program:** Programs → **Add program** → title → choose a **Category** and write the **Short description** → fill in the rest → **Publish**. It appears in the directory under its category straight away.
 - **Order:** reorder programs (↑ ↓) to change the directory order. The first six show on the home page.
+- **Get Help page:** a program appears there when its **Get Help section** is set (Food, Healthcare, Jobs & English, Household goods or Family support), under that heading, with its hours, location, how to start, cost and "Get help or join" button. Leave it empty for programs people join rather than services they use, such as the youth programs.
+- **Volunteer page:** every program with a **Volunteer: sign-up link** is listed there, with its "what volunteers do" text. Clear the link to take a program off the page. The general application, the Cancer Screening initiative and the group volunteering box are ordinary sections of the Volunteer page, edited in Pages.
+- **Menu:** "Our Programs" in the menu lists each program. A new program is not added to the menu by itself: add it in Site settings → Navigation.
 - **Search words:** add words people might type that aren't in the text (for example "groceries, food bank" for the pantry).
 - The clinic appointment form is its own page, **Request a Clinic Appointment** (/programs/hilltop-free-clinic/request), edited like any other page.
 

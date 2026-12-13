@@ -5,7 +5,11 @@ test("visitors can find pantry access instructions and request clinic care", asy
   await expect(page.getByRole("heading", { name: "Programs that meet families where they are" })).toBeVisible();
   await expect(page.getByRole("link", { name: /MY Family Pantry/ }).first()).toBeVisible();
   await page.getByRole("link", { name: "Get Help", exact: true }).first().click();
-  await expect(page).toHaveURL(/\/programs$/);
+  await expect(page).toHaveURL(/\/get-help$/);
+  const food = page.locator("#need-food");
+  await expect(food.getByRole("heading", { name: "MY Family Pantry & Mid-Ohio Market" })).toBeVisible();
+  await expect(food.getByText(/Bring your ID on your first visit to register/)).toBeVisible();
+  await page.goto("/programs");
   await page.getByRole("searchbox", { name: "Search programs" }).fill("groceries");
   await page.getByRole("link", { name: /MY Family Pantry/ }).click();
   await expect(page).toHaveURL(/\/programs\/my-family-pantry$/);
@@ -67,7 +71,7 @@ test("program directory searches, filters and offers a useful empty result", asy
 test("visitor pages fit mobile, tablet and desktop and mobile actions stay accessible", async ({ page }) => {
   for (const width of [375, 768, 1024, 1280, 1440]) {
     await page.setViewportSize({ width, height: 900 });
-    for (const path of ["/", "/programs", "/programs/hilltop-free-clinic", "/get-involved", "/about", "/impact", "/news"]) {
+    for (const path of ["/", "/programs", "/get-help", "/volunteer", "/programs/hilltop-free-clinic", "/get-involved", "/about", "/impact", "/news"]) {
       await page.goto(path);
       expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth), `${path} at ${width}px`).toBeLessThanOrEqual(0);
     }
@@ -81,31 +85,30 @@ test("visitor pages fit mobile, tablet and desktop and mobile actions stay acces
   await expect(menu.getByRole("link", { name: "Get Help", exact: true })).toBeVisible();
   await expect(menu.getByRole("link", { name: "Volunteer", exact: true })).toBeVisible();
   await menu.getByRole("link", { name: "Get Help", exact: true }).click();
-  await expect(page).toHaveURL(/\/programs$/);
+  await expect(page).toHaveURL(/\/get-help$/);
   await expect(menu).toBeHidden();
 });
 
-test("the Our Programs menu opens the directory filtered by category", async ({ page }) => {
+test("the Our Programs menu lists each program and opens its page", async ({ page }) => {
   await page.goto("/");
   const nav = page.getByRole("navigation", { name: "Main" });
-  const status = page.locator("#section-program-directory").getByRole("status");
-  const openCategory = async (name: string) => {
+  const openProgram = async (name: string) => {
     await page.mouse.move(0, 600); // away from the menu, and let it finish closing, so hovering opens it afresh
-    await expect(nav.getByRole("link", { name: "Families", exact: true })).toHaveCount(0);
+    await expect(nav.getByRole("link", { name: "MY Pathways", exact: true })).toHaveCount(0);
     await nav.getByRole("button", { name: /our programs/i }).hover();
     await nav.getByRole("link", { name, exact: true }).click();
   };
-  await openCategory("Youth");
-  await expect(page).toHaveURL(/\/programs\?category=youth$/);
-  await expect(status).toHaveText("4 programs in Youth");
-  await expect(page.getByRole("button", { name: "Youth", exact: true })).toHaveAttribute("aria-pressed", "true");
-  await openCategory("Food");
-  await expect(status).toHaveText("2 programs in Food");
+  await openProgram("Hilltop Free Clinic");
+  await expect(page).toHaveURL(/\/programs\/hilltop-free-clinic$/);
+  await expect(page.getByRole("heading", { level: 1, name: "Hilltop Free Clinic" })).toBeVisible();
+  await openProgram("MY Pathways");
+  await expect(page).toHaveURL(/\/programs\/my-pathways$/);
 });
 
 test("old program addresses lead to the new pages", async ({ page }) => {
   for (const [from, to] of [
-    ["/services", /\/programs$/],
+    ["/services", /\/get-help$/],
+    ["/get-help", /\/get-help$/],
     ["/youth", /\/programs\?category=youth$/],
     ["/free-clinic", /\/programs\/hilltop-free-clinic$/],
     ["/wellnesswarriors", /\/programs\/my-wellness-warriors$/],
@@ -122,4 +125,28 @@ test("old program addresses lead to the new pages", async ({ page }) => {
   });
   await expect(page).toHaveURL(/\/programs\/climate-justice-lab$/);
   await expect(page.getByRole("heading", { level: 1, name: "Climate Justice Lab" })).toBeVisible();
+});
+
+test("Get Help groups the services by need and leaves out the programs people join", async ({ page }) => {
+  await page.goto("/get-help");
+  const jump = page.getByRole("navigation", { name: "Jump to a need" });
+  for (const need of ["Food", "Healthcare", "Jobs & English", "Household goods", "Family support"]) await expect(jump.getByText(need, { exact: true })).toBeVisible();
+  await jump.getByRole("link", { name: /Healthcare/ }).click();
+  await expect(page).toHaveURL(/#need-healthcare$/);
+  const health = page.locator("#need-healthcare");
+  await health.getByRole("link", { name: "Request an appointment", exact: true }).click();
+  await expect(page).toHaveURL(/\/programs\/hilltop-free-clinic\/request$/);
+  await page.goto("/get-help");
+  await expect(page.getByRole("heading", { name: "The Community Table & MY Soup Kitchen" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "MY Leaders Lab" })).toHaveCount(0);
+});
+
+test("Volunteer lists every program with a volunteer sign-up", async ({ page }) => {
+  await page.goto("/volunteer");
+  const programs = page.locator("#section-volunteer-programs");
+  await expect(programs.getByRole("link", { name: "Volunteer sign-up" })).toHaveCount(10);
+  for (const name of ["The Community Table & MY Soup Kitchen", "Wellness Parents", "Hilltop Free Clinic"])
+    await expect(programs.getByRole("heading", { name, exact: true })).toBeVisible();
+  await programs.getByRole("link", { name: "Wellness Parents", exact: true }).click();
+  await expect(page).toHaveURL(/\/programs\/wellness-parents$/);
 });

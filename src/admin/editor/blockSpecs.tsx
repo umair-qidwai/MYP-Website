@@ -541,6 +541,18 @@ export const BLOCK_SPECS: BlockSpec[] = [
         help: "For example: Tax Return, or a program category such as Youth. Leave empty to show everything.",
       },
       { key: "search", label: "Let visitors search and filter (programs)", kind: "toggle", optional: true },
+      {
+        key: "show",
+        label: "Programs view",
+        kind: "select",
+        optional: true,
+        options: [
+          { value: "directory", label: "Program cards" },
+          { value: "help", label: "Get Help: programs grouped by need, with hours and how to start" },
+          { value: "volunteer", label: "Volunteer: programs with a volunteer sign-up" },
+        ],
+        help: "Only for programs. Get Help uses each program’s “Get Help section”; Volunteer uses its volunteer sign-up link.",
+      },
     ],
     create: () => ({ id: newBlockId(), type: "collection", collection: "events", limit: 12, display: "grid" }),
     summary: (b) =>

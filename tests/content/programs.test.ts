@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import { pageDocSchema, type PageDoc } from "../../shared/blocks";
 import { getCollection, PROGRAM_CATEGORIES } from "../../shared/collections";
 import { entryDocSchema } from "../../shared/collections-schema";
-import { LINK_UPDATES, MOVED_PAGES, PROGRAMS, PROGRAMS_NAV } from "../../shared/programs-content";
+import { LINK_UPDATES, MOVED_PAGES, PROGRAMS, PROGRAMS_CATEGORY_NAV } from "../../shared/programs-content";
 import type { NavItem } from "../../shared/settings";
 
 const MIGRATION = readFileSync("migrations/0017_programs.sql", "utf8");
@@ -105,7 +105,7 @@ describe("Programs in one place (0017)", () => {
       expect(() => pageDocSchema.parse(doc)).not.toThrow();
     }
     const nav = setting<{ main: NavItem[] }>(db, "navigation").main;
-    expect(nav.find((i) => i.label === "Our Programs")).toEqual(PROGRAMS_NAV);
+    expect(nav.find((i) => i.label === "Our Programs")).toEqual(PROGRAMS_CATEGORY_NAV);
     expect(nav.map((i) => i.label)).toEqual(["About Us", "Our Programs", "Café & Catering", "Shop & Rentals", "Get Involved", "Contact Us"]);
     expect(setting<{ buttons: { href: string }[] }>(db, "quickLinks").buttons.map((b) => b.href)).toContain("/programs");
   });

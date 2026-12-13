@@ -1,4 +1,3 @@
-import type { ReactNode } from "react";
 import { Link } from "react-router";
 import {
   ChevronDown,
@@ -23,13 +22,10 @@ import { RichText } from "../components/RichText";
 import { Reveal } from "../components/Reveal";
 import { Button } from "../components/Button";
 import { SmartLink } from "../components/SmartLink";
-import { CATEGORY_ICON, ProgramCards } from "../blocks/Programs";
+import { CATEGORY_ICON, Fact, isAddress, mapLink, ProgramCards } from "../blocks/Programs";
 
 const str = (v: unknown) => (typeof v === "string" ? v.trim() : "");
 const hasText = (doc: unknown) => !!(doc as RichDoc | undefined)?.content?.some((n) => n.type !== "paragraph" || (n.content?.length ?? 0) > 0);
-/** "3275 Sullivant Ave., Columbus" gets a map link; "Confirmed with your appointment" doesn't. */
-const isAddress = (s: string) => /\d+\s+\S+/.test(s);
-const mapLink = (s: string) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s)}`;
 
 /** Splits "Common questions" into question/answer pairs: each heading is a question, what follows is its answer. */
 function faqItems(doc: RichDoc | undefined): { intro: RichNode[]; items: { q: string; a: RichNode[] }[] } {
@@ -45,19 +41,6 @@ function faqItems(doc: RichDoc | undefined): { intro: RichNode[]; items: { q: st
   return { intro, items };
 }
 
-function Fact({ icon: Icon, label, children }: { icon: LucideIcon; label: string; children: ReactNode }) {
-  return (
-    <div className="flex gap-3.5">
-      <span className="grid size-10 shrink-0 place-items-center rounded-full bg-white text-brand">
-        <Icon aria-hidden className="size-[1.125rem]" strokeWidth={1.8} />
-      </span>
-      <div className="min-w-0">
-        <dt className="text-[0.8125rem] font-medium uppercase tracking-[0.06em] text-muted">{label}</dt>
-        <dd className="mt-1 break-words text-[1rem] leading-snug text-ink">{children}</dd>
-      </div>
-    </div>
-  );
-}
 
 function ActionCard({
   icon: Icon,
