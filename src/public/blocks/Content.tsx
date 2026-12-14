@@ -168,19 +168,28 @@ export function GalleryBlock({ block }: { block: BlockOf<"gallery"> }) {
     );
   }
   const ratio = (im: ImageRef) => (im.width && im.height ? im.width / im.height : 4 / 3);
+  const firstRatio = block.images[0] && ratio(block.images[0].image);
+  const uniform = block.images.length > 1 && block.images.every(({ image }) => ratio(image) === firstRatio);
   return (
     <Section>
       <div className="wrap">
         <SectionTitle title={block.heading} />
-        {/* Rows read left to right; each photo keeps its real proportions, so nothing is cropped */}
-        <ul className={`flex flex-wrap gap-3 sm:gap-4 ${block.images.length === 1 ? "mx-auto max-w-3xl" : ""}`}>
+        {/* Matching images share column widths across rows. Mixed proportions still fill each row individually. */}
+        <ul
+          style={uniform ? ({ "--r": firstRatio } as CSSProperties) : undefined}
+          className={`gap-3 sm:gap-4 ${
+            uniform
+              ? "grid grid-cols-[repeat(auto-fill,minmax(min(100%,calc(var(--r)*var(--tile-height))),1fr))] [--tile-height:9rem] sm:[--tile-height:14rem]"
+              : `flex flex-wrap ${block.images.length === 1 ? "mx-auto max-w-3xl" : ""}`
+          }`}
+        >
           {block.images.map((im, i) => (
             <Reveal
               as="li"
               key={i}
               delay={(i % 3) * 0.05}
-              style={{ "--r": ratio(im.image) } as CSSProperties}
-              className="min-w-0 grow-[var(--r)] basis-[calc(var(--r)*9rem)] sm:basis-[calc(var(--r)*14rem)]"
+              style={uniform ? undefined : ({ "--r": ratio(im.image) } as CSSProperties)}
+              className={`min-w-0 ${uniform ? "" : "grow-[var(--r)] basis-[calc(var(--r)*9rem)] sm:basis-[calc(var(--r)*14rem)]"}`}
             >
               {im.link ? (
                 <SmartLink href={im.link} className="group block overflow-hidden rounded-[18px] bg-mist">
@@ -207,7 +216,7 @@ export function GalleryBlock({ block }: { block: BlockOf<"gallery"> }) {
               {im.caption && <p className="mt-2 text-[0.8125rem] leading-snug text-muted">{im.caption}</p>}
             </Reveal>
           ))}
-          {block.images.length > 1 && <li aria-hidden className="grow-[10] basis-0" />}
+          {!uniform && block.images.length > 1 && <li aria-hidden className="grow-[10] basis-0" />}
         </ul>
       </div>
       {open !== null && (
