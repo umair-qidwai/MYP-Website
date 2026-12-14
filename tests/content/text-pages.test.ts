@@ -28,6 +28,16 @@ function databaseBeforePilot() {
   return db;
 }
 
+function databaseBefore(name: string) {
+  const db = databaseBeforePilot();
+  for (const previous of readdirSync("migrations")
+    .filter((file) => file.endsWith(".sql") && file >= migrationName && file < name)
+    .sort()) {
+    db.exec(readFileSync(`migrations/${previous}`, "utf8"));
+  }
+  return db;
+}
+
 type PageRow = { id: string; draft_json: string; published_json: string; has_changes: number };
 const page = (db: DatabaseSync, path: string) => db.prepare("SELECT * FROM pages WHERE path = ?").get(path) as PageRow;
 
@@ -129,12 +139,7 @@ describe("Remaining text pages (0019)", () => {
   let db: DatabaseSync;
 
   beforeEach(() => {
-    db = databaseBeforePilot();
-    for (const name of readdirSync("migrations")
-      .filter((name) => name.endsWith(".sql") && name >= migrationName && name < followupName)
-      .sort()) {
-      db.exec(readFileSync(`migrations/${name}`, "utf8"));
-    }
+    db = databaseBefore(followupName);
   });
   afterEach(() => db.close());
 
@@ -209,5 +214,63 @@ describe("Remaining text pages (0019)", () => {
           { entity_id: row.id, action: "save", data_json: row.draft_json },
         ]),
     );
+  });
+});
+
+describe("Desktop layout sections (0022)", () => {
+  const name = "0022_desktop_layouts.sql";
+  const layoutMigration = readFileSync(`migrations/${name}`, "utf8");
+  const rebuilt = ["ventures", "donate", "about"];
+  let db: DatabaseSync;
+  beforeEach(() => {
+    db = databaseBefore(name);
+  });
+  afterEach(() => db.close());
+
+  it("preserves live Ventures images, the recurring donation link, and staff content outside the old sections", () => {
+    const custom = { id: "staff-note", type: "statement", text: "A staff note" };
+    db.prepare(
+      `UPDATE pages SET published_json = json_insert(
+        json_set(published_json, '$.blocks[1].image.src', '/media/ventures-cover.png', '$.blocks[1].image.mediaId', 'current-cover'),
+        '$.blocks[#]', json(?)
+      ), has_changes = 1 WHERE path = 'ventures'`,
+    ).run(JSON.stringify(custom));
+    const originals = rebuilt.map((path) => page(db, path));
+    const cutoff = db.prepare("SELECT MAX(id) AS id FROM revisions").get() as { id: number };
+    const otherPages = db.prepare("SELECT * FROM pages WHERE path NOT IN ('ventures', 'donate', 'about') ORDER BY path");
+    const otherBefore = otherPages.all();
+    db.exec(layoutMigration);
+
+    for (const [index, path] of rebuilt.entries()) {
+      const previous = originals[index];
+      const current = page(db, path);
+      const oldDoc = pageDocSchema.parse(JSON.parse(previous.published_json));
+      const doc = pageDocSchema.parse(JSON.parse(current.published_json));
+      expect(doc.blocks, path).not.toEqual(oldDoc.blocks);
+      expect(linksAndContacts(doc), path).toEqual(expect.arrayContaining(linksAndContacts(oldDoc)));
+      expect(current.published_json, path).not.toContain("—");
+      expect(current.draft_json, path).toBe(path === "ventures" ? previous.draft_json : current.published_json);
+      expect(db.prepare("SELECT action, data_json FROM revisions WHERE entity_id = ? AND id > ? ORDER BY id").all(previous.id, cutoff.id)).toEqual([
+        { action: "save", data_json: previous.draft_json },
+        { action: "publish", data_json: previous.published_json },
+      ]);
+    }
+    expect(otherPages.all()).toEqual(otherBefore);
+    const ventures = pageDocSchema.parse(JSON.parse(page(db, "ventures").published_json));
+    expect(ventures.blocks.find((block) => block.id === "venture-levels")).toMatchObject({ type: "cards", columns: 4 });
+    expect(ventures.blocks.find((block) => block.id === "venture-presentation")).toMatchObject({
+      type: "gallery",
+      images: expect.arrayContaining([
+        { image: expect.objectContaining({ src: "/media/ventures-cover.png", mediaId: "current-cover" }), caption: expect.any(String) },
+      ]),
+    });
+    expect(JSON.parse(page(db, "ventures").published_json).blocks.at(-1)).toEqual(custom);
+    expect(pageDocSchema.parse(JSON.parse(page(db, "about").published_json)).blocks.find((block) => block.id === "about-advisors")).toMatchObject({
+      layout: "heading-left",
+    });
+
+    const lastRevision = db.prepare("SELECT MAX(id) AS id FROM revisions").get();
+    db.exec(layoutMigration);
+    expect(db.prepare("SELECT MAX(id) AS id FROM revisions").get()).toEqual(lastRevision);
   });
 });

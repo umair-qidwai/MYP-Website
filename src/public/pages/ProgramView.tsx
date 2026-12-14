@@ -41,7 +41,6 @@ function faqItems(doc: RichDoc | undefined): { intro: RichNode[]; items: { q: st
   return { intro, items };
 }
 
-
 function ActionCard({
   icon: Icon,
   title,
@@ -216,8 +215,8 @@ export function ProgramView({ entry, related }: { entry: PublicEntry; related: P
       </section>
 
       {hasText(d.body) && (
-        <section aria-labelledby="about-h" className="wrap-text pb-14 md:pb-20">
-          <h2 id="about-h" className="headline mb-6 text-[clamp(1.5rem,2.6vw,2.125rem)] text-ink">
+        <section aria-labelledby="about-h" className="wrap section-split pb-14 md:pb-20">
+          <h2 id="about-h" className="headline text-[clamp(1.5rem,2.6vw,2.125rem)] text-ink">
             About {entry.title}
           </h2>
           <RichText doc={d.body as RichDoc} className="prose-myp" />
@@ -225,26 +224,28 @@ export function ProgramView({ entry, related }: { entry: PublicEntry; related: P
       )}
 
       {(faq.items.length > 0 || faq.intro.length > 0) && (
-        <section aria-labelledby="faq-h" className="wrap-text pb-14 md:pb-20">
-          <h2 id="faq-h" className="headline mb-8 text-[clamp(1.5rem,2.6vw,2.125rem)] text-ink">
+        <section aria-labelledby="faq-h" className="wrap section-split pb-14 md:pb-20">
+          <h2 id="faq-h" className="headline text-[clamp(1.5rem,2.6vw,2.125rem)] text-ink">
             Common questions
           </h2>
-          {faq.intro.length > 0 && <RichText doc={{ type: "doc", content: faq.intro }} className="prose-myp mb-6" />}
-          {faq.items.length > 0 && (
-            <div className="border-t border-hairline">
-              {faq.items.map((it, i) => (
-                <details key={i} className="group border-b border-hairline [&_summary::-webkit-details-marker]:hidden">
-                  <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-left text-[1.0625rem] font-medium text-ink">
-                    {it.q}
-                    <ChevronDown aria-hidden className="size-5 shrink-0 text-muted transition-transform duration-300 group-open:rotate-180" />
-                  </summary>
-                  <div className="pb-6">
-                    <RichText doc={{ type: "doc", content: it.a }} className="prose-myp" />
-                  </div>
-                </details>
-              ))}
-            </div>
-          )}
+          <div>
+            {faq.intro.length > 0 && <RichText doc={{ type: "doc", content: faq.intro }} className="prose-myp mb-6" />}
+            {faq.items.length > 0 && (
+              <div className="border-t border-hairline">
+                {faq.items.map((it, i) => (
+                  <details key={i} className="group border-b border-hairline [&_summary::-webkit-details-marker]:hidden">
+                    <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-left text-[1.0625rem] font-medium text-ink">
+                      {it.q}
+                      <ChevronDown aria-hidden className="size-5 shrink-0 text-muted transition-transform duration-300 group-open:rotate-180" />
+                    </summary>
+                    <div className="pb-6">
+                      <RichText doc={{ type: "doc", content: it.a }} className="prose-myp" />
+                    </div>
+                  </details>
+                ))}
+              </div>
+            )}
+          </div>
         </section>
       )}
 

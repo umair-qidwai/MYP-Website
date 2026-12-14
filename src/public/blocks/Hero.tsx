@@ -50,16 +50,21 @@ export function HeroBlock({ block, home = false }: { block: BlockOf<"hero">; hom
   const enter = (delay: number) => ({ animation: reduce ? undefined : `fade-up 1s var(--ease-out-expo) ${delay}s both` });
 
   if (!withImage) {
+    const splitIntro = !home && (block.body?.content.filter((node) => node.type === "paragraph" && node.content?.length).length ?? 0) > 1;
     return (
-      <section className="page-header pb-6 text-center sm:pb-10" aria-labelledby="hero-title">
-        <div className="wrap" style={enter(0)}>
-          {block.eyebrow && <p className="mb-3 text-[0.75rem] font-semibold uppercase tracking-[0.1em] text-brand">{block.eyebrow}</p>}
-          <h1 id="hero-title" className="display page-title mx-auto max-w-3xl text-ink">
-            <Headline text={block.heading} highlight={block.highlight} />
-          </h1>
-          <RichText doc={block.body} className="lede mx-auto mt-5 max-w-xl [&_p+p]:mt-3" />
-          <ButtonRow buttons={block.buttons} align="center" className="mt-8" />
-          {home && <SiteSearch className="mx-auto mt-6 text-left" />}
+      <section className={`page-header pb-6 sm:pb-10 ${splitIntro ? "" : "text-center"}`} aria-labelledby="hero-title">
+        <div className={`wrap ${splitIntro ? "section-split" : ""}`} style={enter(0)}>
+          <div>
+            {block.eyebrow && <p className="mb-3 text-[0.75rem] font-semibold uppercase tracking-[0.1em] text-brand">{block.eyebrow}</p>}
+            <h1 id="hero-title" className={`display page-title max-w-3xl text-ink ${splitIntro ? "" : "mx-auto"}`}>
+              <Headline text={block.heading} highlight={block.highlight} />
+            </h1>
+          </div>
+          <div>
+            <RichText doc={block.body} className={`lede [&_p+p]:mt-3 ${splitIntro ? "" : "mx-auto mt-5 max-w-xl"}`} />
+            <ButtonRow buttons={block.buttons} align={splitIntro ? "start" : "center"} className="mt-8" />
+            {home && <SiteSearch className="mx-auto mt-6 text-left" />}
+          </div>
         </div>
       </section>
     );

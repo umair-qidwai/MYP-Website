@@ -130,6 +130,20 @@ body {
   margin-inline: auto;
   padding-inline: var(--gutter);
 }
+@utility section-split {
+  @apply grid items-start gap-5 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:gap-14;
+}
+@utility prose-columns {
+  @apply lg:columns-2 lg:gap-12;
+  orphans: 3;
+  widows: 3;
+  :is(h2, h3, h4) {
+    break-after: avoid;
+  }
+  :is(li, blockquote) {
+    break-inside: avoid;
+  }
+}
 @utility page-header {
   @apply pt-28 sm:pt-32 lg:pt-36;
 }

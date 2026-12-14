@@ -1021,3 +1021,127 @@ export const REMAINING_TEXT_PAGES = [
     ];
   }),
 ];
+
+// The live Ventures page stores the funding details in the original presentation images.
+// The 0022 migration keeps those images and the existing recurring-donation destination.
+export const VENTURE_SLIDES = [
+  ["b_000g4", "Social Venture Partnerships cover"],
+  ["b_000g5", "Partnership initiative"],
+  ["b_000g6", "MY Project USA impact"],
+  ["b_000g7", "Partnership principles"],
+  ["b_000g8", "Partnership levels"],
+  ["b_000g9", "Visionary example"],
+  ["b_000ga", "Champion example"],
+  ["b_000gb", "Patron example"],
+  ["b_000gc", "Guardian example"],
+  ["b_000gd", "Next steps"],
+] as const;
+
+const ventureLevels = [
+  {
+    name: "Guardian",
+    amount: "$5,000",
+    purpose: "Hot meals for Hilltop Tigers and MY Leaders Lab participants",
+    details: list(
+      "Covers two months of hot meals through MY Community Café.",
+      "Helps provide 1,000 hot meals at half the cost to more than 200 young people, about $10,000 worth of food per year.",
+      "Supports 150 young people in soccer and school and 50 young people in developing leadership and life skills. Helps keep more than 200 children away from drugs, gangs, and human trafficking.",
+      "Estimated impact over three years: $30,000. Twelve partners contribute $60,000 per year toward hot meals for all participants, for an estimated three-year impact of $360,000.",
+    ),
+  },
+  {
+    name: "Patron",
+    amount: "$10,000",
+    purpose: "Payroll for MY Family Pantry",
+    details: list(
+      "Covers two months of labor for MY Family Pantry.",
+      "Helps provide about $340,000 worth of food per year to 4,800 families, or 24,000 people.",
+      "Helps two employees keep their jobs and support their families. The example uses employee incomes of $40,000 and $20,000.",
+      "Estimated impact over three years: $1 million in food. Six partners contribute $60,000 toward pantry payroll, for an estimated three-year impact of $6 million in food.",
+    ),
+  },
+  {
+    name: "Champion",
+    amount: "$15,000",
+    purpose: "Workforce development and support for young people",
+    details: list(
+      "Covers workforce development and wraparound services for five young people per year who are homeless, refugees, or immigrants at the Columbus Youth Success Center.",
+      "The example uses an average income of $45,000 per person per year, or $225,000 per year for five people, with long-term benefits for families and the economy.",
+      "Estimated impact over three years: $675,000. The presentation describes ten partners helping 20 people by contributing $150,000 per year, with an estimated three-year impact of $6.75 million.",
+    ),
+  },
+  {
+    name: "Visionary",
+    amount: "$20,000",
+    purpose: "Operations and development at MY Project USA",
+    details: list(
+      "Covers one month of administration and development, including accounting, auditing, office management, grant writing, facilities, and transportation expenses that grants do not cover.",
+      "The presentation reports about $7 million in annual impact, $585,000 in monthly impact, and 10,000 clients served per month.",
+      "Estimated impact over three years: $1.7 million. Ten partners contribute $200,000 per year toward infrastructure and administration, for an estimated three-year impact of $17 million.",
+    ),
+  },
+];
+
+export const VENTURE_BLOCKS: Block[] = [
+  intro(
+    "b_000g3",
+    "Social Venture Partnerships",
+    [
+      paragraph(
+        "Our Social Venture Partnerships bring together philanthropists, businesses, investors and community leaders who want to build sustainable solutions with measurable community impact.",
+      ),
+    ],
+    [button("Explore partnership levels", "#section-venture-levels", "primary")],
+  ),
+  side(
+    "venture-purpose",
+    "Invest in your community",
+    [
+      paragraph(
+        "Partners can support initiatives that strengthen youth, families and neighborhoods through food access, healthcare, economic mobility, youth leadership, environmental action and other high-impact community priorities. These partnerships help MY Project USA build stable, scalable programs while creating opportunities for long-term community investment.",
+      ),
+      paragraph(
+        "The initiative supports MY Project USA’s mission and other small nonprofits in need. Partners can choose an area with funding needs that current grants do not cover.",
+      ),
+    ],
+    { tone: "sand" },
+  ),
+  cards(
+    "venture-levels",
+    "Partnership levels",
+    ventureLevels.map(({ name, amount, purpose }) => ({ title: name, text: `${amount} per year for three years. ${purpose}.` })),
+    4,
+    "The partnership materials describe all four levels as Zakat eligible and tax exempt.",
+  ),
+  {
+    id: "venture-examples",
+    type: "accordion",
+    layout: "heading-left",
+    heading: "What each level supports",
+    items: ventureLevels.map(({ name, purpose, details }) => ({ title: `${name}: ${purpose}`, doc: doc(details) })),
+  },
+  options("venture-partner-benefits", "For every partner", [
+    optionsItem("Partner benefits", [
+      list(
+        "Measurable social impact",
+        "Free tickets to MY Project USA paid events",
+        "Monthly meetings and insights",
+        "Free advertising opportunities for businesses",
+      ),
+    ]),
+    optionsItem("Partnership principles", [list("Transparency", "Accountability", "Collaboration", "Professionalism", "Sustainability", "Strategy")]),
+  ]),
+  {
+    id: "b_000ge",
+    type: "cta",
+    heading: "Start a partnership",
+    text: "Choose the level of support that fits your goals for the community.",
+    buttons: [],
+  },
+  { id: "venture-presentation", type: "gallery", heading: "Original partnership presentation", layout: "grid", images: [] },
+];
+
+export const DONATION_PAYMENT_BLOCKS: Block[] = [
+  options("b_0003w", "Other ways to pay", [optionsItem("By check"), optionsItem("Zelle"), optionsItem("Venmo")], { columns: 3 }),
+  side("donation-payment-questions", "Donation questions", []),
+];

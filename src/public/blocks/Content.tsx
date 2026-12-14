@@ -3,6 +3,7 @@ import { useInView, useReducedMotion } from "motion/react";
 import { ChevronDown, ChevronLeft, ChevronRight, FileText, X } from "lucide-react";
 import type { BlockOf, ImageRef, Tone } from "@shared/blocks";
 import { RichText } from "../components/RichText";
+import { EditorialText, needsDesktopLayout } from "../components/EditorialText";
 import { Button, ButtonRow } from "../components/Button";
 import { Img } from "../components/Img";
 import { Reveal } from "../components/Reveal";
@@ -13,7 +14,7 @@ import { optionAnchor } from "../components/OnThisPage";
 import { richToText } from "@shared/richtext";
 
 const dark = (t?: Tone) => t === "ink" || t === "brand";
-const headingLeftGrid = "wrap grid items-start gap-5 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:gap-14";
+const headingLeftGrid = "wrap section-split";
 
 /** Section wrapper: tinted sections get full bands; plain ones flow with modest spacing. */
 export function Section({
@@ -64,6 +65,15 @@ function SectionTitle({ id, eyebrow, title, intro, onDark }: { id?: string; eyeb
 
 // ── Rich text ───────────────────────────────────────────────────────────────
 export function RichTextBlock({ block }: { block: BlockOf<"richText"> }) {
+  if ((!block.layout || block.layout === "default" || block.layout === "lead") && needsDesktopLayout(block.doc)) {
+    return (
+      <Section tone={block.tone}>
+        <div className="wrap">
+          <EditorialText doc={block.doc} />
+        </div>
+      </Section>
+    );
+  }
   if (block.layout === "lead") {
     return (
       <Section tone={block.tone} size="lg">
@@ -185,7 +195,7 @@ export function GalleryBlock({ block }: { block: BlockOf<"gallery"> }) {
                   type="button"
                   onClick={() => setOpen(i)}
                   className="group block w-full overflow-hidden rounded-[18px] bg-mist"
-                  aria-label={`Open image ${i + 1} of ${block.images.length}${im.image.alt ? `: ${im.image.alt}` : ""}`}
+                  aria-label={`Open image ${i + 1} of ${block.images.length}${im.image.alt || im.caption ? `: ${im.image.alt || im.caption}` : ""}`}
                 >
                   <Img
                     image={im.image}
@@ -200,7 +210,14 @@ export function GalleryBlock({ block }: { block: BlockOf<"gallery"> }) {
           {block.images.length > 1 && <li aria-hidden className="grow-[10] basis-0" />}
         </ul>
       </div>
-      {open !== null && <Lightbox images={block.images.map((x) => x.image)} index={open} onClose={() => setOpen(null)} onIndex={setOpen} />}
+      {open !== null && (
+        <Lightbox
+          images={block.images.map(({ image, caption }) => ({ ...image, alt: image.alt || caption || "" }))}
+          index={open}
+          onClose={() => setOpen(null)}
+          onIndex={setOpen}
+        />
+      )}
     </Section>
   );
 }
@@ -274,7 +291,7 @@ export function SplitBlock({ block, tall }: { block: BlockOf<"split">; index: nu
   const headingClass = `headline text-[clamp(1.5rem,2.6vw,2.125rem)] ${onDark ? "text-white" : "text-ink"}`;
   const proseClass = onDark ? "prose-myp !text-white/80 [&_strong]:!text-white" : "prose-myp";
 
-  if (block.layout === "heading-left" && block.heading) {
+  if ((block.layout === "heading-left" || !block.image) && block.heading) {
     return (
       <Section tone={block.tone}>
         <div className={headingLeftGrid}>
@@ -292,6 +309,18 @@ export function SplitBlock({ block, tall }: { block: BlockOf<"split">; index: nu
   }
 
   const hasText = block.doc.content.length > 0 || !!block.heading;
+
+  if (!block.image && hasText) {
+    return (
+      <Section tone={block.tone}>
+        <div className="wrap">
+          <Eyebrow onDark={onDark}>{block.eyebrow}</Eyebrow>
+          <EditorialText doc={block.doc} />
+          <ButtonRow buttons={block.buttons} className="mt-6" tone={onDark ? "dark" : undefined} />
+        </div>
+      </Section>
+    );
+  }
   const img = block.image && (
     <Img image={block.image} sizes={small ? "320px" : "(min-width: 768px) 50vw, 100vw"} className={`w-full ${small ? "rounded-2xl" : "rounded-[28px]"}`} />
   );
