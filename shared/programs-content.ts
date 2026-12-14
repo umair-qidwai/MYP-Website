@@ -41,7 +41,7 @@ export const PROGRAMS: ProgramSeed[] = [
   program("my-family-pantry", "MY Family Pantry & Mid-Ohio Market", {
     category: "Food",
     summary: "Free groceries and fresh food for families facing food insecurity. Walk in during market hours.",
-    image: PHOTOS.pantry,
+    image: PHOTOS.pantryProduce,
     audience: "Neighbors and families facing food insecurity",
     cost: "Free",
     access: "Walk in",
@@ -114,7 +114,7 @@ export const PROGRAMS: ProgramSeed[] = [
   program("hilltop-free-clinic", "Hilltop Free Clinic", {
     category: "Healthcare",
     summary: "Free preventive and primary care for adults without health insurance, with interpreters available.",
-    image: PHOTOS.clinic,
+    image: PHOTOS.clinicVolunteers,
     audience: "Adults over 18 without health insurance",
     cost: "Free",
     access: "Request an appointment",
@@ -173,7 +173,7 @@ export const PROGRAMS: ProgramSeed[] = [
   program("my-leaders-lab", "MY Leaders Lab", {
     category: "Youth",
     summary: "Our youth leadership home: hands-on service, advocacy, mentorship and projects that strengthen the community.",
-    image: PHOTOS.youthGroup,
+    image: PHOTOS.youthSummit,
     audience: "Young people. Each initiative sets its own age and eligibility.",
     access: "Contact the team",
     body: doc(
@@ -342,7 +342,7 @@ export const PROGRAMS: ProgramSeed[] = [
   program("wellness-parents", "Wellness Parents", {
     category: "Families",
     summary: "A support and learning community for Muslim parents and caregivers.",
-    image: needed("wellness-parents"),
+    image: PHOTOS.wellnessParents,
     audience: "Muslim parents and caregivers",
     access: "Apply or register",
     body: doc(
@@ -378,7 +378,7 @@ export const PROGRAMS: ProgramSeed[] = [
   program("hilltop-youth-garden", "Hilltop Youth Garden", {
     category: "Youth",
     summary: "Grow food and learn about sustainable gardening alongside young leaders in the Hilltop.",
-    image: needed("youth-garden"),
+    image: PHOTOS.youthGarden,
     audience: "Young people in the Hilltop community",
     access: "Contact the team",
     body: doc(

@@ -60,6 +60,22 @@ export const PHOTOS = {
   meals: photo("community-meals", "Volunteers packing hot meals from serving trays for neighbours in need", 960, 720),
   wellnessWarriors: photo("wellness-warriors", "A facilitator leads an icebreaker at a MY Wellness Warriors youth session", 1600, 1200),
   banquet: wix("be0c83_91681a2af87545dbb8a36fa3bff73821~mv2.jpg", "Flyer: MY Project USA Annual Banquet, January 31, 2027", 1270, 1800),
+  // MY Project USA newsletter: https://myprojectusa.salsalabs.org/spreading-love-and-food
+  cafeVolunteers: photo("community-cafe-volunteers", "MY Leaders Lab volunteers pack food at MY Community Café", 1500, 1169),
+  // MY Project USA Facebook: https://www.facebook.com/photo/?fbid=1312103191126744
+  storeVolunteers: photo("green-future-store-volunteers-2026", "Climate Justice Warriors and volunteers at the Green Future Store warehouse", 1600, 838),
+  // MY Project USA Facebook: https://www.facebook.com/photo/?fbid=788631373473931
+  eventSpace: photo("hilltop-event-setup", "Guests seated at the Youth for Change Summit at the Hilltop Youth Empowerment Center", 1600, 1200),
+  // MY Project USA Facebook: https://www.facebook.com/photo/?fbid=1351342147202848
+  clinicVolunteers: photo("hilltop-clinic-volunteers-2026", "Hilltop Free Clinic volunteers gathered for cancer screening outreach", 1536, 838),
+  // MY Project USA Facebook: https://www.facebook.com/photo/?fbid=788631463473922
+  youthSummit: photo("youth-for-change-summit", "A youth speaker addresses the audience at the Youth for Change Summit", 1600, 1200),
+  // MY Project USA LinkedIn: https://www.linkedin.com/posts/my-project-usa_alhamdulillah-the-mind-wellness-summit-activity-7499572195514556416-8U3d
+  wellnessParents: photo("wellness-parents-summit-2026", "Community members attend a presentation at the Mind & Wellness Summit: Connecting Generations", 800, 533),
+  // MY Family Pantry Facebook: https://www.facebook.com/photo/?fbid=1498198479072221
+  pantryProduce: photo("family-pantry-produce-2026", "Two volunteers hold fresh produce at MY Family Pantry", 1600, 1197),
+  // MY Project USA Facebook: https://www.facebook.com/photo/?fbid=550524497284621
+  youthGarden: photo("hilltop-youth-garden", "Young people tend a raised bed at the Hilltop Youth Garden", 1600, 900),
 };
 
 /**
@@ -313,7 +329,7 @@ const HOME: LayoutPage = {
         para("Kabobs, gyros, wraps and platters for takeout, plus catering for offices, parties and community events."),
         para("Every order supports MY Project USA’s work on the west side of Columbus."),
       ),
-      needed("cafe-food"),
+      PHOTOS.cafeVolunteers,
       [btn("See the menu", "/my-community-cafe#section-order"), btn("Catering", "/my-community-cafe#section-catering-intro", "secondary")],
       "right",
       "sand",
@@ -341,14 +357,14 @@ const HOME: LayoutPage = {
         {
           title: "Community Store",
           text: "Furniture, household goods and clothing given a second life.",
-          image: needed("store-front"),
+          image: PHOTOS.storeVolunteers,
           link: "/store",
           linkLabel: "Browse the store",
         },
         {
           title: "Event Rentals",
           text: "Tables, chairs and serving equipment for your event.",
-          image: needed("rentals-hall"),
+          image: PHOTOS.eventSpace,
           link: "/event-rentals",
           linkLabel: "Request availability",
         },
@@ -560,7 +576,7 @@ const ABOUT: LayoutPage = {
 const CAFE: LayoutPage = {
   intro: "Kabobs, gyros, wraps and platters made fresh, plus catering for every gathering.",
   blocks: [
-    hero("cafe-hero", "MY Community Café", "Kabobs, gyros, wraps and platters made fresh, plus catering for every gathering.", needed("cafe-food"), [
+    hero("cafe-hero", "MY Community Café", "Kabobs, gyros, wraps and platters made fresh, plus catering for every gathering.", PHOTOS.cafeVolunteers, [
       btn("See the menu", "#section-order"),
       btn("Request catering", "#section-catering-intro", "secondary"),
     ]),
@@ -653,7 +669,7 @@ const SHOP: LayoutPage = {
   title: "Shop & Rentals",
   intro: "Every reused item and rental keeps resources in our community.",
   blocks: [
-    hero("shop-hero", "Buy, rent or donate goods", "Every reused item and rental keeps resources in our community.", needed("store-front"), [
+    hero("shop-hero", "Buy, rent or donate goods", "Every reused item and rental keeps resources in our community.", PHOTOS.climateLab, [
       btn("Community Store", "/store"),
       btn("Event Rentals", "/event-rentals", "secondary"),
     ]),
@@ -670,14 +686,14 @@ const SHOP: LayoutPage = {
           eyebrow: "Buy",
           title: "Community Store",
           doc: text("Donated furniture, household goods and clothing, by inquiry and arranged collection."),
-          image: needed("store-front"),
+          image: PHOTOS.storeVolunteers,
           buttons: [btn("Browse the store", "/store")],
         },
         {
           eyebrow: "Rent",
           title: "Event Rentals",
           doc: text("Tables, chairs and serving equipment for your event, by availability."),
-          image: needed("rentals-hall"),
+          image: PHOTOS.eventSpace,
           buttons: [btn("Request availability", "/event-rentals")],
         },
         {
@@ -700,7 +716,7 @@ const STORE: LayoutPage = {
       "store-hero",
       "Pre-loved goods, community impact",
       "Furniture, household goods and clothing given a second life by the Climate Justice Lab.",
-      needed("store-front"),
+      PHOTOS.storeVolunteers,
       [btn("Browse items", "#section-listings"), btn("Donate items", "/cjl-dropoff-locations", "secondary")],
     ),
     {
@@ -799,7 +815,7 @@ const RENTALS: LayoutPage = {
   title: "Event Rentals",
   intro: "Request availability for tables, chairs and serving equipment.",
   blocks: [
-    hero("rentals-hero", "Rent for your next event", "Request availability for tables, chairs and serving equipment.", needed("rentals-hall"), [
+    hero("rentals-hero", "Rent for your next event", "Request availability for tables, chairs and serving equipment.", PHOTOS.eventSpace, [
       btn("Request availability", "#section-rental-inquiry"),
       btn("See items", "#section-rental-items", "secondary"),
     ]),
