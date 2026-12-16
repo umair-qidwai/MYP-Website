@@ -5,6 +5,7 @@ export const DONATION_PATH = "/donate";
 export const DONATION_FORM_URL = "https://www.zeffy.com/en-US/donation-form/build-lasting-sustainability-with-my-project-usa";
 export const DONATION_ORGANIZATION_URL = "https://www.zeffy.com/en-US/organizations/my-project-usa";
 export const DONATION_FORM_ANCHOR = "#section-donation-form";
+export const DONATION_HELP_BLOCK_ID = "donation-payment-questions";
 export const VENTURES_MEMBERSHIP_URL = "https://www.zeffy.com/ticketing/92f5eadc-9081-45b1-8525-115344a04cbe";
 
 type CampaignItem = BlockOf<"options">["items"][number];
@@ -15,7 +16,6 @@ export type DonationCampaign = {
   url: string;
   actionHref: string;
   item?: CampaignItem;
-  showFullText?: boolean;
 };
 
 export function donationCampaigns(blocks: Block[], form: BlockOf<"embed">): DonationCampaign[] {
@@ -25,7 +25,7 @@ export function donationCampaigns(blocks: Block[], form: BlockOf<"embed">): Dona
     return block.items.flatMap((item, index) => {
       for (const { href, label } of item.buttons) {
         const url = href === formAnchor || href === DONATION_PATH ? form.url : zeffyCampaignEmbedUrl(href === "/ventures" ? VENTURES_MEMBERSHIP_URL : href);
-        if (url) return [{ id: `option-${block.id}-${index}`, title: item.title || label, url, actionHref: href, item, showFullText: block.showFullText }];
+        if (url) return [{ id: `option-${block.id}-${index}`, title: item.title || label, url, actionHref: href, item }];
       }
       return [];
     });
@@ -34,6 +34,29 @@ export function donationCampaigns(blocks: Block[], form: BlockOf<"embed">): Dona
     return [{ id: "general-donations", title: "General Donations", url: form.url, actionHref: formAnchor }, ...campaigns];
   }
   return campaigns;
+}
+
+/** Put the donation contact beside the other payment methods on existing pages. */
+export function withDonationHelp(blocks: Block[]): Block[] {
+  const hero = blocks.find((block) => !block.hidden);
+  if (hero?.type !== "hero") return blocks;
+  const contact = hero.buttons.find(({ href, label }) => href.startsWith("mailto:") && /giving|donation/i.test(label));
+  if (!contact) return blocks;
+
+  const help: BlockOf<"buttons"> = {
+    id: DONATION_HELP_BLOCK_ID,
+    type: "buttons",
+    align: "center",
+    buttons: [{ href: contact.href, label: "Email us about donations", style: "link" }],
+  };
+  const updated = blocks.map((block) => (block === hero ? { ...hero, buttons: hero.buttons.filter((button) => button !== contact) } : block));
+  const existing = updated.findIndex((block) => block.id === help.id);
+  if (existing >= 0) updated[existing] = { ...help, hidden: updated[existing].hidden };
+  else {
+    const payment = updated.findIndex((block) => block.id === "b_0003w" || (block.type === "options" && block.heading === "Other ways to pay"));
+    updated.splice(payment >= 0 ? payment + 1 : updated.length, 0, help);
+  }
+  return updated;
 }
 
 /** Standalone form seed used by migration 0002, before the full giving-page consolidation. */

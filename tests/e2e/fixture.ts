@@ -54,7 +54,10 @@ export function FIXTURE({ photo, logo, pdf }: { photo: Img; logo: Img; pdf: Pdf 
               type: "hero",
               variant: "plain",
               heading: "Donate",
-              buttons: [{ label: "General Donations", href: "/donate", style: "primary" }],
+              buttons: [
+                { label: "General Donations", href: "/donate", style: "primary" },
+                { label: "Giving Questions", href: "mailto:treasurer@myprojectusa.org", style: "secondary" },
+              ],
             },
             {
               id: "fixture-campaigns",
@@ -86,7 +89,7 @@ export function FIXTURE({ photo, logo, pdf }: { photo: Img; logo: Img; pdf: Pdf 
               ],
             },
             {
-              id: "fixture-give-options",
+              id: "b_0003w",
               type: "options",
               columns: 2,
               heading: "Fixture other ways to give",
@@ -94,6 +97,14 @@ export function FIXTURE({ photo, logo, pdf }: { photo: Img; logo: Img; pdf: Pdf 
                 { title: "Fixture Zakat", buttons: [{ label: "Give Zakat", href: "/contacts", style: "primary" }] },
                 { title: "Fixture Iftar Kitchen", buttons: [{ label: "Give to Iftar", href: "/contacts", style: "primary" }] },
               ],
+            },
+            {
+              id: "donation-payment-questions",
+              type: "split",
+              heading: "Donation questions",
+              imageSide: "right",
+              doc: doc(p("Fixture donation questions.")),
+              buttons: [],
             },
           ],
         }),

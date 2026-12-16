@@ -5,6 +5,7 @@
  */
 import type { Block, PageDoc } from "@shared/blocks";
 import { getCollection } from "@shared/collections";
+import { DONATION_PATH, withDonationHelp } from "@shared/donation";
 import { escapeHtml as e, richToHtml, richToText, type RichDoc } from "@shared/richtext";
 import type { Settings } from "@shared/settings";
 import type { PublicEntry, PublicPagePayload } from "@shared/types";
@@ -120,8 +121,9 @@ export function renderSnapshot(payload: PublicPagePayload, settings: Settings): 
   let main: string;
   if (payload.kind === "page") {
     const p = payload.page;
-    const hasHero = p.blocks[0]?.type === "hero";
-    main = `${hasHero || p.hideTitle ? "" : `<h1>${e(p.title)}</h1>`}${p.blocks.map((b) => blockHtml(b, payload.collections, settings)).join("")}`;
+    const blocks = `/${payload.path}` === DONATION_PATH ? withDonationHelp(p.blocks) : p.blocks;
+    const hasHero = blocks[0]?.type === "hero";
+    main = `${hasHero || p.hideTitle ? "" : `<h1>${e(p.title)}</h1>`}${blocks.map((b) => blockHtml(b, payload.collections, settings)).join("")}`;
   } else if (payload.kind === "entry") {
     const d = payload.entry.data;
     if (payload.collection === "programs") {

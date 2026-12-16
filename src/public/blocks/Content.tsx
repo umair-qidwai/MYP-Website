@@ -781,7 +781,7 @@ export function VideoBlock({
 }
 
 // ── Options (ways to give, volunteer roles, departments…) ──────────────────
-export function ClampedText({ doc, onDark }: { doc: BlockOf<"options">["items"][number]["doc"]; onDark?: boolean }) {
+function ClampedText({ doc, onDark }: { doc: BlockOf<"options">["items"][number]["doc"]; onDark?: boolean }) {
   const ref = useRef<HTMLDivElement>(null);
   const [open, setOpen] = useState(false);
   const [overflows, setOverflows] = useState(false);
@@ -805,7 +805,7 @@ export function ClampedText({ doc, onDark }: { doc: BlockOf<"options">["items"][
   );
 }
 
-export function OptionsBlock({ block }: { block: BlockOf<"options"> }) {
+export function OptionsBlock({ block, children }: { block: BlockOf<"options">; children?: ReactNode }) {
   const onDark = dark(block.tone);
   const coverImages = block.imageStyle === "cover";
   const [query, setQuery] = useState("");
@@ -931,6 +931,7 @@ export function OptionsBlock({ block }: { block: BlockOf<"options"> }) {
             </Reveal>
           ))}
         </ul>
+        {children}
       </div>
     </Section>
   );

@@ -1,5 +1,7 @@
 import type { Block, BlockOf } from "@shared/blocks";
+import { DONATION_HELP_BLOCK_ID, DONATION_PATH } from "@shared/donation";
 import type { PublicEntry } from "@shared/types";
+import { ButtonRow } from "../components/Button";
 import { HeroBlock } from "./Hero";
 import {
   AccordionBlock,
@@ -41,8 +43,7 @@ function isVideoPoster(image: BlockOf<"image">, video: BlockOf<"video">) {
   const [, owner, id] = source;
   const poster = image.image.src;
   return (
-    poster.startsWith(`https://static.wixstatic.com/media/${owner}_${id}f000.`) ||
-    (poster.includes("/imported/") && poster.endsWith(`-${owner}-${id}f000.jpg`))
+    poster.startsWith(`https://static.wixstatic.com/media/${owner}_${id}f000.`) || (poster.includes("/imported/") && poster.endsWith(`-${owner}-${id}f000.jpg`))
   );
 }
 
@@ -81,9 +82,13 @@ export function Blocks({ blocks, collections, path }: { blocks: Block[]; collect
   let splitIndex = 0;
   let pairIndex = 0;
   const homeHeroId = path === "" ? blocks.find((b) => !b.hidden && b.type === "hero")?.id : undefined;
+  const visible = blocks.filter((block) => !block.hidden);
+  const paymentOptions =
+    `/${path}` === DONATION_PATH && visible.find((block) => block.type === "options" && (block.id === "b_0003w" || block.heading === "Other ways to pay"));
+  const paymentHelp = paymentOptions && visible.find((block): block is BlockOf<"buttons"> => block.type === "buttons" && block.id === DONATION_HELP_BLOCK_ID);
   return (
     <>
-      {pairBlocks(blocks.filter((b) => !b.hidden)).map((b) => {
+      {pairBlocks(visible.filter((block) => block !== paymentHelp)).map((b) => {
         if ("image" in b && "text" in b) return renderPair(b);
         if ("clips" in b) {
           const [first] = b.clips;
@@ -142,7 +147,15 @@ export function Blocks({ blocks, collections, path }: { blocks: Block[]; collect
       case "cards":
         return <CardsBlock key={b.id} block={b} />;
       case "options":
-        return <OptionsBlock key={b.id} block={b} />;
+        return (
+          <OptionsBlock key={b.id} block={b}>
+            {b === paymentOptions && paymentHelp && (
+              <div id={blockAnchor(paymentHelp)} className="pt-5">
+                <ButtonRow buttons={paymentHelp.buttons} align="center" />
+              </div>
+            )}
+          </OptionsBlock>
+        );
       case "catalog":
         return <CatalogBlock key={b.id} block={b} />;
       case "stats":

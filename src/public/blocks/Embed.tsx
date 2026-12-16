@@ -151,8 +151,8 @@ export function EmbedBlock({ block, inline = false }: { block: BlockOf<"embed">;
           )}
         </div>
         {block.provider !== "youtube" && (
-          <p className={`${zeffy ? "order-first mb-3" : "mt-3"} text-sm text-muted`}>
-            {zeffy && "If the form doesn’t load, "}
+          <p className={`${zeffy ? `order-first mb-3 ${inline ? "text-right" : ""}` : "mt-3"} text-sm text-muted`}>
+            {zeffy && !inline && "If the form doesn’t load, "}
             <a
               href={embedFallbackUrl(block.url, block.provider)}
               target="_blank"

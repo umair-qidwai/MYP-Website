@@ -1,12 +1,13 @@
 import { useState } from "react";
 import { Link } from "react-router";
-import type { Block, PageDoc } from "@shared/blocks";
+import type { Block, BlockOf, PageDoc } from "@shared/blocks";
 import { LANGUAGES, type Lang } from "@shared/constants";
-import { donationCampaigns, DONATION_PATH } from "@shared/donation";
+import { donationCampaigns, DONATION_PATH, withDonationHelp } from "@shared/donation";
 import type { PublicEntry } from "@shared/types";
 import { Blocks } from "../blocks/BlockRenderer";
 import { EmbedBlock } from "../blocks/Embed";
 import { HeroBlock } from "../blocks/Hero";
+import { ButtonRow } from "../components/Button";
 import { blockAnchor } from "../components/OnThisPage";
 import { useSite } from "../SiteContext";
 import { navLabel } from "../layout/Header";
@@ -58,18 +59,20 @@ export function PageView({
 }) {
   const section = useSection(path);
   const [selectedCampaign, setSelectedCampaign] = useState<string>();
-  const [first, second] = page.blocks.filter((block) => !block.hidden);
+  const isDonatePage = `/${path}` === DONATION_PATH;
+  const pageBlocks = isDonatePage ? withDonationHelp(page.blocks) : page.blocks;
+  const [first, second] = pageBlocks.filter((block) => !block.hidden);
   const startsWithHero = first?.type === "hero";
   const lang = (page.lang ?? "en") as Lang;
   const showTitle = !startsWithHero && !page.hideTitle;
   const openingBlock = startsWithHero ? second : first;
   const donationForm =
-    `/${path}` === DONATION_PATH && (startsWithHero || showTitle) && openingBlock?.type === "embed" && openingBlock.provider === "zeffy"
-      ? openingBlock
-      : undefined;
+    isDonatePage && (startsWithHero || showTitle) && openingBlock?.type === "embed" && openingBlock.provider === "zeffy" ? openingBlock : undefined;
   const donationHero = donationForm && first?.type === "hero" ? first : undefined;
   const formId = donationForm && blockAnchor(donationForm);
-  const campaigns = donationForm ? donationCampaigns(page.blocks, donationForm) : [];
+  const campaignLinks =
+    donationForm && pageBlocks.find((block): block is BlockOf<"buttons"> => block.type === "buttons" && block.id === "donation-all-campaigns" && !block.hidden);
+  const campaigns = donationForm ? donationCampaigns(pageBlocks, donationForm) : [];
   const activeCampaign = campaigns.find((campaign) => campaign.id === selectedCampaign) ?? campaigns.find((campaign) => campaign.url === donationForm?.url);
   const choices = activeCampaign && formId && (
     <DonationCampaigns campaigns={campaigns} selected={activeCampaign} onSelect={setSelectedCampaign} formId={formId} />
@@ -82,17 +85,22 @@ export function PageView({
         }
         inline
       />
+      {campaignLinks && (
+        <div id={blockAnchor(campaignLinks)} className="mt-3">
+          <ButtonRow buttons={campaignLinks.buttons.map((button) => ({ ...button, style: "link" }))} />
+        </div>
+      )}
     </div>
   );
   const movedItems = new Set(campaigns.map((campaign) => campaign.item));
   const blocks = donationForm
-    ? page.blocks.flatMap<Block>((block) => {
-        if (block === donationForm || block === donationHero) return [];
+    ? pageBlocks.flatMap<Block>((block) => {
+        if (block === donationForm || block === donationHero || block === campaignLinks) return [];
         if (block.type !== "options") return [block];
         const items = block.items.filter((item) => !movedItems.has(item));
         return items.length === block.items.length ? [block] : items.length ? [{ ...block, items }] : [];
       })
-    : page.blocks;
+    : pageBlocks;
 
   return (
     <article lang={page.lang} dir={LANGUAGES[lang]?.dir}>
@@ -106,7 +114,7 @@ export function PageView({
           </HeroBlock>
         </div>
       ) : showTitle ? (
-        <header className={`page-header ${form ? "" : "pb-4 text-center md:pb-8"}`} style={{ animation: "fade-up .9s var(--ease-out-expo) both" }}>
+        <header className={`page-header ${form ? "max-sm:pt-24" : "pb-4 text-center md:pb-8"}`} style={{ animation: "fade-up .9s var(--ease-out-expo) both" }}>
           <div className={`wrap ${form ? "donation-hero" : ""}`}>
             <div>
               {section && section.toLowerCase() !== page.title.toLowerCase() && <p className="eyebrow mb-4 text-muted">{section}</p>}

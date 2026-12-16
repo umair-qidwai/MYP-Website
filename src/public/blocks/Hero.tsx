@@ -81,7 +81,7 @@ export function HeroBlock({ block, home = false, aside, children }: { block: Blo
   }
 
   return (
-    <section className={`page-header overflow-x-clip ${decorated || aside ? "" : "pb-6 sm:pb-10"}`} aria-labelledby="hero-title">
+    <section className={`page-header overflow-x-clip ${aside ? "max-sm:pt-24" : decorated ? "" : "pb-6 sm:pb-10"}`} aria-labelledby="hero-title">
       <div className={`wrap ${aside ? "donation-hero" : `grid items-center lg:grid-cols-[1fr_1.1fr] lg:gap-16 ${home ? "gap-8" : "gap-10"}`}`}>
         <div>
           <div style={enter(0)}>
