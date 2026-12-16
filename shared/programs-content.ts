@@ -9,7 +9,7 @@
 import type { Block, BlockOf, ButtonRef, RichDoc } from "./blocks";
 import { categorySlug, type GET_HELP_NEEDS, PROGRAM_CATEGORIES, type EntryDoc } from "./collections";
 import type { NavItem } from "./settings";
-import { needed, PHOTOS } from "./site-layout";
+import { PHOTOS } from "./site-layout";
 import { CLINIC_REQUEST } from "./visitor-content";
 
 // ── Rich text helpers ───────────────────────────────────────────────────────
@@ -205,7 +205,7 @@ export const PROGRAMS: ProgramSeed[] = [
   program("climate-justice-lab", "Climate Justice Lab", {
     category: "Environment",
     summary: "Our reuse and recycling center: donated goods, household items for families and hands-on environmental education.",
-    image: PHOTOS.recycling,
+    image: PHOTOS.climateLabOpening,
     audience: "Families needing household items, donors, volunteers and student groups",
     access: "Contact the team",
     schedule: "By appointment",
@@ -252,7 +252,7 @@ export const PROGRAMS: ProgramSeed[] = [
   program("my-pathways", "MY Pathways", {
     category: "Jobs & English",
     summary: "Help with résumés, job applications, interviews, career guidance and conversational English.",
-    image: needed("pathways"),
+    image: PHOTOS.pathwaysClass,
     audience: "Youth and adults",
     cost: "Free",
     access: "Contact the team",
@@ -310,7 +310,7 @@ export const PROGRAMS: ProgramSeed[] = [
   program("climate-justice-warriors", "Climate Justice Warriors", {
     category: "Youth",
     summary: "A youth-led climate action team: reuse, recycling, refurbishing and real community projects.",
-    image: PHOTOS.climateLab,
+    image: PHOTOS.storeVolunteers,
     audience: "Mostly high school students, ages 14–18",
     access: "Apply or register",
     location: "Climate Justice Lab, 4004 Fondorf Dr., Columbus, OH 43228",
@@ -415,7 +415,7 @@ export const PROGRAMS_PAGE: { path: string; title: string; intro: string; blocks
       heading: "Find the right program",
       highlight: "right program",
       body: text("Free food, healthcare, jobs, youth and family programs in Columbus. Search below, or call and we will help you."),
-      image: PHOTOS.volunteers,
+      image: PHOTOS.youthLeaders,
       buttons: [btn("Call (614) 905-0977", "tel:6149050977"), btn("Contact us", "/contacts", "secondary")],
     },
     { id: "program-directory", type: "collection", collection: "programs", limit: 100, display: "grid", search: true },
@@ -550,7 +550,7 @@ export const VOLUNTEER_PAGE: { path: string; title: string; intro: string; block
       body: text(
         "Volunteers of every age and background keep our programs running. Choose a program below, or apply once and we will match you with a role.",
       ),
-      image: PHOTOS.climateLab,
+      image: PHOTOS.pantryVolunteer,
       buttons: [btn("Find a role", "#section-volunteer-programs"), btn("Apply to volunteer", GENERAL_VOLUNTEER, "secondary")],
     },
     {

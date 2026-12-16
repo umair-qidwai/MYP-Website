@@ -43,8 +43,18 @@ export const PHOTOS = {
   pantry: photo("pantry", "Volunteers preparing food at MY Family Pantry", 640, 853),
   recycling: wix("be0c83_bf807bc27f764519a8c7eeb78d900cb1~mv2.jpg", "Climate Justice Lab youth ambassadors holding “Proud Recyclers” signs", 1600, 1200),
   youthGroup: wix("be0c83_ee7bf02c17e64fa796ba8feae777b7bf~mv2.jpg", "MY Project USA youth leaders at a community event", 1180, 1200),
-  cafeBanner: wix("be0c83_6b971abdc65648e29cb376ae01c2029a~mv2.jpg", "MY Community Café: kabobs and gyros, feeding the future", 1600, 396),
-  svpBanner: wix("be0c83_659d1ec7446349fe91a284aee3e1a922~mv2.png", "MY Project USA Social Ventures Partnerships banner", 1600, 898),
+  cafeBanner: {
+    src: "/media/imported/2026/10/m_935c613dfb824778a3ab-be0c83-6b971abdc65648e29cb376ae01c2029a.jpg",
+    alt: "MY Community Café: kabobs and gyros, feeding the future",
+    width: 2400,
+    height: 599,
+  },
+  svpBanner: {
+    src: "/media/imported/2026/10/m_0e9afbbb085c461e8543-be0c83-659d1ec7446349fe91a284aee3e1a922.png",
+    alt: "MY Project USA Social Ventures Partnerships banner",
+    width: 1920,
+    height: 1080,
+  },
   // From the Communication shared drive, 2026 (cropped to 4:3, 1600×1200, metadata stripped)
   funRun: photo(
     "fun-run-2026",
@@ -59,7 +69,12 @@ export const PHOTOS = {
   // From the old website (2017, the largest copy it kept)
   meals: photo("community-meals", "Volunteers packing hot meals from serving trays for neighbours in need", 960, 720),
   wellnessWarriors: photo("wellness-warriors", "A facilitator leads an icebreaker at a MY Wellness Warriors youth session", 1600, 1200),
-  banquet: wix("be0c83_91681a2af87545dbb8a36fa3bff73821~mv2.jpg", "Flyer: MY Project USA Annual Banquet, January 31, 2027", 1270, 1800),
+  banquet: {
+    src: "/media/imported/2026/10/m_68d67d2cf0ef42a6861e-be0c83-91681a2af87545dbb8a36fa3bff73821.jpg",
+    alt: "Flyer: MY Project USA Annual Banquet, January 31, 2027",
+    width: 1414,
+    height: 2000,
+  },
   // MY Project USA newsletter: https://myprojectusa.salsalabs.org/spreading-love-and-food
   cafeVolunteers: photo("community-cafe-volunteers", "MY Leaders Lab volunteers pack food at MY Community Café", 1500, 1169),
   // MY Project USA Facebook: https://www.facebook.com/photo/?fbid=1312103191126744
@@ -76,6 +91,24 @@ export const PHOTOS = {
   pantryProduce: photo("family-pantry-produce-2026", "Two volunteers hold fresh produce at MY Family Pantry", 1600, 1197),
   // MY Project USA Facebook: https://www.facebook.com/photo/?fbid=550524497284621
   youthGarden: photo("hilltop-youth-garden", "Young people tend a raised bed at the Hilltop Youth Garden", 1600, 900),
+  // MY Project USA newsletter: https://myprojectusa.salsalabs.org/issas-letter-from-heaven_social
+  youthIftar: photo("youth-iftar-at-hilltop", "Young people gather for the first MY Project USA Youth Iftar at the Hilltop Youth Empowerment Center", 1500, 844),
+  pathwaysClass: photo("my-pathways-english-class", "Students and volunteers at the first English class held by MY Project USA and Alianza 614 at the Hilltop Youth Empowerment Center", 600, 337),
+  // MY Project USA newsletter: https://myprojectusa.salsalabs.org/be-the-hope
+  youthLeaders: photo("my-project-youth-leaders", "Young people hold a MY Project USA banner at the Hilltop Youth Empowerment Center", 1354, 732),
+  // MY Family Pantry Facebook: https://www.facebook.com/photo/?fbid=1498198489072220
+  pantryVolunteer: photo("pantry-volunteer-sorting", "A MY Family Pantry volunteer sorts groceries", 1600, 1198),
+  // MY Project USA newsletter: https://myprojectusa.salsalabs.org/spreading-love-and-food
+  cafeMealPacking: photo("community-cafe-meal-packing", "MY Leaders Lab volunteers with packed food at MY Community Café", 1500, 1169),
+  donationBins: photo("donation-drop-off-bins", "Two outdoor MY Project USA donation bins", 1500, 844),
+  // MY Project USA newsletter: https://myprojectusa.salsalabs.org/best-of-2023
+  thriftStoreHistory: photo("thrift-store-history", "Archival photos of clothing, rugs and household items at Global Gifts & Thrift", 1500, 844),
+  // MY Project USA newsletter: https://myprojectusa.salsalabs.org/a-delicious-adventure
+  thriftHousewares: photo("thrift-store-housewares", "Seasonal decorations from MY Project USA’s former Global Gifts & Thrift shop", 1500, 844),
+  // MY Project USA Facebook: https://www.facebook.com/photo/?fbid=792356706434731
+  hilltopCommunityEvent: photo("hilltop-community-event", "Families gather for an event at the Hilltop Youth Empowerment Center", 1600, 1200),
+  // MY Project USA Facebook: https://www.facebook.com/photo/?fbid=1365716749098721
+  climateLabOpening: photo("climate-justice-lab-opening", "Youth and community members cut the ribbon at the Climate Justice Lab opening", 1600, 905),
 };
 
 /**
@@ -285,7 +318,7 @@ const HOME: LayoutPage = {
           eyebrow: "Jobs & English",
           title: "MY Pathways",
           doc: text("Résumés, interview preparation and English classes."),
-          image: needed("pathways"),
+          image: PHOTOS.pathwaysClass,
           buttons: [btn("Get started", "/services#section-employment")],
         },
       ],
@@ -329,7 +362,7 @@ const HOME: LayoutPage = {
         para("Kabobs, gyros, wraps and platters for takeout, plus catering for offices, parties and community events."),
         para("Every order supports MY Project USA’s work on the west side of Columbus."),
       ),
-      PHOTOS.cafeVolunteers,
+      PHOTOS.cafeMealPacking,
       [btn("See the menu", "/my-community-cafe#section-order"), btn("Catering", "/my-community-cafe#section-catering-intro", "secondary")],
       "right",
       "sand",
@@ -357,21 +390,21 @@ const HOME: LayoutPage = {
         {
           title: "Community Store",
           text: "Furniture, household goods and clothing given a second life.",
-          image: PHOTOS.storeVolunteers,
+          image: PHOTOS.thriftHousewares,
           link: "/store",
           linkLabel: "Browse the store",
         },
         {
           title: "Event Rentals",
           text: "Tables, chairs and serving equipment for your event.",
-          image: PHOTOS.eventSpace,
+          image: PHOTOS.hilltopCommunityEvent,
           link: "/event-rentals",
           linkLabel: "Request availability",
         },
         {
           title: "Donate goods",
           text: "Give reusable items through the Climate Justice Lab.",
-          image: PHOTOS.donationSorting,
+          image: PHOTOS.donationBins,
           link: "/cjl-dropoff-locations",
           linkLabel: "Donation instructions",
         },
@@ -461,7 +494,7 @@ const SERVICES: LayoutPage = {
         para("Help with résumés, job applications, interviews, career guidance and conversational English."),
         para("Email the Pathways team about current classes and enrollment."),
       ),
-      needed("pathways"),
+      PHOTOS.pathwaysClass,
       [btn("Email Pathways", "mailto:Pathways@MYProjectUSA.org")],
       "right",
     ),
@@ -540,7 +573,7 @@ const ABOUT: LayoutPage = {
         ),
         para({ b: "Vision: " }, "Compassionate youth building a safer, stronger, just and more inclusive America."),
       ),
-      PHOTOS.volunteers,
+      PHOTOS.youthIftar,
       [btn("Mission, vision & goals", "/vision-mission-goals", "secondary")],
       "right",
     ),
@@ -669,7 +702,7 @@ const SHOP: LayoutPage = {
   title: "Shop & Rentals",
   intro: "Every reused item and rental keeps resources in our community.",
   blocks: [
-    hero("shop-hero", "Buy, rent or donate goods", "Every reused item and rental keeps resources in our community.", PHOTOS.climateLab, [
+    hero("shop-hero", "Buy, rent or donate goods", "Every reused item and rental keeps resources in our community.", PHOTOS.donationSorting, [
       btn("Community Store", "/store"),
       btn("Event Rentals", "/event-rentals", "secondary"),
     ]),
@@ -679,28 +712,24 @@ const SHOP: LayoutPage = {
       eyebrow: "Choose a path",
       heading: "What are you looking for?",
       columns: 3,
-      imageStyle: "cover",
       showFullText: true,
       items: [
         {
           eyebrow: "Buy",
           title: "Community Store",
           doc: text("Donated furniture, household goods and clothing, by inquiry and arranged collection."),
-          image: PHOTOS.storeVolunteers,
           buttons: [btn("Browse the store", "/store")],
         },
         {
           eyebrow: "Rent",
           title: "Event Rentals",
           doc: text("Tables, chairs and serving equipment for your event, by availability."),
-          image: PHOTOS.eventSpace,
           buttons: [btn("Request availability", "/event-rentals")],
         },
         {
           eyebrow: "Donate",
           title: "Give goods",
           doc: text("Donate reusable items through the Climate Justice Lab, by appointment or at a drop-off point."),
-          image: PHOTOS.donationSorting,
           buttons: [btn("Donation instructions", "/cjl-dropoff-locations")],
         },
       ],
@@ -716,7 +745,7 @@ const STORE: LayoutPage = {
       "store-hero",
       "Pre-loved goods, community impact",
       "Furniture, household goods and clothing given a second life by the Climate Justice Lab.",
-      PHOTOS.storeVolunteers,
+      PHOTOS.thriftStoreHistory,
       [btn("Browse items", "#section-listings"), btn("Donate items", "/cjl-dropoff-locations", "secondary")],
     ),
     {

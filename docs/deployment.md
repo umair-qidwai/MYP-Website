@@ -59,7 +59,10 @@ Use the Turnstile secret from step 4; for `PASSWORD_PEPPER` paste the output of 
 
 ## 6. Database tables
 
+Seed the site photos before applying migration 0026. For local development, use `--local` and `npm run db:migrate:local`.
+
 ```sh
+node --import tsx scripts/content/seed-site-photo-library.ts --remote
 npm run db:migrate:remote
 ```
 

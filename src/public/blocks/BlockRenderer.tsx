@@ -30,11 +30,20 @@ type Paired = { image: BlockOf<"image">; text: BlockOf<"richText">; buttons?: Bl
 type PosterVideo = { image: BlockOf<"image">; video: BlockOf<"video"> };
 type VideoGroup = { clips: PosterVideo[] };
 
-/** Wix exports a video's first frame as an image immediately before that video. */
+/** Imported videos can have a separate image block for the first frame. */
 function isVideoPoster(image: BlockOf<"image">, video: BlockOf<"video">) {
   if (image.link || image.caption || image.image.alt || image.size === "full" || video.heading || video.videos.length !== 1) return false;
-  const wixId = video.videos[0].file.url.match(/^https:\/\/video\.wixstatic\.com\/video\/([^/]+)\//)?.[1];
-  return !!wixId && image.image.src.startsWith(`https://static.wixstatic.com/media/${wixId}f000.`);
+  const url = video.videos[0].file.url;
+  const source =
+    url.match(/^https:\/\/video\.wixstatic\.com\/video\/([\da-f]+)_([\da-f]+)\//i) ??
+    url.match(/\/imported\/\d{4}\/\d{2}\/m_[\da-f]+-([\da-f]+)-([\da-f]+)\.mp4$/i);
+  if (!source) return false;
+  const [, owner, id] = source;
+  const poster = image.image.src;
+  return (
+    poster.startsWith(`https://static.wixstatic.com/media/${owner}_${id}f000.`) ||
+    (poster.includes("/imported/") && poster.endsWith(`-${owner}-${id}f000.jpg`))
+  );
 }
 
 /**
