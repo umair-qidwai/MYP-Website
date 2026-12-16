@@ -73,13 +73,21 @@ test.describe("public website", () => {
     const general = picker.getByRole("button", { name: "General Donations" });
     const form = page.locator("#section-donation-form iframe");
     const details = page.locator("#donation-campaign-details");
+    const expandedDescription = details.locator("details p");
+    async function checkDescription(text: RegExp) {
+      await expect(expandedDescription).toBeHidden();
+      await details.getByText("Campaign details", { exact: true }).click();
+      await expect(expandedDescription).toBeVisible();
+      await expect(expandedDescription).toHaveText(text);
+      const wordCount = (await expandedDescription.innerText()).split(/\s+/).length;
+      expect(wordCount).toBeGreaterThanOrEqual(25);
+      expect(wordCount).toBeLessThanOrEqual(35);
+      await expect(details.locator("details :is(h1, h2, h3, h4, h5, h6, strong, b, img)")).toHaveCount(0);
+    }
     await expect(picker.getByRole("button")).toHaveCount(4);
     await expect(general).toHaveAttribute("aria-pressed", "true");
     await expect(details.getByText(/Support food access/)).toBeVisible();
-    const longDescription = details.getByText("Fixture general campaign description.");
-    await expect(longDescription).toBeHidden();
-    await details.getByText("Campaign details", { exact: true }).click();
-    await expect(longDescription).toBeVisible();
+    await checkDescription(/Your gift helps sustain community meals/);
 
     const zakat = picker.getByRole("button", { name: "Zakat", exact: true });
     const pillRadius = await general.evaluate((button) => getComputedStyle(button).borderRadius);
@@ -89,20 +97,22 @@ test.describe("public website", () => {
     await expect(zakat).toHaveAttribute("aria-pressed", "true");
     await expect(general).toHaveAttribute("aria-pressed", "false");
     await expect(details.getByText(/Give Zakat to help eligible/)).toBeVisible();
-    await expect(details.getByText("Fixture Zakat campaign description.")).toBeHidden();
-    await expect(longDescription).toHaveCount(0);
+    await checkDescription(/Zakat helps cover food, rent, utilities/);
+    await expect(details.getByRole("link", { name: "Zakat eligibility" })).toHaveAttribute("href", "/zakat-eligibility");
     await expect(form).toHaveAttribute("src", /\/embed\/donation-form\/give-zakat-for-local-muslim-youth-and-families\?embed-version=v2/);
 
     await picker.getByRole("button", { name: "MY Iftar Kitchen" }).click();
-    await expect(details.getByText(/serve meals during Ramadan/)).toBeVisible();
-    await details.getByText("Campaign details", { exact: true }).click();
-    await expect(details.getByRole("img", { name: "Fixture Iftar campaign photo" })).toBeVisible();
+    await expect(details.getByText(/provide warm meals to local families during Ramadan/)).toBeVisible();
+    await checkDescription(/prepare, pack, and deliver meals/);
     await expect(form).toHaveAttribute("src", /\/en-US\/embed\/donation-form\/my-iftar-kitchen-2026-donations\?embed-version=v2/);
+    await expect(page.getByRole("link", { name: "Open donation form in a new tab" })).toHaveAttribute(
+      "href",
+      "https://www.zeffy.com/en-US/donation-form/my-iftar-kitchen-2026-donations",
+    );
 
     await picker.getByRole("button", { name: "Social Ventures", exact: true }).click();
-    await expect(details.getByText(/invest in programs/)).toBeVisible();
-    await details.getByText("Campaign details", { exact: true }).click();
-    await expect(details.getByText("Fixture partnership description.")).toBeVisible();
+    await expect(details.getByText(/Invest in local programs/)).toBeVisible();
+    await checkDescription(/The partnership brings together donors/);
     await expect(details.getByRole("link", { name: "Join MYP Social Ventures Network" })).toHaveAttribute("href", "/ventures");
     await expect(form).toHaveAttribute("src", /\/embed\/ticketing\/92f5eadc-9081-45b1-8525-115344a04cbe\?embed-version=v2/);
     await expect(page.getByRole("link", { name: "Open form in a new tab" })).toHaveAttribute(
