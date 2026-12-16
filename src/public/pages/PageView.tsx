@@ -1,8 +1,12 @@
 import { Link } from "react-router";
 import type { PageDoc } from "@shared/blocks";
 import { LANGUAGES, type Lang } from "@shared/constants";
+import { DONATION_PATH } from "@shared/donation";
 import type { PublicEntry } from "@shared/types";
 import { Blocks } from "../blocks/BlockRenderer";
+import { EmbedBlock } from "../blocks/Embed";
+import { HeroBlock } from "../blocks/Hero";
+import { blockAnchor } from "../components/OnThisPage";
 import { useSite } from "../SiteContext";
 import { navLabel } from "../layout/Header";
 
@@ -51,22 +55,43 @@ export function PageView({
   translations?: Record<string, string>;
 }) {
   const section = useSection(path);
-  const startsWithHero = page.blocks[0]?.type === "hero";
+  const [first, second] = page.blocks.filter((block) => !block.hidden);
+  const startsWithHero = first?.type === "hero";
   const lang = (page.lang ?? "en") as Lang;
   const showTitle = !startsWithHero && !page.hideTitle;
+  const openingBlock = startsWithHero ? second : first;
+  const donationForm =
+    `/${path}` === DONATION_PATH && (startsWithHero || showTitle) && openingBlock?.type === "embed" && openingBlock.provider === "zeffy"
+      ? openingBlock
+      : undefined;
+  const donationHero = donationForm && first?.type === "hero" ? first : undefined;
+  const form = donationForm && (
+    <div id={blockAnchor(donationForm)}>
+      <EmbedBlock block={donationForm} inline />
+    </div>
+  );
+  const blocks = donationForm ? page.blocks.filter((block) => block !== donationForm && block !== donationHero) : page.blocks;
+
   return (
     <article lang={page.lang} dir={LANGUAGES[lang]?.dir}>
-      {showTitle ? (
-        <header className="page-header pb-4 text-center md:pb-8" style={{ animation: "fade-up .9s var(--ease-out-expo) both" }}>
-          <div className="wrap">
-            {section && section.toLowerCase() !== page.title.toLowerCase() && <p className="eyebrow mb-4 text-muted">{section}</p>}
-            <h1 className="display page-title mx-auto max-w-3xl text-ink">{page.title}</h1>
-            {page.intro && <p className="lede mx-auto mt-6 max-w-2xl">{page.intro}</p>}
-            {translations && (
-              <div className="mt-8">
-                <LanguageSwitcher translations={translations} current={lang} />
-              </div>
-            )}
+      {donationHero ? (
+        <div id={blockAnchor(donationHero)}>
+          <HeroBlock block={donationHero} aside={form} />
+        </div>
+      ) : showTitle ? (
+        <header className={`page-header ${form ? "" : "pb-4 text-center md:pb-8"}`} style={{ animation: "fade-up .9s var(--ease-out-expo) both" }}>
+          <div className={`wrap ${form ? "donation-hero" : ""}`}>
+            <div>
+              {section && section.toLowerCase() !== page.title.toLowerCase() && <p className="eyebrow mb-4 text-muted">{section}</p>}
+              <h1 className={`display page-title max-w-3xl text-ink ${form ? "" : "mx-auto"}`}>{page.title}</h1>
+              {page.intro && <p className={`lede mt-6 max-w-2xl ${form ? "" : "mx-auto"}`}>{page.intro}</p>}
+              {translations && (
+                <div className="mt-8">
+                  <LanguageSwitcher translations={translations} current={lang} />
+                </div>
+              )}
+            </div>
+            {form}
           </div>
         </header>
       ) : (
@@ -76,7 +101,7 @@ export function PageView({
         </>
       )}
       <div className="pb-6 md:pb-10">
-        <Blocks blocks={page.blocks} collections={collections} path={path} />
+        <Blocks blocks={blocks} collections={collections} path={path} />
       </div>
     </article>
   );

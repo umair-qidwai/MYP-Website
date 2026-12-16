@@ -147,6 +147,9 @@ body {
 @utility page-header {
   @apply pt-28 sm:pt-32 lg:pt-36;
 }
+@utility donation-hero {
+  @apply grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-14;
+}
 @utility hero-photo {
   @apply aspect-[16/10] max-h-[22rem] overflow-hidden rounded-[28px] bg-mist;
 }

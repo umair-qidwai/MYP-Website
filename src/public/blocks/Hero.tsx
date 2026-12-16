@@ -1,6 +1,6 @@
-import { useRef } from "react";
+import { useRef, type ReactNode } from "react";
 import { m, useReducedMotion, useScroll, useTransform } from "motion/react";
-import type { BlockOf } from "@shared/blocks";
+import type { BlockOf, ImageRef } from "@shared/blocks";
 import { RichText } from "../components/RichText";
 import { ButtonRow } from "../components/Button";
 import { Img } from "../components/Img";
@@ -39,17 +39,27 @@ function Headline({ text, highlight, keepLastLine }: { text: string; highlight?:
   );
 }
 
-/** Page-opening headline, introduction and buttons, with a photo when provided. */
-export function HeroBlock({ block, home = false }: { block: BlockOf<"hero">; home?: boolean }) {
-  const reduce = useReducedMotion();
+function HeroPhoto({ image, decorated, animation }: { image: ImageRef; decorated: boolean; animation?: string }) {
   const frame = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: frame, offset: ["start end", "end start"] });
-  const y = useTransform(scrollYProgress, [0, 1], reduce ? [0, 0] : [-24, 24]);
-  const withImage = !!block.image && block.variant !== "plain";
-  const decorated = !block.compact;
+  const y = useTransform(scrollYProgress, [0, 1], [-24, 24]);
+  return (
+    <div ref={frame} style={{ animation }}>
+      <m.div style={{ y: decorated && animation ? y : 0 }} className={`hero-photo ${decorated ? "shadow-[0_40px_80px_-40px_rgb(40_20_70/0.45)]" : ""}`}>
+        <Img image={image} priority sizes="(min-width: 1024px) 40rem, 100vw" fit="cover" />
+      </m.div>
+    </div>
+  );
+}
+
+/** Page-opening headline, introduction and buttons, with a photo when provided. */
+export function HeroBlock({ block, home = false, aside }: { block: BlockOf<"hero">; home?: boolean; aside?: ReactNode }) {
+  const reduce = useReducedMotion();
+  const image = block.variant === "plain" ? undefined : block.image;
+  const decorated = !aside && !block.compact;
   const enter = (delay: number) => ({ animation: reduce ? undefined : `fade-up 1s var(--ease-out-expo) ${delay}s both` });
 
-  if (!withImage) {
+  if (!image && !aside) {
     const splitIntro = !home && (block.body?.content.filter((node) => node.type === "paragraph" && node.content?.length).length ?? 0) > 1;
     return (
       <section className={`page-header pb-6 sm:pb-10 ${splitIntro ? "" : "text-center"}`} aria-labelledby="hero-title">
@@ -71,8 +81,8 @@ export function HeroBlock({ block, home = false }: { block: BlockOf<"hero">; hom
   }
 
   return (
-    <section className={`page-header overflow-x-clip ${decorated ? "" : "pb-6 sm:pb-10"}`} aria-labelledby="hero-title">
-      <div className={`wrap grid items-center lg:grid-cols-[1fr_1.1fr] lg:gap-16 ${home ? "gap-8" : "gap-10"}`}>
+    <section className={`page-header overflow-x-clip ${decorated || aside ? "" : "pb-6 sm:pb-10"}`} aria-labelledby="hero-title">
+      <div className={`wrap ${aside ? "donation-hero" : `grid items-center lg:grid-cols-[1fr_1.1fr] lg:gap-16 ${home ? "gap-8" : "gap-10"}`}`}>
         <div>
           <div style={enter(0)}>
             {block.eyebrow && <p className="mb-4 text-[0.75rem] font-semibold uppercase tracking-[0.1em] text-brand">{block.eyebrow}</p>}
@@ -90,11 +100,7 @@ export function HeroBlock({ block, home = false }: { block: BlockOf<"hero">; hom
             </div>
           )}
         </div>
-        <div ref={frame} style={enter(0.2)}>
-          <m.div style={{ y: decorated ? y : 0 }} className={`hero-photo ${decorated ? "shadow-[0_40px_80px_-40px_rgb(40_20_70/0.45)]" : ""}`}>
-            <Img image={block.image!} priority sizes="(min-width: 1024px) 40rem, 100vw" fit="cover" />
-          </m.div>
-        </div>
+        {aside ?? (image && <HeroPhoto image={image} decorated={decorated} animation={enter(0.2).animation} />)}
       </div>
       {decorated && <MuralRibbon className="mt-12 sm:mt-16" />}
     </section>

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { ExternalLink, Play } from "lucide-react";
 import type { BlockOf } from "@shared/blocks";
 import { embedFallbackUrl } from "@shared/embeds";
@@ -78,60 +78,101 @@ function Bloomerang({ url, title }: { url: string; title: string }) {
   );
 }
 
-export function EmbedBlock({ block }: { block: BlockOf<"embed"> }) {
+const ZEFFY_ORIGIN = "https://www.zeffy.com";
+
+function ZeffyDonationForm({ url, title }: { url: string; title: string }) {
+  const ref = useRef<HTMLIFrameElement>(null);
+  const embedId = useId();
+  const [height, setHeight] = useState<number>();
+  const src = new URL(url);
+  src.searchParams.set("embed-version", "v2");
+  src.searchParams.set("embedId", embedId);
+  // Zeffy's v2 embed uses the regular checkout on iPhones and iPods.
+  if (/iPhone|iPod/i.test(navigator.userAgent) && !src.searchParams.has("disableExpressCheckout")) {
+    src.searchParams.set("disableExpressCheckout", "true");
+  }
+
+  useLayoutEffect(() => {
+    const resize = (event: MessageEvent) => {
+      if (event.origin !== ZEFFY_ORIGIN || event.source !== ref.current?.contentWindow) return;
+      const data = event.data;
+      if (data?.type !== "zeffy-embed:resized" || data.embedId !== embedId) return;
+      if (Number.isFinite(data.height) && data.height > 0) setHeight(Math.ceil(data.height));
+    };
+    window.addEventListener("message", resize);
+    return () => window.removeEventListener("message", resize);
+  }, [embedId]);
+
+  return (
+    <iframe
+      ref={ref}
+      src={src.toString()}
+      title={title}
+      allow="payment"
+      referrerPolicy="strict-origin-when-cross-origin"
+      className="block h-[min(75svh,800px)] w-full bg-white"
+      style={{ height }}
+    />
+  );
+}
+
+export function EmbedBlock({ block, inline = false }: { block: BlockOf<"embed">; inline?: boolean }) {
   const aspect = { "16:9": "aspect-video", "4:3": "aspect-[4/3]", "1:1": "aspect-square", tall: "h-[min(80vh,900px)]", form: "h-[min(1100px,140vh)]" }[
     block.aspect
   ];
-  const host = (() => {
+  const url = (() => {
     try {
-      return new URL(block.url).hostname.replace(/^www\./, "");
+      return new URL(block.url);
     } catch {
-      return "";
+      return null;
     }
   })();
+  const host = url?.hostname.replace(/^www\./, "") ?? "";
+  const zeffy = block.provider === "zeffy";
+  const resize = inline && zeffy && url?.origin === ZEFFY_ORIGIN && url.pathname.includes("/embed/donation-form/");
+  const frame =
+    block.provider === "bloomerang" ? (
+      <Bloomerang url={block.url} title={block.title} />
+    ) : (
+      <div className="flex flex-col">
+        <div className={`relative overflow-hidden rounded-[24px] bg-mist ${resize ? "" : aspect}`}>
+          {resize ? (
+            <ZeffyDonationForm key={block.url} url={block.url} title={block.title} />
+          ) : block.provider === "youtube" ? (
+            <LiteYouTube url={block.url} title={block.title} />
+          ) : (
+            <iframe
+              src={block.url}
+              title={block.title}
+              loading={inline ? "eager" : "lazy"}
+              className="absolute inset-0 h-full w-full bg-white"
+              referrerPolicy="strict-origin-when-cross-origin"
+              allow={block.provider === "google-map" ? "fullscreen" : zeffy ? "payment" : undefined}
+            />
+          )}
+        </div>
+        {block.provider !== "youtube" && (
+          <p className={`${zeffy ? "order-first mb-3" : "mt-3"} text-sm text-muted`}>
+            {zeffy && "If the form doesn’t load, "}
+            <a
+              href={embedFallbackUrl(block.url, block.provider)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 underline decoration-ink/25 underline-offset-4 hover:decoration-ink"
+            >
+              {zeffy ? "Open donation form in a new tab" : block.provider === "google-form" ? "Open this form in a new tab" : `Open on ${host}`}
+              <ExternalLink className="size-3.5" aria-hidden />
+            </a>
+          </p>
+        )}
+      </div>
+    );
+
+  if (inline) return frame;
   return (
     <Section>
       <div className="wrap">
-        <div className={`mx-auto ${block.aspect === "form" ? "max-w-3xl" : "max-w-5xl"}`}>
-          {block.provider === "bloomerang" ? (
-            <Bloomerang url={block.url} title={block.title} />
-          ) : (
-            <div className="flex flex-col">
-              <div className={`relative overflow-hidden rounded-[24px] bg-mist ${aspect}`}>
-                {block.provider === "youtube" ? (
-                  <LiteYouTube url={block.url} title={block.title} />
-                ) : (
-                  <iframe
-                    src={block.url}
-                    title={block.title}
-                    loading="lazy"
-                    className="absolute inset-0 h-full w-full bg-white"
-                    referrerPolicy="strict-origin-when-cross-origin"
-                    allow={block.provider === "google-map" ? "fullscreen" : block.provider === "zeffy" ? "payment" : undefined}
-                  />
-                )}
-              </div>
-              {block.provider !== "youtube" && (
-                <p className={`${block.provider === "zeffy" ? "order-first mb-3" : "mt-3"} text-sm text-muted`}>
-                  {block.provider === "zeffy" && "If the form doesn’t load, "}
-                  <a
-                    href={embedFallbackUrl(block.url, block.provider)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 underline decoration-ink/25 underline-offset-4 hover:decoration-ink"
-                  >
-                    {block.provider === "zeffy"
-                      ? "Open donation form in a new tab"
-                      : block.provider === "google-form"
-                        ? "Open this form in a new tab"
-                        : `Open on ${host}`}
-                    <ExternalLink className="size-3.5" aria-hidden />
-                  </a>
-                </p>
-              )}
-            </div>
-          )}
-        </div>
+        <div className={`mx-auto ${block.aspect === "form" ? "max-w-3xl" : "max-w-5xl"}`}>{frame}</div>
       </div>
     </Section>
   );
