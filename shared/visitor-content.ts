@@ -476,7 +476,7 @@ export function reorganizeHome(original: PageDoc): PageDoc {
     const block = blocks[heroIndex] as BlockOf<"hero">;
     blocks[heroIndex] = {
       ...block,
-      buttons: [button("Get Help", "/services"), button("Donate", "/donate", "secondary"), button("Volunteer", "/volunteer", "link")],
+      buttons: [button("Get Help", "/services"), button("Volunteer", "/volunteer", "secondary"), button("Donate", "/donate", "secondary")],
     };
   }
   blocks.splice(heroIndex >= 0 ? heroIndex + 1 : 0, 0, VISITOR_PATHS);

@@ -266,7 +266,7 @@ const HOME: LayoutPage = {
         "Protect. Educate. Empower Our Youth.",
         "Free food, healthcare, youth leadership and family support, rooted in the Hilltop community.",
         PHOTOS.funRun,
-        [btn("Get Help", "/services"), btn("Donate", "/donate", "secondary")],
+        [btn("Get Help", "/services"), btn("Volunteer", "/volunteer", "secondary"), btn("Donate", "/donate", "secondary")],
         false,
       ),
       highlight: "Empower",

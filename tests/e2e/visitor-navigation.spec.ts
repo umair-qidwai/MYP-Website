@@ -78,6 +78,13 @@ test("visitor pages fit mobile, tablet and desktop and mobile actions stay acces
   }
   await page.setViewportSize({ width: 375, height: 812 });
   await page.goto("/");
+  const hero = page.getByRole("region", { name: /Protect\. Educate\. Empower Our Youth\./ });
+  await expect(hero.getByRole("link")).toHaveText(["Get Help", "Volunteer", "Donate"]);
+  const volunteer = hero.getByRole("link", { name: "Volunteer", exact: true });
+  await expect(volunteer).toBeVisible();
+  await volunteer.click();
+  await expect(page).toHaveURL(/\/volunteer$/);
+  await page.goto("/");
   await expect(page.locator("header").getByRole("link", { name: "Donate", exact: true }).first()).toBeVisible();
   await expect(page.locator("header").getByRole("link", { name: "Get Help", exact: true }).first()).toBeVisible();
   await page.getByRole("button", { name: "Open menu" }).click();
