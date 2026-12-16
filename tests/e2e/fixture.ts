@@ -1,6 +1,7 @@
 /** Fixture content for end-to-end tests (deliberately fictional; never mixed with migrated content). */
 import { buildDonationPage } from "../../shared/donation";
 import { pageDocSchema } from "../../shared/blocks";
+import type { RichDoc, RichNode } from "../../shared/richtext";
 import { VISITOR_QUICK_LINKS } from "../../shared/visitor-content";
 import { applyLayout, LAYOUT_NAVIGATION } from "../../shared/site-layout";
 import { withGetHelpLinks, withProgramCards, withProgramLinks, withProgramsMenu } from "../../shared/programs-content";
@@ -12,9 +13,9 @@ export const EDITOR = "editor@e2e.test";
 type Img = { mediaId: string; src: string; alt: string; width?: number; height?: number };
 type Pdf = { mediaId: string; url: string; filename: string; size: number };
 
-const p = (text: string) => ({ type: "paragraph", content: [{ type: "text", text }] });
-const h = (level: 2 | 3, text: string) => ({ type: "heading", attrs: { level }, content: [{ type: "text", text }] });
-const doc = (...content: unknown[]) => ({ type: "doc", content });
+const p = (text: string): RichNode => ({ type: "paragraph", content: [{ type: "text", text }] });
+const h = (level: 2 | 3, text: string): RichNode => ({ type: "heading", attrs: { level }, content: [{ type: "text", text }] });
+const doc = (...content: RichNode[]): RichDoc => ({ type: "doc", content });
 
 export function FIXTURE({ photo, logo, pdf }: { photo: Img; logo: Img; pdf: Pdf }) {
   const fixture = {
@@ -54,6 +55,35 @@ export function FIXTURE({ photo, logo, pdf }: { photo: Img; logo: Img; pdf: Pdf 
               variant: "plain",
               heading: "Donate",
               buttons: [{ label: "General Donations", href: "/donate", style: "primary" }],
+            },
+            {
+              id: "fixture-campaigns",
+              type: "options",
+              columns: 2,
+              items: [
+                {
+                  title: "General Donations",
+                  doc: doc(p("Fixture general campaign description.")),
+                  buttons: [{ label: "Give to General Donations", href: "/donate", style: "primary" }],
+                },
+                {
+                  title: "Zakat for Muslim Children & Families",
+                  doc: doc(p("Fixture Zakat campaign description.")),
+                  buttons: [
+                    { label: "Give Zakat", href: "https://www.zeffy.com/fundraising/give-zakat-for-local-muslim-youth-and-families", style: "primary" },
+                  ],
+                },
+                {
+                  title: "MY Iftar Kitchen",
+                  image: { ...photo, alt: "Fixture Iftar campaign photo" },
+                  buttons: [{ label: "Give to Iftar", href: "https://www.zeffy.com/en-US/donation-form/my-iftar-kitchen-2026-donations", style: "primary" }],
+                },
+                {
+                  title: "MYP Social Ventures Partnership",
+                  doc: doc(p("Fixture partnership description.")),
+                  buttons: [{ label: "Join MYP Social Ventures Network", href: "/ventures", style: "primary" }],
+                },
+              ],
             },
             {
               id: "fixture-give-options",

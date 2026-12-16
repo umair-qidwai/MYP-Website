@@ -6,6 +6,7 @@
  * page (forms, the program directory, team placeholders…), so staff edits to those sections survive the migration.
  */
 import type { Block, BlockOf, ButtonRef, ImageRef, PageDoc, RichDoc } from "./blocks";
+import { VENTURES_MEMBERSHIP_URL } from "./donation";
 import { richToText } from "./richtext";
 import type { Settings } from "./settings";
 
@@ -340,10 +341,7 @@ const HOME: LayoutPage = {
           title: "Social Ventures Partnership",
           doc: text("Partner with us to build tangible, scalable and replicable outcomes for youth and families."),
           image: PHOTOS.svpBanner,
-          buttons: [
-            btn("Learn more", "/ventures"),
-            btn("Join the partnership", "https://www.zeffy.com/ticketing/92f5eadc-9081-45b1-8525-115344a04cbe", "link"),
-          ],
+          buttons: [btn("Learn more", "/ventures"), btn("Join the partnership", VENTURES_MEMBERSHIP_URL, "link")],
         },
         {
           eyebrow: "Upcoming event · January 31, 2027",
@@ -972,7 +970,7 @@ const GET_INVOLVED: LayoutPage = {
       "Partner for lasting outcomes",
       text("Invest in measurable results in food access, healthcare, economic mobility, youth leadership and environmental action."),
       PHOTOS.svpBanner,
-      [btn("Learn more", "/ventures"), btn("Join the partnership", "https://www.zeffy.com/ticketing/92f5eadc-9081-45b1-8525-115344a04cbe", "secondary")],
+      [btn("Learn more", "/ventures"), btn("Join the partnership", VENTURES_MEMBERSHIP_URL, "secondary")],
       "left",
       "sand",
     ),

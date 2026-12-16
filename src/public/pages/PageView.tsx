@@ -1,7 +1,8 @@
+import { useState } from "react";
 import { Link } from "react-router";
-import type { PageDoc } from "@shared/blocks";
+import type { Block, PageDoc } from "@shared/blocks";
 import { LANGUAGES, type Lang } from "@shared/constants";
-import { DONATION_PATH } from "@shared/donation";
+import { donationCampaigns, DONATION_PATH } from "@shared/donation";
 import type { PublicEntry } from "@shared/types";
 import { Blocks } from "../blocks/BlockRenderer";
 import { EmbedBlock } from "../blocks/Embed";
@@ -9,6 +10,7 @@ import { HeroBlock } from "../blocks/Hero";
 import { blockAnchor } from "../components/OnThisPage";
 import { useSite } from "../SiteContext";
 import { navLabel } from "../layout/Header";
+import { DonationCampaigns } from "./DonationCampaigns";
 
 /** The menu section a page belongs to (shown above its title). */
 function useSection(path: string): string | null {
@@ -55,6 +57,7 @@ export function PageView({
   translations?: Record<string, string>;
 }) {
   const section = useSection(path);
+  const [selectedCampaign, setSelectedCampaign] = useState<string>();
   const [first, second] = page.blocks.filter((block) => !block.hidden);
   const startsWithHero = first?.type === "hero";
   const lang = (page.lang ?? "en") as Lang;
@@ -65,18 +68,42 @@ export function PageView({
       ? openingBlock
       : undefined;
   const donationHero = donationForm && first?.type === "hero" ? first : undefined;
+  const formId = donationForm && blockAnchor(donationForm);
+  const campaigns = donationForm ? donationCampaigns(page.blocks, donationForm) : [];
+  const activeCampaign = campaigns.find((campaign) => campaign.id === selectedCampaign) ?? campaigns.find((campaign) => campaign.url === donationForm?.url);
+  const choices = activeCampaign && formId && (
+    <DonationCampaigns campaigns={campaigns} selected={activeCampaign} onSelect={setSelectedCampaign} formId={formId} />
+  );
   const form = donationForm && (
-    <div id={blockAnchor(donationForm)}>
-      <EmbedBlock block={donationForm} inline />
+    <div id={formId}>
+      <EmbedBlock
+        block={
+          activeCampaign && activeCampaign.url !== donationForm.url ? { ...donationForm, title: activeCampaign.title, url: activeCampaign.url } : donationForm
+        }
+        inline
+      />
     </div>
   );
-  const blocks = donationForm ? page.blocks.filter((block) => block !== donationForm && block !== donationHero) : page.blocks;
+  const movedItems = new Set(campaigns.map((campaign) => campaign.item));
+  const blocks = donationForm
+    ? page.blocks.flatMap<Block>((block) => {
+        if (block === donationForm || block === donationHero) return [];
+        if (block.type !== "options") return [block];
+        const items = block.items.filter((item) => !movedItems.has(item));
+        return items.length === block.items.length ? [block] : items.length ? [{ ...block, items }] : [];
+      })
+    : page.blocks;
 
   return (
     <article lang={page.lang} dir={LANGUAGES[lang]?.dir}>
       {donationHero ? (
         <div id={blockAnchor(donationHero)}>
-          <HeroBlock block={donationHero} aside={form} />
+          <HeroBlock
+            block={{ ...donationHero, buttons: donationHero.buttons.filter(({ href }) => !campaigns.some((campaign) => campaign.actionHref === href)) }}
+            aside={form}
+          >
+            {choices}
+          </HeroBlock>
         </div>
       ) : showTitle ? (
         <header className={`page-header ${form ? "" : "pb-4 text-center md:pb-8"}`} style={{ animation: "fade-up .9s var(--ease-out-expo) both" }}>
@@ -90,6 +117,7 @@ export function PageView({
                   <LanguageSwitcher translations={translations} current={lang} />
                 </div>
               )}
+              {choices}
             </div>
             {form}
           </div>

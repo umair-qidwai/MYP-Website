@@ -1,9 +1,40 @@
-import type { PageDoc } from "./blocks";
+import type { Block, BlockOf, PageDoc } from "./blocks";
+import { zeffyCampaignEmbedUrl } from "./embeds";
 
 export const DONATION_PATH = "/donate";
 export const DONATION_FORM_URL = "https://www.zeffy.com/en-US/donation-form/build-lasting-sustainability-with-my-project-usa";
 export const DONATION_ORGANIZATION_URL = "https://www.zeffy.com/en-US/organizations/my-project-usa";
 export const DONATION_FORM_ANCHOR = "#section-donation-form";
+export const VENTURES_MEMBERSHIP_URL = "https://www.zeffy.com/ticketing/92f5eadc-9081-45b1-8525-115344a04cbe";
+
+type CampaignItem = BlockOf<"options">["items"][number];
+
+export type DonationCampaign = {
+  id: string;
+  title: string;
+  url: string;
+  actionHref: string;
+  item?: CampaignItem;
+  showFullText?: boolean;
+};
+
+export function donationCampaigns(blocks: Block[], form: BlockOf<"embed">): DonationCampaign[] {
+  const formAnchor = `#section-${form.id}`;
+  const campaigns = blocks.flatMap((block) => {
+    if (block.hidden || block.type !== "options") return [];
+    return block.items.flatMap((item, index) => {
+      for (const { href, label } of item.buttons) {
+        const url = href === formAnchor || href === DONATION_PATH ? form.url : zeffyCampaignEmbedUrl(href === "/ventures" ? VENTURES_MEMBERSHIP_URL : href);
+        if (url) return [{ id: `option-${block.id}-${index}`, title: item.title || label, url, actionHref: href, item, showFullText: block.showFullText }];
+      }
+      return [];
+    });
+  });
+  if (campaigns.length && !campaigns.some((campaign) => campaign.url === form.url)) {
+    return [{ id: "general-donations", title: "General Donations", url: form.url, actionHref: formAnchor }, ...campaigns];
+  }
+  return campaigns;
+}
 
 /** Standalone form seed used by migration 0002, before the full giving-page consolidation. */
 export const DONATION_PAGE: PageDoc = {

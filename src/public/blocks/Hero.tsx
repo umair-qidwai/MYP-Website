@@ -53,7 +53,7 @@ function HeroPhoto({ image, decorated, animation }: { image: ImageRef; decorated
 }
 
 /** Page-opening headline, introduction and buttons, with a photo when provided. */
-export function HeroBlock({ block, home = false, aside }: { block: BlockOf<"hero">; home?: boolean; aside?: ReactNode }) {
+export function HeroBlock({ block, home = false, aside, children }: { block: BlockOf<"hero">; home?: boolean; aside?: ReactNode; children?: ReactNode }) {
   const reduce = useReducedMotion();
   const image = block.variant === "plain" ? undefined : block.image;
   const decorated = !aside && !block.compact;
@@ -94,6 +94,7 @@ export function HeroBlock({ block, home = false, aside }: { block: BlockOf<"hero
             <RichText doc={block.body} className="mt-4 max-w-lg text-lg leading-relaxed text-ink-2 [&_p+p]:mt-3" />
             <ButtonRow buttons={block.buttons} className={home ? "mt-6" : "mt-8"} />
           </div>
+          {children}
           {home && (
             <div className="relative z-20" style={enter(0.18)}>
               <SiteSearch className="mt-6" />

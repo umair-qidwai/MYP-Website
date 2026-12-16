@@ -1,7 +1,7 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { ExternalLink, Play } from "lucide-react";
 import type { BlockOf } from "@shared/blocks";
-import { embedFallbackUrl } from "@shared/embeds";
+import { embedFallbackUrl, ZEFFY_ORIGIN } from "@shared/embeds";
 import { Section } from "./Content";
 
 /** YouTube facade: a poster image until the visitor presses play (faster pages, no tracking until then). */
@@ -78,9 +78,7 @@ function Bloomerang({ url, title }: { url: string; title: string }) {
   );
 }
 
-const ZEFFY_ORIGIN = "https://www.zeffy.com";
-
-function ZeffyDonationForm({ url, title }: { url: string; title: string }) {
+function ZeffyForm({ url, title }: { url: string; title: string }) {
   const ref = useRef<HTMLIFrameElement>(null);
   const embedId = useId();
   const [height, setHeight] = useState<number>();
@@ -129,7 +127,8 @@ export function EmbedBlock({ block, inline = false }: { block: BlockOf<"embed">;
   })();
   const host = url?.hostname.replace(/^www\./, "") ?? "";
   const zeffy = block.provider === "zeffy";
-  const resize = inline && zeffy && url?.origin === ZEFFY_ORIGIN && url.pathname.includes("/embed/donation-form/");
+  const zeffyLink = url?.pathname.includes("/embed/ticketing/") ? "Open form in a new tab" : "Open donation form in a new tab";
+  const resize = inline && zeffy && url?.origin === ZEFFY_ORIGIN && /\/embed\/(donation-form|ticketing)\//.test(url.pathname);
   const frame =
     block.provider === "bloomerang" ? (
       <Bloomerang url={block.url} title={block.title} />
@@ -137,7 +136,7 @@ export function EmbedBlock({ block, inline = false }: { block: BlockOf<"embed">;
       <div className="flex flex-col">
         <div className={`relative overflow-hidden rounded-[24px] bg-mist ${resize ? "" : aspect}`}>
           {resize ? (
-            <ZeffyDonationForm key={block.url} url={block.url} title={block.title} />
+            <ZeffyForm key={block.url} url={block.url} title={block.title} />
           ) : block.provider === "youtube" ? (
             <LiteYouTube url={block.url} title={block.title} />
           ) : (
@@ -160,7 +159,7 @@ export function EmbedBlock({ block, inline = false }: { block: BlockOf<"embed">;
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 underline decoration-ink/25 underline-offset-4 hover:decoration-ink"
             >
-              {zeffy ? "Open donation form in a new tab" : block.provider === "google-form" ? "Open this form in a new tab" : `Open on ${host}`}
+              {zeffy ? zeffyLink : block.provider === "google-form" ? "Open this form in a new tab" : `Open on ${host}`}
               <ExternalLink className="size-3.5" aria-hidden />
             </a>
           </p>

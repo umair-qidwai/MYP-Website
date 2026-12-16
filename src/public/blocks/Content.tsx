@@ -781,7 +781,7 @@ export function VideoBlock({
 }
 
 // ── Options (ways to give, volunteer roles, departments…) ──────────────────
-function ClampedText({ doc, onDark }: { doc: BlockOf<"options">["items"][number]["doc"]; onDark?: boolean }) {
+export function ClampedText({ doc, onDark }: { doc: BlockOf<"options">["items"][number]["doc"]; onDark?: boolean }) {
   const ref = useRef<HTMLDivElement>(null);
   const [open, setOpen] = useState(false);
   const [overflows, setOverflows] = useState(false);
