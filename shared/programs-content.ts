@@ -8,6 +8,7 @@
  */
 import type { Block, BlockOf, ButtonRef, RichDoc } from "./blocks";
 import { categorySlug, type GET_HELP_NEEDS, PROGRAM_CATEGORIES, type EntryDoc } from "./collections";
+import { WELLNESS_WARRIORS_EMAIL } from "./constants";
 import type { NavItem } from "./settings";
 import { PHOTOS } from "./site-layout";
 import { CLINIC_REQUEST } from "./visitor-content";
@@ -298,13 +299,13 @@ export const PROGRAMS: ProgramSeed[] = [
       p({ a: "@my.wellness.warriors on Instagram", href: "https://www.instagram.com/my.wellness.warriors/" }),
     ),
     helpLabel: "Ask to join",
-    helpUrl: "mailto:wellness@myprojectusa.org",
+    helpUrl: `mailto:${WELLNESS_WARRIORS_EMAIL}`,
     helpText: "Email the program team to ask about the next intake, meeting times and parent or guardian consent.",
     volunteerUrl: "https://forms.gle/TwZXof1cfiEMspeB8",
     volunteerText:
       "Muslim college students and young adults can apply as Youth Interns: help facilitate workshops, support sessions and lead community projects, with mentoring and training.",
     donateText: "Your gift supports wellness workshops, mentoring and youth-led projects.",
-    email: "wellness@myprojectusa.org",
+    email: WELLNESS_WARRIORS_EMAIL,
     keywords: "mental health, wellness, Muslim youth, teens, high school, leadership, substance use prevention",
   }),
   program("climate-justice-warriors", "Climate Justice Warriors", {

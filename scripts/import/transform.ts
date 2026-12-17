@@ -17,6 +17,7 @@ import type { Element } from "domhandler";
 import { blockSchema, pageDocSchema, type Block, type PageDoc } from "../../shared/blocks";
 import { getCollection } from "../../shared/collections";
 import { entryDocSchema } from "../../shared/collections-schema";
+import { WELLNESS_WARRIORS_EMAIL } from "../../shared/constants";
 import type { RichDoc, RichNode } from "../../shared/richtext";
 import { SETTINGS_SCHEMAS } from "../../shared/settings";
 import { buildDonationPage, DONATION_FORM_URL, DONATION_ORGANIZATION_URL, DONATION_PATH } from "../../shared/donation";
@@ -267,7 +268,9 @@ function makeLinkMapper(from: string) {
     if (!href) return null;
     const h = href.trim();
     if (h === DONATION_FORM_URL || h === DONATION_ORGANIZATION_URL) return DONATION_PATH;
-    if (/^(mailto|tel):/i.test(h)) return h.replace(/\s/g, "");
+    if (/^(mailto|tel):/i.test(h)) {
+      return h.replace(/\s/g, "").replace(/^mailto:wellness@myprojectusa\.org(?=\?|$)/i, `mailto:${WELLNESS_WARRIORS_EMAIL}`);
+    }
     if (/^javascript:/i.test(h)) return null;
     let u: URL;
     try {

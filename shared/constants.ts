@@ -1,5 +1,7 @@
 /** Plain constants shared by the public site, admin and Worker (no validation library). */
 
+export const WELLNESS_WARRIORS_EMAIL = "wellnessleader@myprojectusa.org";
+
 export const EMBED_PROVIDERS = ["youtube", "google-form", "google-map", "eventbrite", "zeffy", "bloomerang", "facebook-video", "other"] as const;
 
 /** Hosts that may be embedded in an iframe. Anything else is shown as a link instead. */

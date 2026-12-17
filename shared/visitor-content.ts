@@ -1,5 +1,6 @@
 /** Visitor-first information architecture. Content remains editable with the existing CMS blocks. */
 import type { Block, BlockOf, ButtonRef, PageDoc } from "./blocks";
+import { WELLNESS_WARRIORS_EMAIL } from "./constants";
 import type { Settings } from "./settings";
 import type { RichDoc } from "./richtext";
 import { buildCommercePages, refinePresentation, SHOP_MENU } from "./site-presentation";
@@ -187,7 +188,7 @@ export const PROGRAM_DIRECTORY = options(
       "Youth & family",
       "MY Wellness Warriors",
       ["Leadership and community wellness opportunities designed for Muslim high school students. Ask the team about the next program intake."],
-      [button("Explore Wellness Warriors", "/wellnesswarriors"), button("Ask About Enrollment", "mailto:Youth@MYProjectUSA.org", "link")],
+      [button("Explore Wellness Warriors", "/wellnesswarriors"), button("Ask About Enrollment", `mailto:${WELLNESS_WARRIORS_EMAIL}`, "link")],
     ),
     choice(
       "Youth & family",
@@ -732,7 +733,7 @@ export const YOUTH_ENROLLMENT = options("youth-enrollment", "Youth programs & re
       "Build leadership skills, learn about community wellness, connect with mentors and take part in youth-led activities.",
       "Email the program team to ask about the next intake, meeting times, age requirements and parent or guardian consent.",
     ],
-    [button("Ask to Join Wellness Warriors", "mailto:wellness@myprojectusa.org"), button("Program Details", "/wellnesswarriors", "link")],
+    [button("Ask to Join Wellness Warriors", `mailto:${WELLNESS_WARRIORS_EMAIL}`), button("Program Details", "/wellnesswarriors", "link")],
   ),
   choice(
     "Youth leadership & sustainability",
