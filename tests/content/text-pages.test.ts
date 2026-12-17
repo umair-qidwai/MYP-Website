@@ -2,6 +2,7 @@ import { readFileSync, readdirSync } from "node:fs";
 import { DatabaseSync } from "node:sqlite";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { pageDocSchema, type PageDoc } from "../../shared/blocks";
+import { PHOTOS } from "../../shared/site-layout";
 import { REMAINING_TEXT_PAGES } from "../../shared/text-pages-content";
 import published from "../../shared/text-pages-published.json";
 
@@ -46,7 +47,10 @@ function linksAndContacts(doc: PageDoc) {
   const found = new Set<string>();
   const visit = (value: unknown, field?: string) => {
     if (typeof value === "string") {
-      if (value && field && ["href", "url", "link", "imageLink", "sourceLink", "src"].includes(field)) found.add(value);
+      if (value && field && ["href", "url", "link", "imageLink", "sourceLink", "src"].includes(field)) {
+        found.add(value);
+        return;
+      }
       for (const email of value.match(/[\w.+-]+@[\w.-]+\.[a-z]{2,}/gi) ?? []) found.add(email.toLowerCase());
       for (const phone of value.match(/(?<!\d)(?:\+?1[ .-]?)?(?:\(\d{3}\)|\d{3})[ .-]?\d{3}[ .-]?\d{4}(?!\d)/g) ?? []) {
         found.add(phone.replace(/\D/g, "").slice(-10));
@@ -61,6 +65,13 @@ function linksAndContacts(doc: PageDoc) {
   visit(doc);
   return [...found].sort();
 }
+
+const isSiteMedia = (link: string) => /^\/(?:media\/|static\/photos\/)/.test(link);
+const isLegacyMedia = (link: string) => /^https:\/\/[^/]+\.(?:wixstatic|usrfiles|filesusr)\.com\//i.test(link);
+
+it("keeps Wix-hosted media out of the current layout and text-page sources", () => {
+  expect(JSON.stringify([PHOTOS, published])).not.toMatch(/https:\/\/[^/"\s]+\.(?:wixstatic|usrfiles|filesusr)\.com\//i);
+});
 
 describe("Text page pilot (0018)", () => {
   let db: DatabaseSync;
@@ -166,7 +177,12 @@ describe("Remaining text pages (0019)", () => {
         newBlocks.filter((block) => block.type === "form"),
         path,
       ).toEqual(currentLocal.blocks.filter((block) => block.type === "form"));
-      expect(linksAndContacts({ ...updated, blocks: newBlocks }), path).toEqual(expect.arrayContaining(linksAndContacts(currentLocal)));
+      const historicLinks = linksAndContacts(updated);
+      const currentLinks = linksAndContacts(currentLocal);
+      expect(historicLinks, path).toEqual(expect.arrayContaining(currentLinks.filter((link) => !isSiteMedia(link))));
+      // This migration predates the move to Cloudflare. Count the files across both hostings.
+      const historicMedia = historicLinks.filter((link) => isSiteMedia(link) || isLegacyMedia(link));
+      expect(currentLinks.filter(isSiteMedia), path).toHaveLength(historicMedia.length);
       expect(row.published_json, path).not.toContain("—");
       for (const [index, block] of newBlocks.entries()) {
         if (block.type !== "richText" || block.layout !== "default" || block.doc.content.length <= 3) continue;

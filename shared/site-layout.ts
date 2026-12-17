@@ -30,20 +30,24 @@ const text = (...paragraphs: string[]): RichDoc => doc(...paragraphs.map((p) => 
 const btn = (label: string, href: string, style: ButtonRef["style"] = "primary"): ButtonRef => ({ label, href, style });
 
 // ── Images ──────────────────────────────────────────────────────────────────
-const wix = (id: string, alt: string, width: number, height: number): ImageRef => ({
-  src: `https://static.wixstatic.com/media/${id}/v1/fit/w_2400,h_2400,q_90/file.${id.split(".").pop()}`,
-  alt,
-  width,
-  height,
-});
 const photo = (name: string, alt: string, width = 1280, height = 960): ImageRef => ({ src: `/static/photos/${name}.webp`, alt, width, height });
 
 export const PHOTOS = {
   mural: photo("community", "Young people gathered in front of a colourful mural that reads “Empower”"),
   volunteers: photo("volunteers", "MY Project USA volunteers in purple shirts at MY Family Pantry’s anniversary celebration"),
   pantry: photo("pantry", "Volunteers preparing food at MY Family Pantry", 640, 853),
-  recycling: wix("be0c83_bf807bc27f764519a8c7eeb78d900cb1~mv2.jpg", "Climate Justice Lab youth ambassadors holding “Proud Recyclers” signs", 1600, 1200),
-  youthGroup: wix("be0c83_ee7bf02c17e64fa796ba8feae777b7bf~mv2.jpg", "MY Project USA youth leaders at a community event", 1180, 1200),
+  recycling: {
+    src: "/media/imported/2026/10/m_256009f789604e4e810d-be0c83-bf807bc27f764519a8c7eeb78d900cb1.jpg",
+    alt: "Climate Justice Lab youth ambassadors holding “Proud Recyclers” signs",
+    width: 1600,
+    height: 1200,
+  },
+  youthGroup: {
+    src: "/media/imported/2026/10/m_dd531ce358ee496992f6-be0c83-ee7bf02c17e64fa796ba8feae777b7bf.jpg",
+    alt: "MY Project USA youth leaders at a community event",
+    width: 1180,
+    height: 1200,
+  },
   cafeBanner: {
     src: "/media/imported/2026/10/m_935c613dfb824778a3ab-be0c83-6b971abdc65648e29cb376ae01c2029a.jpg",
     alt: "MY Community Café: kabobs and gyros, feeding the future",

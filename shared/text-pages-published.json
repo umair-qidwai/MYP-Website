@@ -21,7 +21,7 @@
   "awards": {
     "title":"MYP Youth Excellence Awards 2026","seo":{"title":"Youth Leadership & Community Service Awards | MY Project USA","description":"Learn about MY Project USA awards honoring youth and community leaders whose service, compassion and leadership strengthen communities across Central Ohio."},
     "blocks": [
-      {"id":"b_0000r","type":"image","image":{"src":"https://static.wixstatic.com/media/be0c83_46aba35721704e998eb4faa592d691a1~mv2.jpeg/v1/fit/w_2400,h_2400,q_90/file.jpeg","alt":""},"size":"medium"},
+      {"id":"b_0000r","type":"image","image":{"src":"/media/imported/2026/10/m_ed15a39634444b759936-be0c83-46aba35721704e998eb4faa592d691a1.jpg","alt":""},"size":"medium"},
       {"id":"b_0000s","type":"richText","layout":"default","tone":"paper","doc":{"type":"doc","content":[
         {"type":"paragraph","content":[{"type":"text","text":"MY Project USA’s Youth Excellence Awards celebrate outstanding young people and the allies, advocates, organizations, and community leaders who support, empower, and create opportunities for youth."}]},
         {"type":"paragraph","content":[{"type":"text","text":"Originally established in honor of Deah Barakat and Chrys Gee, the awards recognize the values they represented: service, compassion, activism, social justice, and a commitment to building stronger communities. Over the years, this recognition has expanded to celebrate excellence in youth leadership, resilience, advocacy, journalism and media, community service, and other areas of achievement and impact."}]},
@@ -50,7 +50,7 @@
         {"type":"bulletList","content":[{"type":"listItem","content":[{"type":"paragraph","content":[{"type":"text","text":"Is over the age of 18"}]}]},{"type":"listItem","content":[{"type":"paragraph","content":[{"type":"text","text":"Has worked diligently throughout the year to support initiatives in underserved communities"}]}]},{"type":"listItem","content":[{"type":"paragraph","content":[{"type":"text","text":"Actively participates in political campaigns or grassroots organizations that advance positive social change"}]}]},{"type":"listItem","content":[{"type":"paragraph","content":[{"type":"text","text":"Freely and selflessly contributes time and energy to community activism"}]}]},{"type":"listItem","content":[{"type":"paragraph","content":[{"type":"text","text":"Inspires others to engage in service and acts as a role model"}]}]},{"type":"listItem","content":[{"type":"paragraph","content":[{"type":"text","text":"Extends their efforts beyond their immediate circle to serve as an active ally to marginalized communities"}]}]}]}
       ]}},
       {"id":"b_0000v","type":"buttons","buttons":[{"label":"Nominate A Winner","href":"https://forms.gle/k1Xujgfb1LQyDFag8","style":"primary"}],"align":"start"},
-      {"id":"b_0000w","type":"image","image":{"src":"https://static.wixstatic.com/media/be0c83_a90aa6f1fc154528a76ce26bcd5ede16~mv2.png/v1/fit/w_2400,h_2400,q_90/file.png","alt":""},"link":"/award-nominations","size":"wide"},
+      {"id":"b_0000w","type":"image","image":{"src":"/media/imported/2026/10/m_f8739d36d25940ecaa90-be0c83-a90aa6f1fc154528a76ce26bcd5ede16.png","alt":""},"link":"/award-nominations","size":"wide"},
       {"id":"b_0000x","type":"richText","layout":"default","tone":"paper","doc":{"type":"doc","content":[
         {"type":"heading","attrs":{"level":2},"content":[{"type":"text","text":"More About The Deah Barakat Annual Awards"}]},
         {"type":"paragraph","content":[{"type":"text","text":"The Deah Barakat Awards honor the legacy of Deah Shaddy Barakat, a 23-year-old Syrian American dental student whose life was rooted in faith, compassion, and service to others."}]},
@@ -61,7 +61,7 @@
         {"type":"paragraph","content":[{"type":"text","text":"May Deah, Yusor, and Razan rest in peace and receive the highest reward in Heaven."}]}
       ]}},
       {"id":"b_0000y","type":"buttons","buttons":[{"label":"Nominate A Winner","href":"https://forms.gle/k1Xujgfb1LQyDFag8","style":"primary"}],"align":"start"},
-      {"id":"b_0000z","type":"image","image":{"src":"https://static.wixstatic.com/media/be0c83_fabc5b735ceb436bb144e0290d7c4914~mv2.png/v1/fit/w_2400,h_2400,q_90/file.png","alt":""},"link":"/award-nominations","size":"wide"},
+      {"id":"b_0000z","type":"image","image":{"src":"/media/imported/2026/10/m_17ff545eaa104e14922a-be0c83-fabc5b735ceb436bb144e0290d7c4914.png","alt":""},"link":"/award-nominations","size":"wide"},
       {"id":"b_00010","type":"richText","layout":"default","tone":"paper","doc":{"type":"doc","content":[
         {"type":"heading","attrs":{"level":2},"content":[{"type":"text","text":"More About The Chrys Gee Activist Award:"}]},
         {"type":"paragraph","content":[{"type":"text","text":"Chrys Gee was a devoted wife and mother from Columbus, Ohio, who emerged as a passionate activist in the aftermath of the 2016 elections. Although she had always worked to make the world a better place, following that pivotal year, Chrys became a constant and inspiring presence in her community."}]},
@@ -90,7 +90,7 @@
         {"type":"paragraph","content":[{"type":"text","text":"MY Project USA has created this warehouse/store as an inclusive community sustainability and resource initiative honoring the legacy of Deah, Yusor and Razan, serving local families while creating youth leadership, reuse and environmental-action opportunities."}]},
         {"type":"paragraph","content":[{"type":"text","text":"For More Info: 614-905-0977 - "},{"type":"text","text":"store@myprojectusa.org","marks":[{"type":"link","attrs":{"href":"mailto:store@myprojectusa.org","target":null}}]}]}
       ]}},
-      {"id":"b_0001h","type":"image","image":{"src":"https://static.wixstatic.com/media/be0c83_0f80d0e0b3ff4cf695eb96cf7575a4f0~mv1.jpg/v1/fit/w_2400,h_2400,q_90/file.jpg","alt":""},"link":"https://www.facebook.com/groups/569648746525114/","size":"wide"},
+      {"id":"b_0001h","type":"image","image":{"src":"/media/imported/2026/10/m_df7a327be7b04bc2ac89-be0c83-0f80d0e0b3ff4cf695eb96cf7575a4f0-mv1.jpg","alt":""},"link":"https://www.facebook.com/groups/569648746525114/","size":"wide"},
       {"id":"b_0001i","type":"richText","layout":"default","tone":"paper","doc":{"type":"doc","content":[
         {"type":"heading","attrs":{"level":2},"content":[{"type":"text","text":"Check Out Our Social Media"}]}
       ]}}
@@ -99,7 +99,7 @@
   "collaborators": {
     "title":"Collaborators","seo":{"title":"Community Partners & Collaborators | MY Project USA","description":"Meet the schools, agencies, healthcare institutions, funders, nonprofits and community partners collaborating with MY Project USA across Central Ohio."},
     "blocks": [
-      {"id":"b_0001m","type":"split","image":{"src":"https://static.wixstatic.com/media/be0c83_ded71d15476c464abcf8c3fdda317c11~mv2.jpg/v1/crop/x_400,y_0,w_491,h_491/fill/w_491,h_491,al_c,q_90/file.jpg","alt":""},"imageSide":"left","buttons":[],"tone":"paper","doc":{"type":"doc","content":[
+      {"id":"b_0001m","type":"split","image":{"src":"/static/photos/collaborators-archive.webp","alt":""},"imageSide":"left","buttons":[],"tone":"paper","doc":{"type":"doc","content":[
         {"type":"heading","attrs":{"level":2},"content":[{"type":"text","text":"We Are Very Grateful to Our Collaborators"}]},
         {"type":"paragraph","content":[{"type":"text","text":"MY Project USA works with public agencies, schools, healthcare institutions, nonprofit organizations, faith communities, businesses and funders to expand opportunity and strengthen services for youth and families."}]},
         {"type":"paragraph","content":[{"type":"text","text":"Our work is made stronger through partnerships that support food access, healthcare, youth development, education, environmental action, advocacy and community engagement."}]}
@@ -113,7 +113,7 @@
   "covid-19-response-center": {
     "title":"Our Response To COVID 19:","seo":{"title":"MY Project USA-COVID-19 Response Center","description":"In these challenging times of COVID 19 Pandemic, MY Project USA emergency response is in full effect.  We are providing, food and other assitances to help our less forunate and elderly neighbors. Conatct Us If You Need Help."},
     "blocks": [
-      {"id":"b_0003d","type":"image","image":{"src":"https://static.wixstatic.com/media/be0c83_9e46b8684f184d09b4701e90b1f62ba9~mv2.jpg/v1/crop/x_2,y_0,w_861,h_166/fill/w_861,h_166,al_c,q_90/file.jpg","alt":""},"size":"wide"},
+      {"id":"b_0003d","type":"image","image":{"src":"/static/photos/covid-response-banner.webp","alt":""},"size":"wide"},
       {"id":"b_0003e","type":"richText","layout":"default","tone":"paper","doc":{"type":"doc","content":[
         {"type":"heading","attrs":{"level":2},"content":[{"type":"text","text":"Educate. Feed. Connect. Support"}]},
         {"type":"heading","attrs":{"level":2},"content":[{"type":"text","text":"Stay Home & Let Us Serve You!"}]}
@@ -150,7 +150,7 @@
         {"type":"heading","attrs":{"level":3},"content":[{"type":"text","text":"Next Steps to Join the Team"}]},
         {"type":"orderedList","content":[{"type":"listItem","content":[{"type":"paragraph","content":[{"type":"text","text":"Review the Role Descriptions"}]}]},{"type":"listItem","content":[{"type":"paragraph","content":[{"type":"text","text":"Apply for the role you are interested in"}]}]},{"type":"listItem","content":[{"type":"paragraph","content":[{"type":"text","text":"Meet with the clinic administration for an interview"}]}]},{"type":"listItem","content":[{"type":"paragraph","content":[{"type":"text","text":"Submit a background check (if selected)"}]}]},{"type":"listItem","content":[{"type":"paragraph","content":[{"type":"text","text":"Complete onboarding by signing the MOU and officially joining the team"}]}]}]}
       ]}},
-      {"id":"b_00079","type":"buttons","buttons":[{"label":"Review HFC Role Descriptions","href":"https://be0c83f6-d42a-4165-80e2-3bee1a395dca.usrfiles.com/ugd/be0c83_3d83f0cf21854f12926e92a7cf4ea416.pdf","style":"primary"},{"label":"Review Student MOU","href":"https://be0c83f6-d42a-4165-80e2-3bee1a395dca.usrfiles.com/ugd/be0c83_49214d7af6bd41988f7f7ec2f3166748.pdf","style":"primary"}],"align":"start"},
+      {"id":"b_00079","type":"buttons","buttons":[{"label":"Review HFC Role Descriptions","href":"/media/imported/2026/10/m_dbc7ba44b1e34f54a9a1-review-hfc-role-descriptions.pdf","style":"primary"},{"label":"Review Student MOU","href":"/media/imported/2026/10/m_42ad1eee92ca4a738f36-review-student-mou.pdf","style":"primary"}],"align":"start"},
       {"id":"b_0007a","type":"richText","layout":"default","tone":"paper","doc":{"type":"doc","content":[
         {"type":"paragraph","content":[{"type":"text","text":"Thank you for your interest in joining the Hilltop Free Clinic team. This application is for medical students and undergraduate students. Selected applicants will be contacted for interviews within 3 business days of submission. and onboarding. Interviews are set by first come first serve basis and positions will be filled accordingly."}]},
         {"type":"paragraph","content":[{"type":"text","text":"In case of any questions, please contact us at "},{"type":"text","text":"freeclinic@myprojectusa.org","marks":[{"type":"link","attrs":{"href":"mailto:freeclinic@myprojectusa.org","target":null}}]},{"type":"text","text":"."}]}
@@ -161,7 +161,7 @@
   "hilltopsustainability": {
     "title":"Hilltop Sustainability Program","seo":{"title":"MY Project USA - Hilltop Sustainability Program","description":"Hilltop Sustainability Ambassador Program"},
     "blocks": [
-      {"id":"b_0007g","type":"image","image":{"src":"https://static.wixstatic.com/media/be0c83_56daeafe3ed8450f87a8347edfb85aaf~mv2.jpg/v1/crop/x_0,y_73,w_1292,h_455/fill/w_1292,h_455,al_c,q_90/file.jpg","alt":""},"size":"wide"},
+      {"id":"b_0007g","type":"image","image":{"src":"/static/photos/hilltop-sustainability-banner.webp","alt":""},"size":"wide"},
       {"id":"b_0007h","type":"richText","layout":"default","tone":"paper","doc":{"type":"doc","content":[
         {"type":"paragraph","content":[{"type":"text","text":"The City of Columbus and SWACO are partnering in the Hilltop on the "},{"type":"text","text":"Recycle Right","marks":[{"type":"link","attrs":{"href":"https://recycleright.org/recycle-right/?gclid=Cj0KCQiA95aRBhCsARIsAC2xvfwDDPxZetDwM2CoU3e4CI-G91JZJVL0TnyeVD5R_Cgww7Rkhhk8msEaArccEALw_wcB","target":"_blank"}}]},{"type":"text","text":" program, encouraging families and residents to recycle using the city’s blue residential recycling container for biweekly collection. MY Project USA is currently recruiting volunteer and paid program ambassadors to assist in targeted educational outreach to Hilltop households on how to recycle correctly and how recycling benefits our community."}]},
         {"type":"heading","attrs":{"level":3},"content":[{"type":"text","text":"Program Calendar"}]},
@@ -175,7 +175,7 @@
         {"type":"paragraph","content":[{"type":"text","text":"Saturday, May 21, 2022 Community outreach Event 6"}]},
         {"type":"paragraph","content":[{"type":"text","text":"Saturday, May 28, 2022 Community Celebrations"}]}
       ]}},
-      {"id":"b_0007i","type":"gallery","layout":"grid","images":[{"image":{"src":"https://static.wixstatic.com/media/be0c83_bf807bc27f764519a8c7eeb78d900cb1~mv2.jpg/v1/fit/w_2400,h_2400,q_90/file.jpg","alt":"Sustainability Ambassadors group picture"}},{"image":{"src":"https://static.wixstatic.com/media/be0c83_ca2dfbb6e0304571a55b011f34ae2497~mv2.jpg/v1/fit/w_2400,h_2400,q_90/file.jpg","alt":"Marston Bender"}},{"image":{"src":"https://static.wixstatic.com/media/be0c83_f0cf5189b9c94990b9b23b2982ae6ad3~mv2.jpg/v1/fit/w_2400,h_2400,q_90/file.jpg","alt":"Tamra Robinson"}}]},
+      {"id":"b_0007i","type":"gallery","layout":"grid","images":[{"image":{"src":"/media/imported/2026/10/m_256009f789604e4e810d-be0c83-bf807bc27f764519a8c7eeb78d900cb1.jpg","alt":"Sustainability Ambassadors group picture"}},{"image":{"src":"/media/imported/2026/10/m_c25adeaf6d134c35a56e-be0c83-ca2dfbb6e0304571a55b011f34ae2497.jpg","alt":"Marston Bender"}},{"image":{"src":"/media/imported/2026/10/m_cced9b883fab4c938414-be0c83-f0cf5189b9c94990b9b23b2982ae6ad3.jpg","alt":"Tamra Robinson"}}]},
       {"id":"b_0007j","type":"richText","layout":"default","tone":"paper","doc":{"type":"doc","content":[
         {"type":"heading","attrs":{"level":2},"content":[{"type":"text","text":"Now Hiring:"}]},
         {"type":"paragraph","content":[{"type":"text","text":"MY Project USA is recruiting Volunteer and Paid Ambassadors to raise awareness and educate our Hilltop neighbors about recycling."}]},
@@ -202,7 +202,7 @@
         {"type":"heading","attrs":{"level":2},"content":[{"type":"text","text":"ABOUT US"}]},
         {"type":"paragraph","content":[{"type":"text","text":"All politics is local. All successful movements are grassroots movements with real people struggling on their own grounds to bring change to their people. That is why, we encourage all Muslim community activists to look into possibilities of launching their own chapters that would shape the future hundreds and thousands of Muslm youth and their families."}]}
       ]}},
-      {"id":"b_0009a","type":"image","image":{"src":"https://static.wixstatic.com/media/41d000_ca57e88dc6da5d5658f32cd26685b473.jpg/v1/fit/w_2400,h_2400,q_90/file.jpg","alt":""},"size":"medium"},
+      {"id":"b_0009a","type":"image","image":{"src":"/media/imported/2026/10/m_e6003e658516442ca0ee-41d000-ca57e88dc6da5d5658f32cd26685b473.jpg","alt":""},"size":"medium"},
       {"id":"b_0009b","type":"richText","layout":"default","tone":"paper","doc":{"type":"doc","content":[
         {"type":"paragraph","content":[{"type":"text","text":"DIRECTORS"}]},
         {"type":"heading","attrs":{"level":4},"content":[{"type":"text","text":"BENEFITS"}]},
@@ -265,7 +265,7 @@
   "news-coverage": {
     "title":"MY Project USA in the News","seo":{"title":"MY Project USA In News","description":"MY Project USA - News Coverage"},
     "blocks": [
-      {"id":"b_000bm","type":"image","image":{"src":"https://static.wixstatic.com/media/86b002_c0f4d5b38bd34e2e882616b9d9106b36~mv2.png/v1/fit/w_2400,h_2400,q_90/file.png","alt":"MY Project USA celebrates Juneteenth"},"size":"medium"},
+      {"id":"b_000bm","type":"image","image":{"src":"/media/imported/2026/10/m_d8691fd4a8ea4d4386b6-86b002-c0f4d5b38bd34e2e882616b9d9106b36.png","alt":"MY Project USA celebrates Juneteenth"},"size":"medium"},
       {"id":"b_000bn","type":"richText","layout":"default","tone":"paper","doc":{"type":"doc","content":[
         {"type":"heading","attrs":{"level":2},"content":[{"type":"text","text":"MY Project USA celebrates Juneteenth"}]},
         {"type":"paragraph","content":[{"type":"text","text":"June 19, 2025"}]},
@@ -274,7 +274,7 @@
         {"type":"paragraph","content":[{"type":"text","text":"Organizers said the event is designed to be a safe space for all to come, listen, and share ideas."}]}
       ]}},
       {"id":"b_000bo","type":"buttons","buttons":[{"label":"Full Story Here","href":"https://www.nbc4i.com/news/local-news/columbus/my-project-usa-celebrates-juneteenth/amp/?blm_aid=0","style":"primary"}],"align":"start"},
-      {"id":"b_000bp","type":"image","image":{"src":"https://static.wixstatic.com/media/86b002_7435ead55cfa490198630266a550a744~mv2.png/v1/fit/w_2400,h_2400,q_90/file.png","alt":"Youth empowerment initiative aims to curb violence in Columbus"},"size":"medium"},
+      {"id":"b_000bp","type":"image","image":{"src":"/media/imported/2026/10/m_17efdf939d8e4d1896da-86b002-7435ead55cfa490198630266a550a744.png","alt":"Youth empowerment initiative aims to curb violence in Columbus"},"size":"medium"},
       {"id":"b_000bq","type":"richText","layout":"default","tone":"paper","doc":{"type":"doc","content":[
         {"type":"heading","attrs":{"level":2},"content":[{"type":"text","text":"Youth empowerment initiative aims to curb violence in Columbus"}]},
         {"type":"paragraph","content":[{"type":"text","text":"June 19, 2025"}]},
@@ -282,7 +282,7 @@
         {"type":"paragraph","content":[{"type":"text","text":"A local nonprofit is taking proactive steps to foster change and safety in the community. My Project USA, based in the Hilltop area, has launched a new initiative called the Freedom Forward Community Circle. This program is designed to bring together city and community leaders with young people to address pressing issues and develop solutions."}]}
       ]}},
       {"id":"b_000br","type":"buttons","buttons":[{"label":"Full Story Here","href":"https://abc6onyourside.com/news/local/my-project-usa-freedom-forward-community-circle-columbus-youth-violence-prevention-hilltop-leadership-initiative-dialogue-monthly-events?fbclid=IwY2xjawLIiF1leHRuA2FlbQIxMABicmlkETFGUktKakZ2QWVBSkJIdFFEAR5LNiZsrHpjF9qlXRS262msOzS6lMPg4avRUzutN_ngKbcUyeIXMiNBlAhu_Q_aem_oSGC23D3KEhRAqnvju-Y8A&blm_aid=0","style":"primary"}],"align":"start"},
-      {"id":"b_000bs","type":"image","image":{"src":"https://static.wixstatic.com/media/86b002_f15d58fcf891467e86cbfd1f3fcf9c50~mv2.png/v1/fit/w_2400,h_2400,q_90/file.png","alt":"Hilltop's MY Project USA faces cash crisis, community programs threatened"},"size":"medium"},
+      {"id":"b_000bs","type":"image","image":{"src":"/media/imported/2026/10/m_b14ce9219a7a45be8559-86b002-f15d58fcf891467e86cbfd1f3fcf9c50.png","alt":"Hilltop's MY Project USA faces cash crisis, community programs threatened"},"size":"medium"},
       {"id":"b_000bt","type":"richText","layout":"default","tone":"paper","doc":{"type":"doc","content":[
         {"type":"heading","attrs":{"level":2},"content":[{"type":"text","text":"Hilltop's MY Project USA faces cash crisis, community programs threatened"}]},
         {"type":"paragraph","content":[{"type":"text","text":"November 19, 2024"}]},
@@ -291,7 +291,7 @@
         {"type":"paragraph","content":[{"type":"text","text":"For more than a decade, MY Project USA has fed needy families and kept kids away from guns and gangs in west Columbus, but now the organization says it's facing a shortfall of hundreds of thousands of dollars."}]}
       ]}},
       {"id":"b_000bu","type":"buttons","buttons":[{"label":"Full Story Here","href":"https://abc6onyourside.com/news/local/hilltops-my-project-usa-faces-cash-crisis-community-programs-threatened-hilltop-west-side-charity-food-pantry-funding","style":"primary"}],"align":"start"},
-      {"id":"b_000bv","type":"image","image":{"src":"https://static.wixstatic.com/media/86b002_8070ae9ea2004e159c45008bb583fa7d~mv2.png/v1/fit/w_2400,h_2400,q_90/file.png","alt":"Columbus nonprofit celebrates a decade of community impact"},"size":"medium"},
+      {"id":"b_000bv","type":"image","image":{"src":"/media/imported/2026/10/m_b1984fef299c4b3d83b7-86b002-8070ae9ea2004e159c45008bb583fa7d.png","alt":"Columbus nonprofit celebrates a decade of community impact"},"size":"medium"},
       {"id":"b_000bw","type":"richText","layout":"default","tone":"paper","doc":{"type":"doc","content":[
         {"type":"heading","attrs":{"level":2},"content":[{"type":"text","text":"Columbus nonprofit celebrates a decade of community impact"}]},
         {"type":"paragraph","content":[{"type":"text","text":"November 16, 2024"}]},
@@ -299,7 +299,7 @@
         {"type":"paragraph","content":[{"type":"text","text":"COLUMBUS, Ohio (WSYX): My Project USA, an organization dedicated to serving vulnerable youth in the Columbus area, celebrated its 10th anniversary with a gala event."}]}
       ]}},
       {"id":"b_000bx","type":"buttons","buttons":[{"label":"Full Story Here","href":"https://myfox28columbus.com/news/local/columbus-nonprofit-celebrates-a-decade-of-community-impact-muslim-youth-zerqa-abid-help-charity-non-profit","style":"primary"}],"align":"start"},
-      {"id":"b_000by","type":"image","image":{"src":"https://static.wixstatic.com/media/86b002_6de5d1c73c42454f9063efdcff3d2ac1~mv2.png/v1/fit/w_2400,h_2400,q_90/file.png","alt":"Columbus teens overcome gun violence, graduate high school thanks to Hilltop group"},"size":"medium"},
+      {"id":"b_000by","type":"image","image":{"src":"/media/imported/2026/10/m_0f0b7abdc3624c89a483-86b002-6de5d1c73c42454f9063efdcff3d2ac1.png","alt":"Columbus teens overcome gun violence, graduate high school thanks to Hilltop group"},"size":"medium"},
       {"id":"b_000bz","type":"richText","layout":"default","tone":"paper","doc":{"type":"doc","content":[
         {"type":"heading","attrs":{"level":2},"content":[{"type":"text","text":"Columbus teens overcome gun violence, graduate high school thanks to Hilltop group"}]},
         {"type":"paragraph","content":[{"type":"text","text":"June 21, 2024"}]},
@@ -308,7 +308,7 @@
         {"type":"paragraph","content":[{"type":"text","text":"Teens who've participated in its programs in the past are now looking to give back."}]}
       ]}},
       {"id":"b_000c0","type":"buttons","buttons":[{"label":"Full Story Here","href":"https://abc6onyourside.com/news/local/columbus-teens-overcome-gun-violence-graduate-high-school-thanks-to-hilltop-group-central-ohio-june-2024","style":"primary"}],"align":"start"},
-      {"id":"b_000c1","type":"image","image":{"src":"https://static.wixstatic.com/media/be0c83_de6ee240975f43628b54f84f2a5fd75c~mv2.png/v1/fit/w_2400,h_2400,q_90/file.png","alt":""},"link":"https://www.nbc4i.com/community/health/coronavirus/in-this-together/drive-up-food-pantry-keeps-community-safe-provide-much-needed-service/?fbclid=IwAR0_NcM5zkBGP21Gv5cCEiU28aN8be0WwVTMHps-vbVPAaCLyAIOtdlQlPE","size":"medium"},
+      {"id":"b_000c1","type":"image","image":{"src":"/media/imported/2026/10/m_552c4002f7f94cd4a2c8-be0c83-de6ee240975f43628b54f84f2a5fd75c.png","alt":""},"link":"https://www.nbc4i.com/community/health/coronavirus/in-this-together/drive-up-food-pantry-keeps-community-safe-provide-much-needed-service/?fbclid=IwAR0_NcM5zkBGP21Gv5cCEiU28aN8be0WwVTMHps-vbVPAaCLyAIOtdlQlPE","size":"medium"},
       {"id":"b_000c2","type":"richText","layout":"default","tone":"paper","doc":{"type":"doc","content":[
         {"type":"heading","attrs":{"level":3},"content":[{"type":"text","text":"Drive-up food pantry keeps community safe, provide much-needed service"}]},
         {"type":"paragraph","content":[{"type":"text","text":"March 28, 2020"}]},
@@ -318,7 +318,7 @@
         {"type":"paragraph","content":[{"type":"text","text":"They did a “drive-through pantry” so clients don’t have to leave their cars."}]},
         {"type":"paragraph","content":[{"type":"text","text":"My Family Pantry said it is seeing a major increase in need right now."}]}
       ]}},
-      {"id":"b_000c3","type":"image","image":{"src":"https://static.wixstatic.com/media/be0c83_e4da28608b234948a2ffef1a45aa70f8~mv2.jpg/v1/fit/w_2400,h_2400,q_90/file.jpg","alt":""},"link":"https://abc6onyourside.com/news/local/teens-volunteers-honored-for-passing-out-millions-of-meals-snacks-in-west-columbus?fbclid=IwAR17Tz1lVDD8GVHmMXqwehDg0pAcy_GqSH4bC0_Ysu21VqFcoUXDoobIzDk","size":"medium"},
+      {"id":"b_000c3","type":"image","image":{"src":"/media/imported/2026/10/m_5907d56d8986426f9ccf-be0c83-e4da28608b234948a2ffef1a45aa70f8.jpg","alt":""},"link":"https://abc6onyourside.com/news/local/teens-volunteers-honored-for-passing-out-millions-of-meals-snacks-in-west-columbus?fbclid=IwAR17Tz1lVDD8GVHmMXqwehDg0pAcy_GqSH4bC0_Ysu21VqFcoUXDoobIzDk","size":"medium"},
       {"id":"b_000c4","type":"richText","layout":"default","tone":"paper","doc":{"type":"doc","content":[
         {"type":"paragraph","content":[{"type":"text","text":"Teens, volunteers honored for passing out millions of meals, snacks in West Columbus","marks":[{"type":"bold"},{"type":"italic"}]}]},
         {"type":"paragraph","content":[{"type":"text","text":"December 16, 2019"}]},
@@ -327,7 +327,7 @@
         {"type":"paragraph","content":[{"type":"text","text":"\"We have passed about 2.5 million meals and snacks in just three years without paying anybody a single penny for it, like all the labor, it is volunteer labor,\" said MY Project USA Founder Zerqa Abid."}]},
         {"type":"paragraph","content":[{"type":"text","text":"MY Project USA's My Family Food Pantry ","marks":[{"type":"link","attrs":{"href":"/","target":null}}]},{"type":"text","text":"volunteers have passed out snacks and meals in West Columbus for about three years now."}]}
       ]}},
-      {"id":"b_000c5","type":"image","image":{"src":"https://static.wixstatic.com/media/be0c83_e9a43d72d56d454391735327dbd331ce~mv2.png/v1/fit/w_2400,h_2400,q_90/file.png","alt":""},"link":"https://www.10tv.com/article/town-hall-tackles-issues-facing-central-ohio-muslim-youth-2019-dec","size":"medium"},
+      {"id":"b_000c5","type":"image","image":{"src":"/media/imported/2026/10/m_e21a0469f56f4b7180ee-be0c83-e9a43d72d56d454391735327dbd331ce.png","alt":""},"link":"https://www.10tv.com/article/town-hall-tackles-issues-facing-central-ohio-muslim-youth-2019-dec","size":"medium"},
       {"id":"b_000c6","type":"richText","layout":"default","tone":"paper","doc":{"type":"doc","content":[
         {"type":"heading","attrs":{"level":3},"content":[{"type":"text","text":"Town hall tackles issues facing central Ohio Muslim youth"}]},
         {"type":"paragraph","content":[{"type":"text","text":"November 16, 2019"}]},
@@ -336,7 +336,7 @@
         {"type":"paragraph","content":[{"type":"text","text":"The event, held Saturday in an auditorium at the Ohio State University, featured a panel discussion on the issues facing Muslim youth today."}]},
         {"type":"paragraph","content":[{"type":"text","text":"“We all need to be on the same page,” organizer and My USA founder Zerqa Abid said."}]}
       ]}},
-      {"id":"b_000c7","type":"image","image":{"src":"https://static.wixstatic.com/media/be0c83_d459813e06b248cfa77b75a8ebd9c9a5~mv2.jpg/v1/fit/w_2400,h_2400,q_90/file.jpg","alt":""},"link":"https://us10.campaign-archive.com/?u=ab172615a4c1de1784a24968b&id=e95aaa9efd","size":"medium"},
+      {"id":"b_000c7","type":"image","image":{"src":"/media/imported/2026/10/m_1789a27936724dbc9308-be0c83-d459813e06b248cfa77b75a8ebd9c9a5.jpg","alt":""},"link":"https://us10.campaign-archive.com/?u=ab172615a4c1de1784a24968b&id=e95aaa9efd","size":"medium"},
       {"id":"b_000c8","type":"richText","layout":"default","tone":"paper","doc":{"type":"doc","content":[
         {"type":"heading","attrs":{"level":3},"content":[{"type":"text","text":"“Too Western” Somali youth tells her story"}]},
         {"type":"paragraph","content":[{"type":"text","text":"November 16, 2019"}]},
@@ -345,7 +345,7 @@
         {"type":"paragraph","content":[{"type":"text","text":"On Saturday "},{"type":"text","text":"My Project USA","marks":[{"type":"link","attrs":{"href":"/","target":null}}]},{"type":"text","text":" hosted what they called a Muslim Youth Town Hall. Organizers say it was the first of of its kind in Columbus."}]},
         {"type":"paragraph","content":[{"type":"text","text":"“We, in 2019 should be at the point where our youth should be able to come forward, discuss these issues,” said Zerqa Abid, Founder and Executive Director of My Project USA. “We need to do our very best to protect and empower these youth. People mostly in our community try to keep these issues under the rug.”"}]}
       ]}},
-      {"id":"b_000c9","type":"image","image":{"src":"https://static.wixstatic.com/media/be0c83_2ae19d28620b4f6e8f37cda6b814aeb6~mv2.jpg/v1/fit/w_2400,h_2400,q_90/file.jpg","alt":""},"link":"https://www.dispatch.com/news/20191001/zerqa-abid-named-dispatch-media-groups-everyday-hero-for-2019","size":"medium"},
+      {"id":"b_000c9","type":"image","image":{"src":"/media/imported/2026/10/m_8345f0f8b54940a99792-be0c83-2ae19d28620b4f6e8f37cda6b814aeb6.jpg","alt":""},"link":"https://www.dispatch.com/news/20191001/zerqa-abid-named-dispatch-media-groups-everyday-hero-for-2019","size":"medium"},
       {"id":"b_000ca","type":"richText","layout":"default","tone":"paper","doc":{"type":"doc","content":[
         {"type":"paragraph","content":[{"type":"text","text":"Zerqa Abid named Dispatch Media Group’s Everyday Hero for 2019","marks":[{"type":"bold"},{"type":"italic"}]}]},
         {"type":"paragraph","content":[{"type":"text","text":"October 01, 2019"}]},
@@ -354,14 +354,14 @@
         {"type":"paragraph","content":[{"type":"text","text":"Zerqa Abid, founder of MY Project USA, was named Dispatch Media Group’s Everyday Hero for 2019 today in a ceremony held at COSI. The award comes with a $10,000 donation to the organization of Abid’s choosing, funded by the Columbus Foundation. Abid’s nonprofit employs Hilltop youth, many of them Somali immigrants, to help them improve their own lives through soccer and community service."}]},
         {"type":"paragraph","content":[{"type":"text","text":"Four finalists for the award received in-kind gifts of advertising services worth $7,500 each from the Columbus Dispatch and its magazines, including Columbus Monthly. All of the finalists received family COSI memberships."}]}
       ]}},
-      {"id":"b_000cb","type":"image","image":{"src":"https://static.wixstatic.com/media/be0c83_0ac439c3947c42cea1f43cb4a885e393~mv2.jpg/v1/fit/w_2400,h_2400,q_90/file.jpg","alt":""},"link":"https://gatehousenews.com/everydayheroes2019/zerqa-abid/site/dispatch.com/","size":"medium"},
+      {"id":"b_000cb","type":"image","image":{"src":"/media/imported/2026/10/m_5230f2d7ca8d42708f14-be0c83-0ac439c3947c42cea1f43cb4a885e393.jpg","alt":""},"link":"https://gatehousenews.com/everydayheroes2019/zerqa-abid/site/dispatch.com/","size":"medium"},
       {"id":"b_000cc","type":"richText","layout":"default","tone":"paper","doc":{"type":"doc","content":[
         {"type":"heading","attrs":{"level":3},"content":[{"type":"text","text":"Meet the Everyday Heroes of 2019 - Zerqa Abid"}]},
         {"type":"paragraph","content":[{"type":"text","text":"September 01, 2019"}]},
         {"type":"heading","attrs":{"level":3},"content":[{"type":"text","text":"Suzzane Gold-Smith | Dispatch Magazines"}]},
         {"type":"paragraph","content":[{"type":"text","text":"In 2017, seven people were killed in Wedgewood Village, a 684-unit low-income housing complex on the West Side, leading The Columbus Dispatch to call it “Columbus’ deadliest location.” In the wake of that violent season, commander Scott Hyland, who oversaw the Columbus Division of Police’s West Side patrol for five years before starting a new assignment this summer, began walking the streets of the low-rise complex himself. He hoped to develop relationships in a troubled and fearful community that is home to many Somali refugees and immigrants. But Hyland couldn’t seem to make headway until he met Zerqa Abid, the founder of an initiative to engage the complex’s young people in soccer, reading and other programs."}]}
       ]}},
-      {"id":"b_000cd","type":"image","image":{"src":"https://static.wixstatic.com/media/be0c83_3c7f02edfb2440a5be815cc4403b6630~mv2.png/v1/fit/w_2400,h_2400,q_90/file.png","alt":""},"size":"medium"},
+      {"id":"b_000cd","type":"image","image":{"src":"/media/imported/2026/10/m_8eb75688c476478dbe61-be0c83-3c7f02edfb2440a5be815cc4403b6630.png","alt":""},"size":"medium"},
       {"id":"b_000ce","type":"richText","layout":"default","tone":"paper","doc":{"type":"doc","content":[
         {"type":"paragraph","content":[{"type":"text","text":"Community formerly known for violent crime aims to turn things around","marks":[{"type":"bold"},{"type":"italic"}]}]},
         {"type":"paragraph","content":[{"type":"text","text":"June 07, 2019"}]},
@@ -374,7 +374,7 @@
         {"type":"paragraph","content":[{"type":"text","text":"It was a place that has been known for it’s violence."}]},
         {"type":"paragraph","content":[{"type":"text","text":"“Three years ago, you wouldn’t want to move there,” said Adir."}]}
       ]}},
-      {"id":"b_000cf","type":"image","image":{"src":"https://static.wixstatic.com/media/be0c83_23609810f3b24ff683625a5066af346f~mv2.png/v1/fit/w_2400,h_2400,q_90/file.png","alt":""},"link":"https://www.nbc4i.com/news/westside-community-aims-to-keep-children-residents-safe/","size":"medium"},
+      {"id":"b_000cf","type":"image","image":{"src":"/media/imported/2026/10/m_2ecf24f04b304ae4989d-be0c83-23609810f3b24ff683625a5066af346f.png","alt":""},"link":"https://www.nbc4i.com/news/westside-community-aims-to-keep-children-residents-safe/","size":"medium"},
       {"id":"b_000cg","type":"richText","layout":"default","tone":"paper","doc":{"type":"doc","content":[
         {"type":"heading","attrs":{"level":3},"content":[{"type":"text","text":"Westside community aims to keep children, residents safe"}]},
         {"type":"paragraph","content":[{"type":"text","text":"June 07, 2019"}]},
@@ -384,7 +384,7 @@
         {"type":"paragraph","content":[{"type":"text","text":"At the community party Friday, the music and food was used to bring the communtity together, and to give younger residents somethign to do."}]},
         {"type":"paragraph","content":[{"type":"text","text":"“I’m actually feeling pretty happy and excited cause seeing the kids all having fun and stuff,” said Quali Ahmed, one of the teen residents of Wedgewood."}]}
       ]}},
-      {"id":"b_000ch","type":"image","image":{"src":"https://static.wixstatic.com/media/be0c83_2f646cdd51fd4b719a315a826a8c4f3d~mv2.jpg/v1/fit/w_2400,h_2400,q_90/file.jpg","alt":""},"link":"https://abc6onyourside.com/news/local/vigil-held-for-victims-of-new-zealand-shooting-at-ohio-statehouse","size":"medium"},
+      {"id":"b_000ch","type":"image","image":{"src":"/media/imported/2026/10/m_2a65474315d1433991cd-be0c83-2f646cdd51fd4b719a315a826a8c4f3d.jpg","alt":""},"link":"https://abc6onyourside.com/news/local/vigil-held-for-victims-of-new-zealand-shooting-at-ohio-statehouse","size":"medium"},
       {"id":"b_000ci","type":"richText","layout":"default","tone":"paper","doc":{"type":"doc","content":[
         {"type":"paragraph","content":[{"type":"text","text":"Vigil held for victims of New Zealand Shooting at Ohio Statehouse","marks":[{"type":"bold"},{"type":"italic"}]}]},
         {"type":"paragraph","content":[{"type":"text","text":"March 17, 2019"}]},
@@ -392,7 +392,7 @@
         {"type":"paragraph","content":[{"type":"text","text":"COLUMBUS, Ohio: Muslim and community leaders in Central Ohio gathered at the Ohio Statehouse on Sunday to pay their respects to the victims of the "},{"type":"text","text":"New Zealand shooting","marks":[{"type":"link","attrs":{"href":"https://abc6onyourside.com/news/nation-world/death-toll-rises-to-50-in-new-zealand-mosque-shootings-03-16-2019","target":"_blank"}}]},{"type":"text","text":"."}]},
         {"type":"paragraph","content":[{"type":"text","text":"\"We wanted to make sure that we gather, and we can create a space where we can work together,\" said event organizer Zerqa Abid."}]}
       ]}},
-      {"id":"b_000cj","type":"image","image":{"src":"https://static.wixstatic.com/media/be0c83_e0e76d42ce4742ca8173d30017fd62a4~mv2.jpg/v1/fit/w_2400,h_2400,q_90/file.jpg","alt":""},"link":"https://www.columbusalive.com/entertainment/20180801/people-to-watch-zerqa-abid","size":"medium"},
+      {"id":"b_000cj","type":"image","image":{"src":"/media/imported/2026/10/m_23cb16a517774f129273-be0c83-e0e76d42ce4742ca8173d30017fd62a4.jpg","alt":""},"link":"https://www.columbusalive.com/entertainment/20180801/people-to-watch-zerqa-abid","size":"medium"},
       {"id":"b_000ck","type":"richText","layout":"default","tone":"paper","doc":{"type":"doc","content":[
         {"type":"heading","attrs":{"level":3},"content":[{"type":"text","text":"People to Watch: Zerqa Abid"}]},
         {"type":"paragraph","content":[{"type":"text","text":"August 01, 2018"}]},
@@ -413,7 +413,7 @@
         {"type":"paragraph","content":[{"type":"text","text":"Stay connected with MY Project USA through program updates, impact stories, upcoming events, volunteer opportunities, community resources and important announcements."}]},
         {"type":"paragraph","content":[{"type":"text","text":"Browse our recent newsletters below and subscribe to receive future updates."}]},
         {"type":"bulletList","content":[{"type":"listItem","content":[{"type":"paragraph","content":[{"type":"text","text":"07/24/2025 - "},{"type":"text","text":"From One Seed to a Thriving Community","marks":[{"type":"link","attrs":{"href":"https://myprojectusa.salsalabs.org/grow_a_future","target":"_blank"}}]}]}]}]},
-        {"type":"bulletList","content":[{"type":"listItem","content":[{"type":"paragraph","content":[{"type":"text","text":"07/09/2025 - "},{"type":"text","text":"What's Your Footprint","marks":[{"type":"link","attrs":{"href":"https://be0c83f6-d42a-4165-80e2-3bee1a395dca.usrfiles.com/ugd/be0c83_32f2bcb7b0ce47f98a8e2782240b2756.pdf","target":null}}]}]}]}]},
+        {"type":"bulletList","content":[{"type":"listItem","content":[{"type":"paragraph","content":[{"type":"text","text":"07/09/2025 - "},{"type":"text","text":"What's Your Footprint","marks":[{"type":"link","attrs":{"href":"/media/imported/2026/10/m_ef2e0b6e1a8f482bb65c-be0c83-32f2bcb7b0ce47f98a8e2782240b2756.pdf","target":null}}]}]}]}]},
         {"type":"bulletList","content":[{"type":"listItem","content":[{"type":"paragraph","content":[{"type":"text","text":"06/05/2025 - "},{"type":"text","text":"I Might Not Meet You Again After This Day","marks":[{"type":"link","attrs":{"href":"https://myprojectusa.salsalabs.org/day-of-arafah","target":"_blank"}}]}]}]}]},
         {"type":"bulletList","content":[{"type":"listItem","content":[{"type":"paragraph","content":[{"type":"text","text":"03/29/2025 - "},{"type":"text","text":"The Gates of Heaven are Closing Soon","marks":[{"type":"link","attrs":{"href":"https://myprojectusa.salsalabs.org/gates-of-heaven","target":"_blank"}}]}]}]}]},
         {"type":"bulletList","content":[{"type":"listItem","content":[{"type":"paragraph","content":[{"type":"text","text":"03/28/2025 - "},{"type":"text","text":"Rahaf's Mission to Serve","marks":[{"type":"link","attrs":{"href":"https://myprojectusa.salsalabs.org/rahafs-mission","target":"_blank"}}]}]}]}]},
@@ -689,8 +689,8 @@
         {"type":"paragraph","content":[{"type":"text","text":"info@myprojectusa.org","marks":[{"type":"link","attrs":{"href":"mailto:info@myprojectusa.org","target":null}}]}]},
         {"type":"paragraph","content":[{"type":"text","text":"(610) 908-5862"}]},
         {"type":"paragraph","content":[{"type":"text","text":"####"}]},
-        {"type":"bulletList","content":[{"type":"listItem","content":[{"type":"paragraph","content":[{"type":"text","text":"02/09/2016 - MEDIA ADVISORY: "},{"type":"text","text":"COLUMBUS YOUTH GIVE BACK IN THE MEMORY OF 2015 CHAPEL HILL SHOOTING VICTIMS","marks":[{"type":"link","attrs":{"href":"https://be0c83f6-d42a-4165-80e2-3bee1a395dca.usrfiles.com/ugd/be0c83_5f6cd2142c7e4d6a8d9b6e37594047ae.pdf","target":null}}]}]}]},{"type":"listItem","content":[{"type":"paragraph","content":[{"type":"text","text":"12/07/2015 - PRESS RELEASE: "},{"type":"text","text":"200 YOUNG MUSLIM AMERICANS TO COMBAT VIOLENT EXTREMISM, HATE AND FEAR","marks":[{"type":"link","attrs":{"href":"https://be0c83f6-d42a-4165-80e2-3bee1a395dca.usrfiles.com/ugd/be0c83_2682b84c9f82410aa0474f40a2f005de.pdf","target":null}}]}]}]},{"type":"listItem","content":[{"type":"paragraph","content":[{"type":"text","text":"11/05/2015 - "},{"type":"text","text":"MEDIA ADVISORY: DEAH BARAKAT’S LEGACY TAKES ANOTHER LEAP - PRESS CONFERENCE, NOV. 10TH","marks":[{"type":"link","attrs":{"href":"https://be0c83f6-d42a-4165-80e2-3bee1a395dca.usrfiles.com/ugd/be0c83_f76f720d2eb547b88239be65967a1490.pdf","target":null}}]}]}]}]},
-        {"type":"bulletList","content":[{"type":"listItem","content":[{"type":"paragraph","content":[{"type":"text","text":"10/10/2015 - PRESS RELEASE: "},{"type":"text","text":"MUSLIM YOUTH BEAUTIFY COLUMBUS","marks":[{"type":"link","attrs":{"href":"https://be0c83f6-d42a-4165-80e2-3bee1a395dca.usrfiles.com/ugd/be0c83_faf03e84d3cf4b2ca17edb1ce5c2965d.pdf","target":null}}]}]}]}]}
+        {"type":"bulletList","content":[{"type":"listItem","content":[{"type":"paragraph","content":[{"type":"text","text":"02/09/2016 - MEDIA ADVISORY: "},{"type":"text","text":"COLUMBUS YOUTH GIVE BACK IN THE MEMORY OF 2015 CHAPEL HILL SHOOTING VICTIMS","marks":[{"type":"link","attrs":{"href":"/media/imported/2026/10/m_e2d6f54e3db0422b80a7-be0c83-5f6cd2142c7e4d6a8d9b6e37594047ae.pdf","target":null}}]}]}]},{"type":"listItem","content":[{"type":"paragraph","content":[{"type":"text","text":"12/07/2015 - PRESS RELEASE: "},{"type":"text","text":"200 YOUNG MUSLIM AMERICANS TO COMBAT VIOLENT EXTREMISM, HATE AND FEAR","marks":[{"type":"link","attrs":{"href":"/media/imported/2026/10/m_5852709a35f14b2f948c-be0c83-2682b84c9f82410aa0474f40a2f005de.pdf","target":null}}]}]}]},{"type":"listItem","content":[{"type":"paragraph","content":[{"type":"text","text":"11/05/2015 - "},{"type":"text","text":"MEDIA ADVISORY: DEAH BARAKAT’S LEGACY TAKES ANOTHER LEAP - PRESS CONFERENCE, NOV. 10TH","marks":[{"type":"link","attrs":{"href":"/media/imported/2026/10/m_52235d1d75214dd0b406-be0c83-f76f720d2eb547b88239be65967a1490.pdf","target":null}}]}]}]}]},
+        {"type":"bulletList","content":[{"type":"listItem","content":[{"type":"paragraph","content":[{"type":"text","text":"10/10/2015 - PRESS RELEASE: "},{"type":"text","text":"MUSLIM YOUTH BEAUTIFY COLUMBUS","marks":[{"type":"link","attrs":{"href":"/media/imported/2026/10/m_041d717fe4e64977b8bb-be0c83-faf03e84d3cf4b2ca17edb1ce5c2965d.pdf","target":null}}]}]}]}]}
       ]}}
     ]
   },
@@ -728,10 +728,10 @@
         {"type":"paragraph","content":[{"type":"text","text":"Saad Ijaz, Member"}]},
         {"type":"paragraph","content":[{"type":"text","text":"Behind the scenes, unedited videos from our interview with "},{"type":"text","text":"NBC4","marks":[{"type":"link","attrs":{"href":"https://www.facebook.com/NBC4Columbus?__cft__[0]=AZahf8kcGxRWewVu38w2S91XQZgJoDasLibfENwTUl3uc5P6hOw_S9J1DYdiYT6g-XzJlHyu1qZuVhvmmF4KF4QTUDy8i2etOztPSq1zl6Sm0F63v99F1IN6-G8FyQiJyIY&__tn__=KF","target":"_blank"}}]},{"type":"text","text":" on the separation of our son from his biological brother, providing context for our views on the complexities and traumas of foster care and adoption, and how foster parents and adoptive parents need to change their mindsets to truly care for the children that come into their lives."}]}
       ]}},
-      {"id":"b_000fv","type":"image","image":{"src":"https://static.wixstatic.com/media/be0c83_3ac1afae147f43658231f315030f3115f000.jpg/v1/fit/w_2400,h_2400,q_90/file.jpg","alt":""},"size":"medium"},
-      {"id":"b_000fw","type":"video","videos":[{"file":{"url":"https://video.wixstatic.com/video/be0c83_3ac1afae147f43658231f315030f3115/720p/mp4/file.mp4"}}]},
-      {"id":"b_000fx","type":"image","image":{"src":"https://static.wixstatic.com/media/be0c83_81c8245934a1440ba2386a34f21dd396f000.jpg/v1/fit/w_2400,h_2400,q_90/file.jpg","alt":""},"size":"medium"},
-      {"id":"b_000fy","type":"video","videos":[{"file":{"url":"https://video.wixstatic.com/video/be0c83_81c8245934a1440ba2386a34f21dd396/720p/mp4/file.mp4"}}]}
+      {"id":"b_000fv","type":"image","image":{"src":"/media/imported/2026/10/m_f8c3318104064b9897ac-be0c83-3ac1afae147f43658231f315030f3115f000.jpg","alt":""},"size":"medium"},
+      {"id":"b_000fw","type":"video","videos":[{"file":{"url":"/media/imported/2026/10/m_6fbd8e3f37be4ce69d44-be0c83-3ac1afae147f43658231f315030f3115.mp4"}}]},
+      {"id":"b_000fx","type":"image","image":{"src":"/media/imported/2026/10/m_cc7841e7b86b4ae68a9e-be0c83-81c8245934a1440ba2386a34f21dd396f000.jpg","alt":""},"size":"medium"},
+      {"id":"b_000fy","type":"video","videos":[{"file":{"url":"/media/imported/2026/10/m_5f2b3de3a3bf4f6387f1-be0c83-81c8245934a1440ba2386a34f21dd396.mp4"}}]}
     ]
   },
   "vision-mission-goals": {
@@ -772,7 +772,7 @@
   "wellnessresources": {
     "title":"Wellness Resources","seo":{"title":"Wellness Resources | MY Project USA","description":"Find trusted wellness resources for youth, parents, and community members, including mental health counseling, Muslim mental health support, substance use treatment, recovery programs, and crisis resources in Columbus, Ohio and online."},
     "blocks": [
-      {"id":"b_000h0","type":"gallery","layout":"grid","images":[{"image":{"src":"https://static.wixstatic.com/media/be0c83_25acfa5e6c4a4626b7dc2a4b26f8a71e~mv2.png/v1/fit/w_2400,h_2400,q_90/file.png","alt":""},"link":"https://docs.google.com/forms/d/e/1FAIpQLScU_4928A5WJYpCuvlmefUboa0upBmqu7_2a47I2Gd4CjLdqg/viewform?usp=header"},{"image":{"src":"https://static.wixstatic.com/media/be0c83_fe2cc44be6bf400c813a0d46adf9794f~mv2.jpg/v1/fit/w_2400,h_2400,q_90/file.jpg","alt":""},"link":"https://docs.google.com/forms/d/e/1FAIpQLSdBMa_22nzkAFtHj92wyj_RxyDYaZmdsDGDu-WcGv6wRZcwLA/viewform"}]},
+      {"id":"b_000h0","type":"gallery","layout":"grid","images":[{"image":{"src":"/media/imported/2026/10/m_ee159f3cba6d46c0a460-be0c83-25acfa5e6c4a4626b7dc2a4b26f8a71e.png","alt":""},"link":"https://docs.google.com/forms/d/e/1FAIpQLScU_4928A5WJYpCuvlmefUboa0upBmqu7_2a47I2Gd4CjLdqg/viewform?usp=header"},{"image":{"src":"/media/imported/2026/10/m_5cf7443f3b3847009267-be0c83-fe2cc44be6bf400c813a0d46adf9794f.jpg","alt":""},"link":"https://docs.google.com/forms/d/e/1FAIpQLSdBMa_22nzkAFtHj92wyj_RxyDYaZmdsDGDu-WcGv6wRZcwLA/viewform"}]},
       {"id":"b_000h2","type":"richText","layout":"default","tone":"paper","doc":{"type":"doc","content":[
         {"type":"paragraph","content":[{"type":"text","text":"Finding support can be an important step toward wellness. Below are mental health, counseling, substance use, recovery, and Muslim community resources available locally and online."}]},
         {"type":"paragraph","content":[{"type":"text","text":"If you or someone you know needs immediate help:","marks":[{"type":"bold"}]},{"type":"hardBreak"},{"type":"text","text":" Call or text 988, the Suicide & Crisis Lifeline. In an emergency, call 911."}]},
